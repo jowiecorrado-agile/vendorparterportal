@@ -918,7 +918,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-[#0D2561] mb-1">Compliance / Hold Reason (Shown on Proximity Map)</label>
-            <input type="text" id="formDispatchReason" placeholder="e.g. Agreement updated 2026 OR Need updated COI" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
+            <input type="text" id="formDispatchReason" placeholder="e.g. Agreement updated — good to dispatch OR Need updated COI" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
           </div>
         </div>
 
@@ -1093,8 +1093,8 @@
             </span>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="applyQuickComplianceUpdate('ready', 'Agreement updated 2026, okay to dispatch')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition flex items-center gap-1">
-              <i class="fa-solid fa-circle-check"></i> Good to Dispatch (2026 Verified)
+            <button type="button" onclick="applyQuickComplianceUpdate('ready', 'Agreement updated — good to dispatch')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-circle-check"></i> Good to Dispatch (Agreement Updated)
             </button>
             <button type="button" onclick="applyQuickComplianceUpdate('hold', 'Outdated agreement — renew agreement before dispatch')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition flex items-center gap-1">
               <i class="fa-solid fa-file-circle-exclamation"></i> Outdated Agreement (Hold)
@@ -2074,11 +2074,16 @@
       const latestComment = comments.length > 0 ? comments[comments.length - 1].text : "";
       const combinedText = `${latestComment} ${v.notes || ""}`.toLowerCase();
 
-      if (combinedText.includes("okay to dispatch") || combinedText.includes("agreeement updated") || combinedText.includes("agreement updated 2026")) {
+      if (
+        combinedText.includes("good to dispatch") ||
+        combinedText.includes("okay to dispatch") ||
+        combinedText.includes("agreeement updated") ||
+        combinedText.includes("agreement updated")
+      ) {
         return {
           isReady: true,
           label: "Good to Dispatch",
-          reason: latestComment || "Agreement updated 2026 — verified"
+          reason: latestComment || "Agreement updated — good to dispatch"
         };
       }
 
