@@ -441,44 +441,7 @@
         </div>
       </div>
 
-      <!-- 3. AUTOMATION ROW: SMART RECRUITING GAP DETECTOR + QUICK SERVICE-BY-STATE LOOKUP -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBC738]/30 text-[#0D2561] text-[11px] font-bold mb-1">
-                  <i class="fa-solid fa-wand-magic-sparkles text-[#0D2561]"></i> Automated Coordinator Intelligence
-                </div>
-                <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Smart Recruiting & Coverage Gap Detector</h3>
-              </div>
-              <button onclick="renderOverviewPage()" title="Re-scan vendor database" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs font-bold transition">
-                <i class="fa-solid fa-arrows-rotate mr-1"></i> Re-Scan
-              </button>
-            </div>
-            <p class="text-xs text-slate-500 mb-4">
-              Automatically scans our 50-state network and 14 core facility services to surface pending leads ready for activation and high-priority recruiting opportunities.
-            </p>
-            <div id="smartGapDetectorList" class="space-y-2.5"></div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0095D9]/15 text-[#0D2561] text-[11px] font-bold mb-1">
-              <i class="fa-solid fa-magnifying-glass-location text-[#0095D9]"></i> Instant Trade Check
-            </div>
-            <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Quick Service-by-State Lookup</h3>
-            <p class="text-xs text-slate-500 mt-0.5 mb-3">
-              Select any of our 14 core services to immediately see which states have active partners vs. where we need sourcing.
-            </p>
-            <select id="overviewServiceLookupSelect" onchange="renderOverviewServiceLookup()" class="w-full px-3 py-2 text-sm font-semibold text-[#0D2561] border border-slate-300 rounded-xl bg-[#F4F7FB] focus:ring-2 focus:ring-[#0095D9] outline-none mb-4"></select>
-            <div id="overviewServiceLookupResult" class="space-y-3"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. INTERACTIVE 50-STATE NATIONAL COVERAGE MATRIX & GAP ANALYZER -->
+      <!-- 3. INTERACTIVE 50-STATE NATIONAL COVERAGE MATRIX & GAP ANALYZER -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
@@ -530,57 +493,24 @@
         <div id="stateInspectorDrawer" class="hidden rounded-xl bg-[#F4F7FB] border-2 border-[#0095D9] p-4 sm:p-5 fade-in"></div>
       </div>
 
-      <!-- 5. REGIONAL DISPATCH READINESS + 14 CORE SERVICES (LEFT) & COMPLIANCE RADAR + TEAM ACTIVITY + FOOTPRINTS (RIGHT) -->
+      <!-- 4. REGIONAL TERRITORY BREAKDOWN (LEFT) + RECENT TEAM ACTIVITY FEED & ACTIVE STATE FOOTPRINTS (RIGHT) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Column (lg:col-span-7): US Regional Dispatch Readiness + Coverage Across Our 14 Core Services -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0D2561]/10 text-[#0D2561] text-[11px] font-bold mb-1">
-                  <i class="fa-solid fa-compass text-[#0095D9]"></i> Regional Territory Breakdown
-                </div>
-                <h3 class="font-display font-extrabold text-lg text-[#0D2561]">US Regional Dispatch Readiness</h3>
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0D2561]/10 text-[#0D2561] text-[11px] font-bold mb-1">
+                <i class="fa-solid fa-compass text-[#0095D9]"></i> Regional Territory Breakdown
               </div>
-              <span class="text-[11px] font-semibold text-slate-500">Click a region to filter directory</span>
+              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">US Regional Dispatch Readiness</h3>
             </div>
-            <div id="regionalReadinessGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <!-- Populated dynamically -->
-            </div>
+            <span class="text-[11px] font-semibold text-slate-500">Click a region to filter directory</span>
           </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-              <div>
-                <h3 class="font-display font-bold text-lg text-[#0D2561]">Coverage Across Our 14 Core Services</h3>
-                <p class="text-xs text-slate-500">Click any service bar below to jump straight to matching vendors in the directory.</p>
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#EBF1F8] text-[#0D2561] border border-[#0095D9]/20">Interactive Filter</span>
-            </div>
-            <div id="serviceBreakdownChart" class="space-y-2.5"></div>
+          <div id="regionalReadinessGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically -->
           </div>
         </div>
 
-        <!-- Right Column (lg:col-span-5): Dispatch Compliance Radar + Recent Team Activity Feed + Active State Footprints -->
         <div class="lg:col-span-5 space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">
-                  <i class="fa-solid fa-file-contract text-rose-600"></i> Dispatch Compliance Radar
-                </div>
-                <span id="complianceHealthPill" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Scanning...</span>
-              </div>
-              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Agreement & COI Renewal Watch</h3>
-              <p class="text-xs text-slate-500 mt-0.5 mb-3">
-                Flags partners with outdated agreements or pending compliance holds before dispatch.
-              </p>
-              <div id="complianceRadarList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-          </div>
-
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-display font-bold text-base text-[#0D2561] flex items-center gap-2">
@@ -597,6 +527,75 @@
             </h3>
             <p class="text-xs text-slate-500 mb-4">Click a state badge to view all vendors servicing that state.</p>
             <div id="stateFootprintPills" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. AUTOMATED COORDINATOR INTELLIGENCE (LEFT) + INSTANT TRADE CHECK (RIGHT) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBC738]/30 text-[#0D2561] text-[11px] font-bold mb-1">
+                  <i class="fa-solid fa-wand-magic-sparkles text-[#0D2561]"></i> Automated Coordinator Intelligence
+                </div>
+                <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Smart Recruiting & Coverage Gap Detector</h3>
+              </div>
+              <button onclick="renderOverviewPage()" title="Re-scan vendor database" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs font-bold transition">
+                <i class="fa-solid fa-arrows-rotate mr-1"></i> Re-Scan
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">
+              Automatically scans our 50-state network and 14 core facility services to surface pending leads ready for activation and high-priority recruiting opportunities.
+            </p>
+            <div id="smartGapDetectorList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0095D9]/15 text-[#0D2561] text-[11px] font-bold mb-1">
+              <i class="fa-solid fa-magnifying-glass-location text-[#0095D9]"></i> Instant Trade Check
+            </div>
+            <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Quick Service-by-State Lookup</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">
+              Select any of our 14 core services to immediately see which states have active partners vs. where we need sourcing.
+            </p>
+            <select id="overviewServiceLookupSelect" onchange="renderOverviewServiceLookup()" class="w-full px-3 py-2 text-sm font-semibold text-[#0D2561] border border-slate-300 rounded-xl bg-[#F4F7FB] focus:ring-2 focus:ring-[#0095D9] outline-none mb-4"></select>
+            <div id="overviewServiceLookupResult" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. COVERAGE ACROSS OUR 14 CORE SERVICES (LEFT) + DISPATCH COMPLIANCE RADAR (RIGHT) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <h3 class="font-display font-bold text-lg text-[#0D2561]">Coverage Across Our 14 Core Services</h3>
+              <p class="text-xs text-slate-500">Click any service bar below to jump straight to matching vendors in the directory.</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#EBF1F8] text-[#0D2561] border border-[#0095D9]/20">Interactive Filter</span>
+          </div>
+          <div id="serviceBreakdownChart" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">
+                <i class="fa-solid fa-file-contract text-rose-600"></i> Dispatch Compliance Radar
+              </div>
+              <span id="complianceHealthPill" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Scanning...</span>
+            </div>
+            <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Agreement & COI Renewal Watch</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">
+              Flags partners with outdated agreements or pending compliance holds before dispatch.
+            </p>
+            <div id="complianceRadarList" class="space-y-2 max-h-96 overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
           </div>
         </div>
       </div>
