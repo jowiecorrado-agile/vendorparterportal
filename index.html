@@ -94,15 +94,17 @@
       z-index: 1000 !important;
     }
     #vendorMap {
-      height: 560px;
+      height: 100%;
+      min-height: 440px;
       width: 100%;
       z-index: 10;
       border-radius: 0.75rem;
       background-color: #EBF1F8;
     }
-    @media (max-width: 768px) {
+    @media (max-width: 1023px) {
       #vendorMap {
-        height: 400px;
+        height: 360px;
+        min-height: 360px;
       }
     }
     .fade-in {
@@ -331,7 +333,7 @@
     <!-- ===================================================================== -->
     <section id="page-overview" class="fade-in space-y-6">
       
-      <!-- Hero Welcome Banner (Updated message without Jowie's name) -->
+      <!-- Hero Welcome Banner -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="bg-gradient-to-r from-[#0D2561] via-[#13327A] to-[#0095D9] p-6 sm:p-8 text-white relative">
           <div class="max-w-3xl relative z-10">
@@ -685,17 +687,17 @@
       </div>
 
       <!-- Map + Proximity & Dispatch Readiness Rankings Split -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-          <div id="vendorMap"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:h-[calc(100vh-195px)] lg:min-h-[480px] lg:max-h-[680px] lg:sticky lg:top-[156px]">
+        <div class="lg:col-span-7 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm h-full flex flex-col">
+          <div id="vendorMap" class="flex-1"></div>
         </div>
 
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col max-h-[586px]">
-          <div class="border-b border-slate-200 pb-3 mb-3">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col h-full overflow-hidden max-h-[520px] lg:max-h-none">
+          <div class="border-b border-slate-200 pb-3 mb-3 shrink-0">
             <h3 id="mapSidebarTitle" class="font-display font-extrabold text-base text-[#0D2561]">Vendor Locations & Dispatch Readiness</h3>
             <p id="mapSidebarSubtitle" class="text-xs text-slate-500 mt-0.5">Enter a client facility address above to measure drive time.</p>
           </div>
-          <div id="mapProximityList" class="space-y-3 overflow-y-auto pr-1 flex-1"></div>
+          <div id="mapProximityList" class="space-y-3 overflow-y-auto pr-1 flex-1 min-h-0"></div>
         </div>
       </div>
     </section>
@@ -1334,6 +1336,69 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL 6: VENDOR FULL PROFILE DETAIL MODAL (FROM PROXIMITY MAP)        -->
+  <!-- ===================================================================== -->
+  <div id="vendorProfileDetailModal" class="hidden fixed inset-0 z-50 bg-[#081842]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-[#0D2561] px-6 py-4 text-white flex items-start justify-between gap-3">
+        <div>
+          <h3 id="vProfileCompany" class="font-display font-extrabold text-lg">Vendor Profile</h3>
+          <div id="vProfileBadges" class="flex flex-wrap items-center gap-1.5 mt-1.5"></div>
+        </div>
+        <button type="button" onclick="closeVendorProfileDetailModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="vProfileBody" class="p-6 overflow-y-auto space-y-4 text-xs flex-1"></div>
+      <div id="vProfileFooter" class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 7: CLOUD SYNC STATUS & DIAGNOSTICS (ADMIN ONLY)                 -->
+  <!-- ===================================================================== -->
+  <div id="cloudSyncAuthModal" class="hidden fixed inset-0 z-50 bg-[#081842]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+      <div class="bg-[#0D2561] px-5 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300">
+            <i class="fa-solid fa-cloud-check"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-base">Firebase Live Cloud Sync</h3>
+            <p class="text-[11px] text-slate-300">Real-time database & backup status</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCloudSyncAuthModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1.5">
+          <div class="font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-600"></i> Connected to agile-venpart-portal
+          </div>
+          <p class="text-[11px] text-emerald-800">
+            All vendor additions, edits, comments, APP statuses, and archive logs are automatically synchronized across all authorized team sessions in real time.
+          </p>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+          <button type="button" onclick="closeCloudSyncAuthModal(); syncSeedDataToFirestore();" class="px-3.5 py-2 rounded-xl bg-[#0095D9] hover:bg-[#0284c7] text-white font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Force Push Local Data
+          </button>
+          <button type="button" onclick="closeCloudSyncAuthModal()" class="px-4 py-2 rounded-xl bg-[#0D2561] text-white font-bold">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING TOAST NOTIFICATION                                           -->
+  <!-- ===================================================================== -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-[90] max-w-sm bg-[#0D2561] text-white px-4 py-3 rounded-xl shadow-2xl border border-[#0095D9]/50 flex items-center gap-3 text-xs font-bold fade-in">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-teal-400 text-base shrink-0"></i>
+    <span id="toastMessage">Action completed!</span>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- JAVASCRIPT APPLICATION LOGIC (FIREBASE AUTHENTICATED PORTAL)          -->
   <!-- ===================================================================== -->
   <script type="module">
@@ -1908,7 +1973,7 @@
       "nashua": { lat: 42.7654, lng: -71.4677, state: "NH" }
     };
 
-    // EMBEDDED BACKUP DATA FROM Nov 26, 2026 (30 Vendors + 2 Archived Records)
+    // EMBEDDED BACKUP DATA FROM Nov 26, 2026 (30 Vendors + 1 Archived Record)
     const EMBEDDED_INITIAL_BACKUP = {"exportedAt": "Nov 26, 2026, 9:28 PM", "exportedBy": "Jowie Corrado", "teamRoster": [{"role": "Vendor Coordinator", "name": "Jowie Corrado"}, {"name": "Operations Team", "role": "Dispatch & Vetting"}, {"role": "Client Relations", "name": "Account Management"}], "vendors": [{"company": "A Touch Of Clean", "coverageCities": ["Germantown, MD"], "street": "12410 Milestone Center Dr Ste 600", "lat": 39.200711291842, "createdBy": "Jowie Corrado", "updatedAt": "Nov 19, 2026, 12:52 AM", "repName": "Monty D'souza", "createdAt": "Nov 19, 2026, 12:52 AM", "updatedBy": "Jowie Corrado", "status": "Active", "onApp": true, "services": ["Janitorial, Housekeeping and Custodial"], "notes": "", "email": "monty@atoc.pro", "hqCity": "Germantown", "hqState": "MD", "coverageStates": ["MD"], "id": "v-1795020737707", "phone": "(240) 885-7670", "comments": [], "statewide": false, "position": "President", "lng": -77.262967348687}, {"email": "abrcleaningservice@yahoo.com", "street": "170 John Roberts Rd #20", "phone": "(207) 956-7346", "repName": "Bernard Rodriguez", "statewide": false, "company": "ABR Cleaning Service", "position": "Business Owner", "comments": [], "coverageStates": ["ME"], "status": "Available", "onApp": false, "lat": 43.629429644732, "lng": -70.326839457418, "hqCity": "South Portland", "createdAt": "Nov 19, 2026, 12:56 AM", "updatedBy": "Jowie Corrado", "createdBy": "Jowie Corrado", "coverageCities": ["South Portland, ME"], "services": ["Janitorial, Housekeeping and Custodial"], "hqState": "ME", "updatedAt": "Nov 19, 2026, 12:56 AM", "notes": "", "id": "v-1795020980936"}, {"lat": 42.990863445676, "hqState": "NH", "street": "1 Branch Rd, Raymond", "services": ["Janitorial, Housekeeping and Custodial"], "coverageStates": ["NH", "MA", "ME"], "statewide": false, "status": "Available", "onApp": true, "notes": "", "id": "v-1795021278024", "company": "All Star Facility Services Inc", "updatedAt": "Nov 19, 2026, 1:01 AM", "comments": [], "hqCity": "Raymond", "email": "allstarfacilityservices@gmail.com", "coverageCities": ["Manchester, NH", "Nashua, NH", "Concord, NH", "Portsmouth, NH", "Salem, NH", "Derry, NH", "Boston, MA", "Worcester, MA", "Springfield, MA", "Cambridge, MA", "Lowell, MA", "Brockton, MA", "Quincy, MA", "Lynn, MA", "Portland, ME", "South Portland, ME", "Biddeford, ME", "Saco, ME", "Scarborough, ME", "Kennebunk, ME"], "createdBy": "Jowie Corrado", "position": "Business Owner", "phone": "(603) 294-8799", "createdAt": "Nov 19, 2026, 1:01 AM", "updatedBy": "Jowie Corrado", "repName": "Jessica Cunha", "lng": -71.195365223659}, {"services": ["Janitorial, Housekeeping and Custodial"], "coverageStates": ["MA"], "notes": "", "street": "35a Boutelle St", "hqState": "MA", "status": "Active", "onApp": false, "lat": 42.528265203595, "statewide": false, "position": "Sales Manager / Director", "createdBy": "Jowie Corrado", "comments": [], "updatedAt": "Nov 19, 2026, 1:04 AM", "id": "v-1795021481973", "repName": "Leo Campos", "coverageCities": ["Leominster, MA"], "hqCity": "Leominster", "lng": -71.769658109066, "email": "info@alvescleaning.com", "company": "Alves Cleaning Services Inc", "phone": "(781) 589-4660", "createdAt": "Nov 19, 2026, 1:04 AM", "updatedBy": "Jowie Corrado"}, {"company": "American Cleaning Co., Inc.", "coverageCities": ["Maine, NH", "Vermont, MA", "Rhode Island, CT", "Cambridge, MA"], "lat": 42.358490006234, "createdBy": "Jowie Corrado", "street": "94 Lincoln St", "updatedAt": "Nov 24, 2026, 5:19 PM", "createdAt": "Nov 24, 2026, 5:19 PM", "updatedBy": "Jowie Corrado", "repName": "Lori Payne", "services": ["Janitorial, Housekeeping and Custodial"], "status": "Active", "onApp": true, "notes": "", "hqCity": "Brighton", "email": "lpayne@amercln.com", "hqState": "MA", "coverageStates": ["MA", "NH", "CT"], "id": "v-1795511998680", "phone": "(617) 562-4000", "comments": [], "statewide": false, "position": "Representative", "lng": -71.14284002741}, {"hqState": "TN", "hqCity": "La Vergne", "phone": "(615) 686-6844", "coverageStates": ["TN"], "lat": 36.051679805877, "email": "atyourservicejanitorial@outlook.com", "statewide": false, "services": ["Janitorial, Housekeeping and Custodial", "HVAC Maintenance and Repair", "Grounds, Landscaping and Snow Removal"], "lng": -86.544300535016, "notes": "", "createdBy": "Jowie Corrado", "company": "At Your Service Janitorial LLC", "street": "301 Clearlake Dr", "updatedAt": "Nov 24, 2026, 5:22 PM", "comments": [], "coverageCities": ["Nashville, TN", "Murfreesboro, TN", "Franklin, TN", "Hendersonville, TN", "Brentwood, TN", "Knoxville, TN", "Maryville, TN", "Oak Ridge, TN", "Clarksville, TN", "Chattanooga, TN", "Cleveland, TN", "Memphis, TN", "Germantown, TN", "Collierville, TN", "Bartlett, TN"], "status": "Available", "onApp": false, "id": "v-1795512132213", "position": "CEO", "updatedBy": "Jowie Corrado", "createdAt": "Nov 24, 2026, 5:22 PM", "repName": "Clayton Fleming"}, {"hqState": "SD", "hqCity": "Rapid City", "phone": "(605) 381-0932", "coverageStates": ["SD", "ND", "WY"], "lat": 44.109129232405, "email": "erik@amsmidwst.com", "statewide": false, "services": ["Janitorial, Housekeeping and Custodial"], "lng": -103.155940139273, "notes": "", "createdBy": "Jowie Corrado", "company": "Automated Maintenance Systems, Inc", "street": "3615 Seger Dr", "updatedAt": "Nov 24, 2026, 5:25 PM", "comments": [], "coverageCities": ["Rapid City, SD", "Spearfish, SD", "Sturgis, SD", "Deadwood, SD", "Lead, SD", "Hill City, SD", "Keystone, SD", "Custer, SD", "Box Elder, SD", "Summerset, SD", "Piedmont, SD", "Black Hawk, SD", "Hermosa, SD", "Wall, SD", "Sioux Falls, SD", "Aberdeen, SD", "Brookings, SD", "Watertown, SD", "Mitchell, SD", "Huron, SD", "Pierre, SD", "Brandon, SD", "Bismarck, ND", "Cheyenne, WY", "Laramie, WY", "Wheatland, WY", "Torrington, WY", "Burns, WY", "Pine Bluffs, WY", "Chugwater, WY", "Fort Laramie, WY"], "status": "Active", "onApp": false, "id": "v-1795512354079", "position": "CEO", "updatedBy": "Jowie Corrado", "createdAt": "Nov 24, 2026, 5:25 PM", "repName": "Erik Glood"}, {"street": "1020 Elno Ave", "lat": 41.145317941506, "hqState": "OH", "coverageStates": ["OH"], "id": "v-1795512480274", "createdAt": "Nov 24, 2026, 5:28 PM", "updatedBy": "Jowie Corrado", "createdBy": "Jowie Corrado", "comments": [], "notes": "", "status": "Active", "onApp": false, "position": "Business Owner", "updatedAt": "Nov 24, 2026, 5:28 PM", "hqCity": "Kent", "coverageCities": ["Kent, OH"], "company": "Autumn's Sweep LLC", "phone": "(330) 265-6718", "email": "autumnssweep@gmail.com", "statewide": false, "repName": "April Stevens", "services": ["Janitorial, Housekeeping and Custodial"], "lng": -81.378614996271}, {"notes": "", "statewide": false, "hqState": "ME", "coverageStates": ["ME"], "hqCity": "Dedham", "services": ["Janitorial, Housekeeping and Custodial"], "lat": 44.702752211458, "id": "v-1795512664722", "status": "Available", "onApp": false, "createdAt": "Nov 24, 2026, 5:31 PM", "updatedBy": "Jowie Corrado", "coverageCities": ["Bangor, ME", "Brewer, ME", "Veazie, ME", "Orono, ME", "Hampden, ME", "Hermon, ME", "Glenburn, ME", "Holden, ME", "Eddington, ME", "Orrington, ME", "Old Town, ME", "Milford, ME", "Winterport, ME", "Bucksport, ME", "Carmel, ME", "Levant, ME", "Kenduskeag, ME", "Newburgh, ME", "Hudson, ME", "Bradley, ME", "Dedham, ME", "Newport, ME", "Dixmont, ME", "Stetson, ME", "Corinna, ME", "Dexter, ME", "Lincoln, ME", "Ellsworth, ME"], "lng": -68.652352797171, "company": "Bangor Cleaning Service", "phone": "(207) 570-8738", "updatedAt": "Nov 24, 2026, 5:31 PM", "comments": [], "repName": "David Jaffee", "street": "561 Lower Dedham Rd", "email": "bangorcleaningservice@gmail.com", "createdBy": "Jowie Corrado", "position": "Business Owner"}, {"createdBy": "Jowie Corrado", "position": "Business Owner", "updatedAt": "Nov 24, 2026, 5:41 PM", "comments": [], "lat": 33.593230388869, "coverageCities": ["Fultondale, AL"], "hqCity": "Fultondale", "id": "v-1795513306772", "updatedBy": "Jowie Corrado", "createdAt": "Nov 24, 2026, 5:41 PM", "notes": "", "hqState": "AL", "repName": "Victor Borja", "services": ["Janitorial, Housekeeping and Custodial"], "email": "bazaservices@hotmail.com", "phone": "(205) 874-9710", "status": "Available", "onApp": false, "lng": -86.802771942133, "street": "618 Decatur Hwy", "company": "Baza Services LLC", "coverageStates": ["AL"], "statewide": false}, {"updatedAt": "Nov 24, 2026, 5:52 PM", "id": "v-1795513921719", "createdBy": "Jowie Corrado", "services": ["Janitorial, Housekeeping and Custodial"], "createdAt": "Nov 24, 2026, 5:52 PM", "updatedBy": "Jowie Corrado", "phone": "(854) 854-0567", "hqCity": "Myrtle Beach", "hqState": "SC", "lng": -78.99565048469, "email": "kevin@beachjanitorialservices.com", "coverageCities": ["Myrtle Beach, SC", "Charleston, SC", "Mount Pleasant, SC", "Moncks Corner, SC", "Summerville, SC"], "status": "Available", "onApp": false, "lat": 33.66216869264, "notes": "", "repName": "Kevin English", "statewide": false, "position": "Business Owner", "coverageStates": ["SC", "FL"], "street": "3961 Dick Pond Rd", "comments": [], "company": "Beach Janitorial Services LLC"}, {"notes": "", "statewide": false, "hqState": "MO", "coverageStates": ["MO"], "services": ["Janitorial, Housekeeping and Custodial"], "hqCity": "St. Louis", "id": "v-1795514062352", "lat": 38.750734938658, "status": "Active", "onApp": false, "lng": -90.195333338434, "createdAt": "Nov 24, 2026, 5:54 PM", "updatedBy": "Jowie Corrado", "coverageCities": ["Brentwood, MO"], "company": "Blue November LLC", "phone": "(314) 605-9507", "updatedAt": "Nov 24, 2026, 5:54 PM", "comments": [], "repName": "Paul Johnson", "street": "10225 Lookaway Ct", "createdBy": "Jowie Corrado", "email": "pjohnson504@myyahoo.com", "position": "Representative"}, {"lng": -88.025536047307, "services": ["Janitorial, Housekeeping and Custodial"], "street": "12650 Briarcliffe Dr", "repName": "Robert Swierzbinski", "id": "v-1795514169253", "phone": "(773) 814-1104", "status": "Active", "onApp": false, "coverageStates": ["IL"], "company": "Bravo Building Services Inc", "email": "bravobldg@yahoo.com", "statewide": false, "position": "President", "createdBy": "Jowie Corrado", "notes": "", "comments": [], "hqCity": "Lemont", "updatedAt": "Nov 24, 2026, 5:56 PM", "hqState": "IL", "lat": 41.657092055146, "coverageCities": ["Chicago, IL", "Aurora, IL", "Joliet, IL", "Naperville, IL", "Elgin, IL", "Waukegan, IL", "Cicero, IL", "Schaumburg, IL", "Evanston, IL", "Arlington Heights, IL", "Bolingbrook, IL", "Palatine, IL", "Skokie, IL", "Des Plaines, IL", "Orland Park, IL", "Tinley Park, IL", "Oak Lawn, IL", "Berwyn, IL", "Mount Prospect, IL", "Wheaton, IL", "and Hoffman Estates, IL"], "createdAt": "Nov 24, 2026, 5:56 PM", "updatedBy": "Jowie Corrado"}, {"id": "v-1795514279057", "comments": [], "lng": -82.211796959029, "position": "Business Owner", "company": "Bright Corners", "phone": "(352) 587-1198", "repName": "Regina Jaramillo", "coverageStates": ["FL"], "email": "regina@brightcornerscleaningservice.com", "hqCity": "Ocala", "statewide": true, "notes": "", "status": "Available", "onApp": true, "createdBy": "Jowie Corrado", "hqState": "FL", "updatedAt": "Nov 24, 2026, 5:57 PM", "services": ["Janitorial, Housekeeping and Custodial"], "lat": 29.163848524524, "street": "2501 SW 57th Ave suite 701", "createdAt": "Nov 24, 2026, 5:57 PM", "updatedBy": "Jowie Corrado", "coverageCities": []}, {"createdBy": "Jowie Corrado", "id": "v-1795514469227", "coverageStates": ["GA"], "phone": "(404) 317-2033", "updatedAt": "Nov 24, 2026, 6:01 PM", "status": "Active", "onApp": false, "services": ["Grounds, Landscaping and Snow Removal"], "company": "BrightView Landscape Services, Inc.", "email": "torben.martin1@brightview.com", "street": "2440 Church Rd SE", "repName": "Torben Martin", "lng": -84.38517448219929, "createdAt": "Nov 24, 2026, 6:01 PM", "updatedBy": "Jowie Corrado", "lat": 33.750858527499055, "comments": [], "coverageCities": ["Atlanta, GA"], "hqState": "GA", "position": "Business Owner", "hqCity": "Atlanta", "notes": "", "statewide": false}, {"repName": "Kyle Lovell", "position": "Sales Manager / Director", "statewide": false, "coverageStates": ["MO", "KS", "NC", "PA", "AZ", "TN", "IL", "TX", "FL", "GA", "NJ"], "comments": [], "hqCity": "Maryland Heights", "id": "v-1795514703778", "lng": -90.44451516608, "notes": "", "company": "Buildingstars Operations Inc", "services": ["Janitorial, Housekeeping and Custodial"], "coverageCities": ["St. Louis, MO", "Kansas City, MO", "Kansas City, KS", "Raleigh, NC", "Charlotte, NC", "Pittsburgh, PA", "Phoenix, AZ", "Nashville, TN", "Chicago, IL", "San Antonio, TX", "Houston, TX", "Dallas, TX", "Tampa, FL", "Atlanta, GA", "Absecon, NJ", "Asbury Park, NJ", "Atlantic City, NJ", "Bayonne, NJ", "Beverly, NJ", "Bordentown, NJ", "Bridgeton, NJ", "Brigantine, NJ", "Burlington, NJ", "Camden, NJ", "Cape May, NJ", "Clifton, NJ", "Corbin City, NJ", "East Orange, NJ", "Egg Harbor City, NJ", "Elizabeth, NJ", "Englewood, NJ", "Estell Manor, NJ", "Garfield, NJ", "Gloucester City, NJ", "Hackensack, NJ", "Hoboken, NJ", "Jersey City, NJ", "Lambertville, NJ", "Linden, NJ", "Linwood, NJ", "Long Branch, NJ", "Margate City, NJ", "Millville, NJ", "New Brunswick, NJ", "Newark, NJ", "North Wildwood, NJ", "Northfield, NJ", "Ocean City, NJ", "Passaic, NJ", "Paterson, NJ", "Perth Amboy, NJ", "Plainfield, NJ", "Pleasantville, NJ", "Port Republic, NJ", "Rahway, NJ", "Salem, NJ", "Sea Isle City, NJ", "Somers Point, NJ", "South Amboy, NJ", "Summit, NJ", "Trenton, NJ", "Union City, NJ", "Ventnor City, NJ", "Vineland, NJ", "Wildwood, NJ", "Woodbury, NJ"], "phone": "(314) 750-8251", "status": "Available", "onApp": false, "createdAt": "Nov 24, 2026, 6:05 PM", "updatedBy": "Jowie Corrado", "lat": 38.705883374766, "email": "klovell@buildingstars.com", "street": "33 Worthington Access Dr", "createdBy": "Jowie Corrado", "hqState": "MO", "updatedAt": "Nov 24, 2026, 6:10 PM"}, {"createdBy": "Jowie Corrado", "id": "v-1795514997717", "coverageStates": ["TX"], "lng": -106.384835153066, "notes": "", "repName": "Beto Rodela", "street": "7717 Lockheed Dr, Ste L", "updatedAt": "Nov 24, 2026, 6:09 PM", "position": "Managing Partner", "company": "BZR Holdings LLC, dba BZBee Cleaning", "status": "Active", "onApp": true, "comments": [], "updatedBy": "Jowie Corrado", "createdAt": "Nov 24, 2026, 6:09 PM", "hqCity": "El Paso", "coverageCities": ["El Paso, TX"], "lat": 31.791724577449, "email": "brodela@bzbeecleaning.com", "hqState": "TX", "services": ["Janitorial, Housekeeping and Custodial"], "statewide": false, "phone": "(915) 253-6820"}, {"street": "483 Olyphant Ct", "phone": "(570) 885-0603", "position": "Sole Member", "comments": [], "updatedBy": "Jowie Corrado", "createdAt": "Nov 24, 2026, 6:22 PM", "repName": "Amber Meinzer", "email": "cclamenterprisesllc@outlook.com", "company": "C Clam Enterprises, LLC", "createdBy": "Jowie Corrado", "coverageCities": ["Allentown, PA", "Ardmore, PA", "Athens, PA", "Bally, PA", "Bernville, PA", "Berwick, PA", "Bethlehem, PA", "Blakeslee, PA", "Bloomsburg, PA", "Boyertown, PA", "Canton, PA", "Carbondale, PA", "Chester Springs, PA", "Clarks Summit, PA", "Conshohocken, PA", "Dallas, PA", "Denver, PA", "Dickson City, PA", "Douglassville, PA", "Downingtown, PA", "Doylestown, PA", "Dunmore, PA", "Dupont, PA", "East Stroudsburg, PA", "Easton, PA", "Elizabethville, PA", "Emmaus, PA", "Ephrata, PA", "Eynon, PA", "Feasterville, PA", "Forks Township, PA", "Gilbertsville, PA", "Greentown, PA", "Halifax, PA", "Hawley, PA", "Hazle Township, PA", "Hazleton, PA", "Honesdale, PA", "Huntingdon Valley, PA", "Jessup, PA", "King of Prussia, PA", "Kingston, PA", "Kutztown, PA", "Lancaster, PA", "Lansdale, PA", "Leesport, PA", "Levittown, PA", "Lewisburg, PA", "Lititz, PA", "Macungie, PA", "Manheim, PA", "Matamoras, PA", "Milford, PA", "Montrose, PA", "Moscow, PA", "Mount Pocono, PA", "Mountain Top, PA", "Myerstown, PA", "Nanticoke, PA", "Nazareth, PA", "Northampton, PA", "Parkesburg, PA", "Peckville, PA", "Phoenixville, PA", "Pittston, PA", "Pottstown, PA", "Pottsville, PA", "Quakertown, PA", "Ridley Park, PA", "Scranton, PA", "Shamokin, PA", "Sinking Spring, PA", "Souderton, PA", "Springfield, PA", "Stroudsburg, PA", "Tannersville, PA", "Temple, PA", "Throop, PA", "Towanda, PA", "Troy, PA", "Tunkhannock, PA", "West Hazleton, PA", "Walnutport, PA", "Warminster, PA", "Warrington, PA", "Wayne, PA", "Wescosville, PA", "Whitehall, PA", "Wilkes-Barre, PA", "Wind Gap, PA", "Wyalusing, PA", "Wyoming, PA", "Wyomissing, PA"], "status": "Active", "onApp": false, "lat": 41.471830143018, "updatedAt": "Nov 24, 2026, 6:22 PM", "hqCity": "Olyphant", "services": ["Janitorial, Housekeeping and Custodial"], "lng": -75.598236270999, "statewide": false, "notes": "", "coverageStates": ["PA"], "hqState": "PA", "id": "v-1795515757193"}, {"lat": 40.708823544303, "statewide": false, "position": "Business Owner", "coverageStates": ["UT"], "phone": "(801) 966-9594", "hqCity": "West Valley City", "hqState": "UT", "email": "preston@caliberclean.com", "comments": [], "status": "Active", "onApp": false, "updatedAt": "Nov 24, 2026, 6:27 PM", "notes": "", "repName": "Preston Sudweeks", "id": "v-1795516027834", "createdBy": "Jowie Corrado", "updatedBy": "Jowie Corrado", "createdAt": "Nov 24, 2026, 6:27 PM", "services": ["Janitorial, Housekeeping and Custodial"], "street": "2732 S 3600 W, Suite E", "lng": -111.977796168988, "coverageCities": ["Ogden, UT", "Payson, UT", "Park City, UT", "Tooele, UT", "Layton, UT", "Farmington, UT", "Salt Lake City, UT", "West Valley City, UT", "West Jordan, UT", "Sandy, UT", "Lehi, UT", "Orem, UT", "Provo, UT", "Spanish Fork, UT", "Saratoga Springs, UT", "Eagle Mountain, UT", "Bountiful, UT", "Clearfield, UT", "Draper, UT", "Murray, UT", "St. George, UT", "Cedar City, UT"], "company": "Caliber Cleaning Services LLC"}, {"hqCity": "Rock Springs", "lat": 41.595519935524, "updatedBy": "Jowie Corrado", "createdAt": "Nov 24, 2026, 6:34 PM", "id": "v-1795516446213", "services": ["Janitorial, Housekeeping and Custodial"], "hqState": "WY", "createdBy": "Jowie Corrado", "notes": "", "coverageStates": ["WY"], "updatedAt": "Nov 24, 2026, 6:34 PM", "street": "1145 Elk St", "phone": "(307) 354-7126", "statewide": false, "repName": "Terry Narramore", "email": "castlecleanco@gmail.com", "company": "Castle Cleaning Inc", "coverageCities": ["Rock Springs, WY"], "position": "Business Owner", "status": "Available", "onApp": false, "comments": [{"timestamp": "Nov 24, 2026, 6:34 PM", "text": "Need to renew agreement for 2026-2027, their last update is 2025, no active site yet", "id": "c-1795516444027", "author": "Jowie Corrado"}], "lng": -109.230323894522}, {"services": ["Janitorial, Housekeeping and Custodial"], "updatedAt": "Nov 25, 2026, 7:07 PM", "repName": "Joseph Leclair", "createdBy": "Jowie Corrado", "lat": 44.476928484848, "coverageStates": ["VT"], "hqCity": "South Burlington", "notes": "", "createdAt": "Nov 25, 2026, 7:07 PM", "updatedBy": "Jowie Corrado", "company": "Champlain Valley Cleaning", "id": "v-1795604878309", "phone": "(802) 777-3824", "position": "Business Owner", "coverageCities": ["South Burlington, VT"], "status": "Available", "onApp": true, "comments": [{"author": "Jowie Corrado", "text": "Agreement updated 2026, okay to dispatch", "timestamp": "Nov 25, 2026, 7:07 PM", "id": "c-1795604875953"}], "email": "champlainvalleycleaning@gmail.com", "street": "223B Airport Pkwy", "lng": -73.167025974564, "statewide": false, "hqState": "VT"}, {"statewide": false, "services": ["Janitorial, Housekeeping and Custodial"], "notes": "", "repName": "Nora Seyler", "coverageCities": ["Reading, PA"], "lng": -75.926874, "hqCity": "Reading", "company": "Cinderella Cleaning Services LLC", "status": "Available", "onApp": false, "createdAt": "Nov 25, 2026, 7:10 PM", "updatedBy": "Jowie Corrado", "position": "Business Owner", "coverageStates": ["PA"], "comments": [{"author": "Jowie Corrado", "timestamp": "Nov 25, 2026, 7:10 PM", "id": "c-1795605012860", "text": "Agreement outdated 2025, update agreement before dispatch"}], "lat": 40.335648, "phone": "(484) 794-9100", "updatedAt": "Nov 25, 2026, 7:10 PM", "hqState": "PA", "id": "v-1795605035160", "street": "2000 Cleveland Avenue", "createdBy": "Jowie Corrado", "email": "cinderellacleaningsvcllc@gmail.com"}, {"services": ["Janitorial, Housekeeping and Custodial"], "repName": "Paul Simons", "updatedAt": "Nov 25, 2026, 7:13 PM", "createdBy": "Jowie Corrado", "lat": 42.966844934489, "coverageStates": ["MI"], "hqCity": "Grand Rapids", "notes": "", "createdAt": "Nov 25, 2026, 7:13 PM", "updatedBy": "Jowie Corrado", "company": "City Made Clean LLC", "id": "v-1795605214167", "phone": "(616) 575-6051", "position": "Representative", "coverageCities": ["Grand Rapids, MI", "Wyoming, MI", "Kentwood, MI", "Walker, MI", "Grandville, MI", "East Grand Rapids, MI", "Rockford, MI", "Cedar Springs, MI", "Sparta, MI", "Lowell, MI", "Ada, MI", "Cascade, MI", "Muskegon, MI", "Norton Shores, MI", "Muskegon Heights, MI", "Grand Haven, MI", "Spring Lake, MI", "Holland, MI", "Zeeland, MI", "Hudsonville, MI", "Jenison, MI", "Saugatuck, MI", "Battle Creek, MI", "Marshall, MI", "Albion, MI", "Hastings, MI", "Middleville, MI"], "status": "Available", "onApp": false, "email": "paul@edmarkdevelopment.com", "comments": [{"text": "Agreement outdated since 2023, remains available on our database, update agreement before dispatch", "author": "Jowie Corrado", "timestamp": "Nov 25, 2026, 7:13 PM", "id": "c-1795605207932"}], "street": "161 Ottawa Ave NW suite 104", "lng": -85.670660047639, "statewide": false, "hqState": "MI"}, {"phone": "(704) 783-7418", "coverageCities": ["Charlotte, NC", "Huntersville, NC", "Mooresville, NC", "Salisbury, NC", "Gastonia, NC", "Hickory, NC", "Waxhaw, NC", "Ballantyne, NC", "Mint Hill, NC", "Indian Trail, NC", "Lancaster, SC", "Indian Land, SC", "Monroe, NC", "Weddington, NC", "Rock Hill, SC", "Fort Mill, SC", "York, SC"], "comments": [{"author": "Jowie Corrado", "text": "Agreement updated since 2026, okay to dispatch", "timestamp": "Nov 25, 2026, 7:16 PM", "id": "c-1795605376203"}], "email": "lewis.smith@citywidejanitors.com", "company": "Citywide Janitorial, LLC", "createdAt": "Nov 25, 2026, 7:16 PM", "updatedBy": "Jowie Corrado", "position": "Founder / Co-Founder", "hqCity": "Charlotte", "createdBy": "Jowie Corrado", "repName": "Lewis Smith", "lat": 35.223917363169306, "updatedAt": "Nov 25, 2026, 7:16 PM", "services": ["Janitorial, Housekeeping and Custodial"], "status": "Available", "onApp": true, "hqState": "NC", "coverageStates": ["NC", "SC"], "statewide": false, "lng": -80.84563908141675, "id": "v-1795605376913", "street": "1800 Central Ave 305 306", "notes": ""}, {"coverageCities": ["Cleveland, OH", "Lakewood, OH", "Euclid, OH", "Cleveland Heights, OH", "Strongsville, OH", "Westlake, OH", "North Olmsted, OH", "Rocky River, OH", "Bay Village, OH", "Beachwood, OH", "Mayfield Heights, OH", "Solon, OH", "Mentor, OH", "Parma, OH", "Independence, OH", "Brecksville, OH", "North Royalton, OH", "Columbus, OH", "Dublin, OH", "Westerville, OH", "Reynoldsburg, OH", "Grove City, OH", "Worthington, OH", "Powell, OH", "Lewis Center, OH", "Delaware, OH", "Gahanna, OH", "Pickerington, OH", "Pataskala, OH", "Hilliard, OH", "Upper Arlington, OH", "Galloway, OH"], "updatedAt": "Nov 25, 2026, 7:22 PM", "lat": 41.4849252137946, "street": "1143 Lakeview Rd", "comments": [{"text": "Agreement updated 2026, okay to dispatch", "author": "Jowie Corrado", "id": "c-1795605744989", "timestamp": "Nov 25, 2026, 7:22 PM"}], "company": "CleanGlo Services LLC", "position": "Business Owner", "createdBy": "Jowie Corrado", "createdAt": "Nov 25, 2026, 7:22 PM", "updatedBy": "Jowie Corrado", "notes": "", "status": "Available", "onApp": false, "repName": "India Spencer", "hqCity": "Cleveland", "hqState": "OH", "id": "v-1795605746130", "phone": "(440) 623-5760", "coverageStates": ["OH"], "email": "cgloservices@gmail.com", "services": ["Janitorial, Housekeeping and Custodial"], "statewide": false, "lng": -81.70735248102935}, {"status": "Available", "onApp": false, "coverageCities": [], "company": "Cleaning Revolution", "statewide": true, "id": "v-1795623405645", "email": "cleanrevhelp@gmail.com", "repName": "Oleg Rybak", "services": ["Janitorial, Housekeeping and Custodial"], "lng": -75.16544635242742, "phone": "(856) 684-5025", "street": "441 Tomlinson Rd Apt A14", "lat": 39.938073851905756, "hqState": "PA", "createdAt": "Nov 26, 2026, 12:16 AM", "updatedBy": "Jowie Corrado", "coverageStates": ["PA", "NJ", "DE"], "notes": "", "createdBy": "Jowie Corrado", "comments": [{"id": "c-1795623402277", "text": "Agreement outdated since 2025, update agreement first before dispatch", "timestamp": "Nov 26, 2026, 12:16 AM", "author": "Jowie Corrado"}], "updatedAt": "Nov 26, 2026, 12:16 AM", "hqCity": "Philadelphia", "position": "Business Owner"}, {"phone": "(507) 319-6424", "company": "Clear Difference Cleaners", "comments": [{"author": "Jowie Corrado", "id": "c-1795623541257", "timestamp": "Nov 26, 2026, 12:19 AM", "text": "Agreement updated 2026, okay to dispatch"}], "hqCity": "Rochester", "coverageStates": ["MN"], "email": "jack@cleardifferencecleaners.com", "position": "Business Owner", "statewide": false, "repName": "Jack Tong", "lat": 44.072560246136, "id": "v-1795623543250", "coverageCities": ["Rochester, MN", "Stewartville, MN", "Byron, MN", "Kasson, MN", "Mantorville, MN", "Pine Island, MN", "Zumbrota, MN", "Oronoco, MN", "Eyota, MN", "Dover, MN", "St. Charles, MN", "Chatfield, MN", "Minneapolis, MN", "St. Paul, MN", "Bloomington, MN", "Duluth, MN"], "street": "4810 25th Ave NW", "hqState": "MN", "lng": -92.500126544619, "services": ["Janitorial, Housekeeping and Custodial"], "updatedBy": "Jowie Corrado", "createdAt": "Nov 26, 2026, 12:19 AM", "createdBy": "Jowie Corrado", "notes": "", "status": "Available", "onApp": true, "updatedAt": "Nov 26, 2026, 12:19 AM"}, {"coverageCities": ["Swanzey, NH"], "status": "Active", "onApp": false, "lng": -72.33568057061, "phone": "(603) 499-5410", "position": "CEO", "email": "pcoll@collscleaningservice.com", "street": "67 California St", "hqState": "NH", "statewide": false, "comments": [], "id": "v-1795623677886", "notes": "", "createdBy": "Jowie Corrado", "repName": "Patrick Coll", "coverageStates": ["NH"], "updatedAt": "Nov 26, 2026, 12:21 AM", "lat": 42.874933300947, "services": ["Janitorial, Housekeeping and Custodial"], "createdAt": "Nov 26, 2026, 12:21 AM", "updatedBy": "Jowie Corrado", "hqCity": "Swanzey", "company": "Coll's Cleaning Service, LLC"}, {"status": "Available", "onApp": false, "lat": 27.5036, "services": ["Janitorial, Housekeeping and Custodial"], "updatedBy": "Jowie Corrado", "createdAt": "Nov 26, 2026, 12:23 AM", "id": "v-1795623811211", "company": "CS Cleaning Services", "createdBy": "Jowie Corrado", "coverageCities": ["Laredo, TX"], "repName": "Wendy Hernandez", "phone": "(956) 326-9399", "updatedAt": "Nov 26, 2026, 12:23 AM", "street": "1320 San Francisco Ave", "email": "cscleaningservices23@gmail.com", "comments": [{"timestamp": "Nov 26, 2026, 12:23 AM", "text": "Agreement updated 2026, okay to dispatch", "id": "c-1795623810308", "author": "Jowie Corrado"}], "notes": "", "hqState": "TX", "position": "CEO", "statewide": false, "hqCity": "Laredo", "coverageStates": ["TX"], "lng": -99.5075}, {"services": ["Janitorial, Housekeeping and Custodial"], "repName": "Pedro Daniel Martins", "status": "Active", "onApp": true, "notes": "", "street": "19520 Waters Rd", "statewide": false, "company": "DC Elite Office Cleaners", "coverageCities": ["Germantown, MD", "Fairfax, VA", "Washington, DC"], "lat": 39.175793695811, "phone": "(571) 356-1876", "updatedAt": "Nov 26, 2026, 12:54 AM", "lng": -77.273450343531, "position": "President", "createdBy": "Jowie Corrado", "email": "danielmartins@dceliteofficecleaners.com", "comments": [{"text": "Agreement updated 2026, okay to dispatch", "id": "c-1795625676873", "timestamp": "Nov 26, 2026, 12:54 AM", "author": "Jowie Corrado"}], "hqCity": "Germantown", "coverageStates": ["MD", "VA", "DC"], "createdAt": "Nov 26, 2026, 12:54 AM", "updatedBy": "Jowie Corrado", "hqState": "MD", "id": "v-1795625680018"}], "deletedVendors": [{"phone": "asa", "email": "corradojowie@gmail.com", "coverageCities": [], "lng": -170.718116122, "status": "Active", "id": "v-1794991602505", "services": ["Janitorial, Housekeeping and Custodial"], "deletedAt": "Nov 19, 2026, 12:50 AM", "company": "try", "lat": -14.30068806, "deletedBy": "Jowie Corrado", "comments": [], "position": "Representative", "repName": "as", "coverageStates": ["FL"], "updatedAt": "Nov 18, 2026, 4:46 PM", "street": "as", "hqState": "FL", "createdBy": "Jowie Corrado", "createdAt": "Nov 18, 2026, 4:46 PM", "updatedBy": "Jowie Corrado", "hqCity": "as", "deleteReason": "Archived by team member", "notes": "", "statewide": false}]};
     window._embeddedBackupVendors = EMBEDDED_INITIAL_BACKUP.vendors || [];
     window._embeddedBackupDeleted = EMBEDDED_INITIAL_BACKUP.deletedVendors || [];
@@ -1923,7 +1988,7 @@
     const DEFAULT_TEAM_ROSTER = EMBEDDED_INITIAL_BACKUP.teamRoster || [
       { name: "Jowie Corrado", role: "Vendor Coordinator" },
       { name: "Operations Team", role: "Dispatch & Vetting" },
-      { name: "Account Management", role: "Client Relations" }
+      { name: "Client Relations", role: "Account Management" }
     ];
 
     const PORTAL_PAGES_META = {
@@ -2004,6 +2069,18 @@
           } else if (update.type === "deleted") {
             deletedVendors = update.data;
             try { localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(deletedVendors)); } catch (e) {}
+            renderAllViews();
+          } else if (update.type === "roster") {
+            teamRoster = update.data;
+            try { localStorage.setItem(TEAM_ROSTER_KEY, JSON.stringify(teamRoster)); } catch (e) {}
+          } else if (update.type === "authorized_users") {
+            if (Array.isArray(update.data) && update.data.length > 0) {
+              authorizedUsers = update.data;
+              saveLocalAuthorizedUsers();
+              if (!document.getElementById("adminPanelModal").classList.contains("hidden")) {
+                renderAdminAuthorizedUsersList();
+              }
+            }
             if (currentAuthProfile) {
               const latestMe = authorizedUsers.find(u => u.email === currentAuthProfile.email);
               if (latestMe) {
@@ -2901,6 +2978,9 @@
           if (mapInstance) {
             mapInstance.invalidateSize();
             refreshMapAndRankings();
+            if (!currentClientSite) {
+              fitMapToPins();
+            }
           }
         }, 120);
       } else if (pageName === "overview") {
@@ -4736,8 +4816,10 @@
       if (!mapEl || typeof L === "undefined") return;
 
       mapInstance = L.map("vendorMap", {
-        center: [38.5, -96.0],
+        center: [39.5, -96.5],
         zoom: 4,
+        zoomSnap: 0.25,
+        zoomDelta: 0.5,
         scrollWheelZoom: true
       });
 
@@ -4746,6 +4828,12 @@
       vendorMarkersLayer = L.layerGroup().addTo(mapInstance);
       clientMarkerLayer = L.layerGroup().addTo(mapInstance);
       routeLinesLayer = L.layerGroup().addTo(mapInstance);
+
+      window.addEventListener("resize", () => {
+        if (mapInstance && !document.getElementById("page-map").classList.contains("hidden")) {
+          mapInstance.invalidateSize();
+        }
+      });
 
       refreshMapAndRankings();
       fitMapToPins();
@@ -5044,13 +5132,17 @@
 
     function fitMapToPins() {
       if (!mapInstance) return;
-      const points = vendors.map(v => [v.lat, v.lng]);
+      mapInstance.invalidateSize();
+      const continentalPoints = vendors
+        .filter(v => v.lat >= 24 && v.lat <= 50 && v.lng >= -126 && v.lng <= -66)
+        .map(v => [v.lat, v.lng]);
+      const points = continentalPoints.length > 0 ? continentalPoints : vendors.map(v => [v.lat, v.lng]);
       if (currentClientSite) points.push([currentClientSite.lat, currentClientSite.lng]);
       if (points.length > 0) {
         const bounds = L.latLngBounds(points);
-        mapInstance.fitBounds(bounds, { padding: [40, 40], maxZoom: 6 });
+        mapInstance.fitBounds(bounds, { padding: [36, 36], maxZoom: 5 });
       } else {
-        mapInstance.setView([38.5, -96.0], 4);
+        mapInstance.setView([39.5, -96.5], 4);
       }
     }
 
