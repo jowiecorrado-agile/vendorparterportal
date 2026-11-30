@@ -309,7 +309,7 @@
         </div>
       </div>
 
-      <!-- Bottom Row: Reordered 4 Main Google Sites Navigation Pages (Proximity #2, Directory #3) -->
+      <!-- Bottom Row: 4 Main Navigation Pages -->
       <nav class="flex items-center gap-1 sm:gap-4 border-t border-white/10 pt-1 overflow-x-auto no-scrollbar">
         <button id="tab-overview" onclick="switchPage('overview')" class="nav-tab active px-3 sm:px-4 py-3 text-sm font-semibold text-white whitespace-nowrap flex items-center gap-2">
           <i class="fa-solid fa-chart-pie text-[#0095D9]"></i>
@@ -373,15 +373,10 @@
             <div class="hidden lg:flex items-center justify-center shrink-0">
               <div class="bg-white/95 backdrop-blur rounded-2xl px-6 py-5 shadow-xl border border-white/50 flex items-center justify-center">
                 <svg viewBox="0 0 540 295" class="brand-logo-img h-20 xl:h-24" role="img" aria-label="Agile Facility Solutions">
-                  <!-- Upper Gold Swoosh behind the A -->
                   <path d="M 10 82 C 65 44, 198 42, 232 78 C 254 101, 236 126, 206 144 C 216 118, 212 96, 186 80 C 150 58, 72 62, 10 82 Z" fill="#FBC738" />
-                  <!-- Large Navy A -->
                   <path d="M 102 8 L 16 232 L 54 232 L 74 176 L 136 176 L 156 232 L 196 232 L 112 8 Z M 106 66 L 126 144 L 84 144 Z" fill="#0B2560" />
-                  <!-- Lower Cyan Swoosh wrapping across the A -->
                   <path d="M 32 96 C -6 138, 42 184, 152 178 C 186 176, 210 170, 224 164 C 204 166, 180 166, 148 164 C 66 158, 24 130, 32 96 Z" fill="#0095D9" />
-                  <!-- Wordmark "gile" -->
                   <text x="200" y="218" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="148" letter-spacing="-4" fill="#0B2560">gile</text>
-                  <!-- Stacked Subtitle "FACILITY SOLUTIONS" -->
                   <text x="514" y="256" text-anchor="end" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="25" letter-spacing="8" fill="#0B2560">FACILITY</text>
                   <text x="514" y="288" text-anchor="end" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="25" letter-spacing="8" fill="#0B2560">SOLUTIONS</text>
                 </svg>
@@ -399,7 +394,7 @@
         </div>
       </div>
 
-      <!-- Live KPI Summary Cards (Including APP & Dispatch Readiness) -->
+      <!-- Live KPI Summary Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div class="bg-white p-5 rounded-xl border border-slate-200 border-l-4 border-l-[#0D2561] shadow-sm flex items-start justify-between">
           <div>
@@ -529,9 +524,7 @@
             </div>
             <span class="text-[11px] font-semibold text-slate-500">Click a region to filter directory</span>
           </div>
-          <div id="regionalReadinessGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="regionalReadinessGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
         </div>
 
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
@@ -608,9 +601,7 @@
               <p class="text-xs text-slate-500 mt-0.5 mb-3">
                 Flags partners with outdated agreements, COI issues, or compliance holds before assigning work orders.
               </p>
-              <div id="complianceRadarList" class="space-y-2 max-h-80 overflow-y-auto pr-1">
-                <!-- Populated dynamically -->
-              </div>
+              <div id="complianceRadarList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
             </div>
           </div>
 
@@ -874,15 +865,10 @@
       <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 text-center sm:text-left">
         <div class="bg-white rounded-lg px-2.5 py-1 shadow-sm flex items-center justify-center shrink-0">
           <svg viewBox="0 0 540 295" class="brand-logo-img h-6 sm:h-7" role="img" aria-label="Agile Facility Solutions">
-            <!-- Upper Gold Swoosh behind the A -->
             <path d="M 10 82 C 65 44, 198 42, 232 78 C 254 101, 236 126, 206 144 C 216 118, 212 96, 186 80 C 150 58, 72 62, 10 82 Z" fill="#FBC738" />
-            <!-- Large Navy A -->
             <path d="M 102 8 L 16 232 L 54 232 L 74 176 L 136 176 L 156 232 L 196 232 L 112 8 Z M 106 66 L 126 144 L 84 144 Z" fill="#0B2560" />
-            <!-- Lower Cyan Swoosh wrapping across the A -->
             <path d="M 32 96 C -6 138, 42 184, 152 178 C 186 176, 210 170, 224 164 C 204 166, 180 166, 148 164 C 66 158, 24 130, 32 96 Z" fill="#0095D9" />
-            <!-- Wordmark "gile" -->
             <text x="200" y="218" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="148" letter-spacing="-4" fill="#0B2560">gile</text>
-            <!-- Stacked Subtitle "FACILITY SOLUTIONS" -->
             <text x="514" y="256" text-anchor="end" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="25" letter-spacing="8" fill="#0B2560">FACILITY</text>
             <text x="514" y="288" text-anchor="end" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="25" letter-spacing="8" fill="#0B2560">SOLUTIONS</text>
           </svg>
@@ -1126,7 +1112,6 @@
         <button type="button" onclick="closeCommentThreadModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-5 space-y-4">
-        <!-- 1-Click Dispatch & Compliance Status Updater -->
         <div class="p-3.5 rounded-xl bg-[#F4F7FB] border border-slate-200 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0D2561]">
@@ -1285,7 +1270,6 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6 flex-1">
-        <!-- Live Online Users Section (Admin Only) -->
         <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -1299,7 +1283,6 @@
           <div id="adminOnlineUsersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
 
-        <!-- Authorize New Team Member + Assign Page Permissions -->
         <div class="p-4 rounded-2xl bg-[#F4F7FB] border border-slate-200 space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0D2561]">
@@ -1317,7 +1300,6 @@
               </select>
             </div>
 
-            <!-- Page Access Checkboxes for New Member -->
             <div id="newUserPagePermissionsWrapper" class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
               <span class="block text-[11px] font-bold text-[#0D2561]">Select Pages This Member Can Access:</span>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1353,7 +1335,6 @@
           </form>
         </div>
 
-        <!-- Authorized Users List with Per-Member Page Access Toggles -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0D2561]">
@@ -1375,21 +1356,32 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 6: VENDOR FULL PROFILE DETAIL MODAL (FROM PROXIMITY MAP)        -->
+  <!-- MODAL 6: COMPILED VENDOR TECH CARD / FULL PROFILE MODAL               -->
   <!-- ===================================================================== -->
   <div id="vendorProfileDetailModal" class="hidden fixed inset-0 z-50 bg-[#081842]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="bg-[#0D2561] px-6 py-4 text-white flex items-start justify-between gap-3">
-        <div>
-          <h3 id="vProfileCompany" class="font-display font-extrabold text-lg">Vendor Profile</h3>
-          <div id="vProfileBadges" class="flex flex-wrap items-center gap-1.5 mt-1.5"></div>
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-[#081842] via-[#0D2561] to-[#13327A] px-6 py-5 text-white flex items-start justify-between gap-4 border-b border-[#0095D9]/30">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0095D9]/25 border border-[#0095D9]/50 text-[#7dd3fc] text-[10px] font-extrabold uppercase tracking-wider">
+              <i class="fa-solid fa-id-card-clip text-[#FBC738]"></i> Compiled Vendor Tech Card
+            </span>
+            <span id="vProfileHqSubtitle" class="text-xs text-slate-300 font-medium"></span>
+          </div>
+          <h3 id="vProfileCompany" class="font-display font-extrabold text-xl sm:text-2xl text-white leading-tight break-words">Vendor Profile</h3>
+          <div id="vProfileBadges" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
         </div>
-        <button type="button" onclick="closeVendorProfileDetailModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="vProfileHeaderCopyBtn" class="px-3 py-1.5 rounded-xl bg-[#FBC738] hover:bg-[#facc15] text-[#0D2561] text-xs font-extrabold shadow transition flex items-center gap-1.5">
+            <i class="fa-regular fa-copy"></i> Copy Tech Card
+          </button>
+          <button type="button" onclick="closeVendorProfileDetailModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
-      <div id="vProfileBody" class="p-6 overflow-y-auto space-y-4 text-xs flex-1"></div>
-      <div id="vProfileFooter" class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
+      <div id="vProfileBody" class="p-6 overflow-y-auto space-y-4 text-xs flex-1 bg-[#F8FAFC]"></div>
+      <div id="vProfileFooter" class="px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
     </div>
   </div>
 
@@ -2193,7 +2185,6 @@
       const combinedText = `${latestComment} ${v.notes || ""}`.toLowerCase();
       const fullHistoryText = `${allCommentsText} ${v.notes || ""}`.toLowerCase();
 
-      // Check for active compliance / COI / agreement holds in latest note/comment first
       if (
         combinedText.includes("on hold") ||
         combinedText.includes("outdated") ||
@@ -2216,7 +2207,6 @@
         };
       }
 
-      // Check if Agreement and/or COI is updated & verified
       const hasAgreementUpdated =
         fullHistoryText.includes("agreement updated") ||
         fullHistoryText.includes("agreeement updated") ||
@@ -2338,7 +2328,7 @@
     }
 
     // =========================================================================
-    // AUTHENTICATION GATE & SANDBOX PREVIEW CONTROLLERS
+    // AUTHENTICATION GATE & SESSION CONTROLLERS
     // =========================================================================
     window.showAuthLoginScreen = function (errorMsg = "", infoMsg = "") {
       const overlay = document.getElementById("authGateOverlay");
@@ -3010,16 +3000,18 @@
       });
 
       const servicesGrid = document.getElementById("formServicesGrid");
-      servicesGrid.innerHTML = "";
-      SERVICE_CAPABILITIES.forEach((svc) => {
-        const label = document.createElement("label");
-        label.className = "flex items-start gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:border-[#0095D9] cursor-pointer text-xs font-medium text-[#0D2561] transition";
-        label.innerHTML = `
-          <input type="checkbox" name="vendorServices" value="${svc}" onchange="updateSelectedServiceCounter()" class="mt-0.5 rounded text-[#0095D9] focus:ring-[#0095D9]" />
-          <span>${svc}</span>
-        `;
-        servicesGrid.appendChild(label);
-      });
+      if (servicesGrid) {
+        servicesGrid.innerHTML = "";
+        SERVICE_CAPABILITIES.forEach((svc) => {
+          const label = document.createElement("label");
+          label.className = "flex items-start gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:border-[#0095D9] cursor-pointer text-xs font-medium text-[#0D2561] transition";
+          label.innerHTML = `
+            <input type="checkbox" name="vendorServices" value="${svc}" onchange="updateSelectedServiceCounter()" class="mt-0.5 rounded text-[#0095D9] focus:ring-[#0095D9]" />
+            <span>${svc}</span>
+          `;
+          servicesGrid.appendChild(label);
+        });
+      }
     }
 
     function switchPage(pageName) {
@@ -3032,6 +3024,7 @@
       pages.forEach(p => {
         const section = document.getElementById(`page-${p}`);
         const tab = document.getElementById(`tab-${p}`);
+        if (!section || !tab) return;
         if (p === pageName) {
           section.classList.remove("hidden");
           tab.classList.add("active", "text-white", "font-semibold");
@@ -3064,7 +3057,8 @@
     }
 
     function renderAllViews() {
-      document.getElementById("navVendorCount").textContent = vendors.length;
+      const navCount = document.getElementById("navVendorCount");
+      if (navCount) navCount.textContent = vendors.length;
       const delBadge = document.getElementById("navDeletedCount");
       if (delBadge) delBadge.textContent = deletedVendors.length;
       renderOverviewPage();
@@ -3091,13 +3085,18 @@
         (v.coverageStates || []).forEach(st => uniqueStates.add(st));
       });
 
-      document.getElementById("kpiTotalVendors").textContent = total;
+      const elTotal = document.getElementById("kpiTotalVendors");
+      if (elTotal) elTotal.textContent = total;
       const appSub = document.getElementById("kpiAppCountSub");
       if (appSub) appSub.textContent = `${onAppCount} On APP (Accelerated)`;
-      document.getElementById("kpiActiveVendors").textContent = activeCount;
-      document.getElementById("kpiAvailableVendors").textContent = availableCount;
-      document.getElementById("kpiLeadVendors").textContent = leadCount;
-      document.getElementById("kpiStatesCovered").innerHTML = `${uniqueStates.size} <span class="text-sm font-normal text-slate-400">/ 50</span>`;
+      const elActive = document.getElementById("kpiActiveVendors");
+      if (elActive) elActive.textContent = activeCount;
+      const elAvail = document.getElementById("kpiAvailableVendors");
+      if (elAvail) elAvail.textContent = availableCount;
+      const elLead = document.getElementById("kpiLeadVendors");
+      if (elLead) elLead.textContent = leadCount;
+      const elStates = document.getElementById("kpiStatesCovered");
+      if (elStates) elStates.innerHTML = `${uniqueStates.size} <span class="text-sm font-normal text-slate-400">/ 50</span>`;
 
       renderRegionalReadiness();
       renderComplianceRadar();
@@ -3106,41 +3105,45 @@
       renderOverviewServiceLookup();
 
       const chartContainer = document.getElementById("serviceBreakdownChart");
-      chartContainer.innerHTML = "";
-      const maxCount = Math.max(1, ...SERVICE_CAPABILITIES.map(svc => vendors.filter(v => v.services.includes(svc)).length));
+      if (chartContainer) {
+        chartContainer.innerHTML = "";
+        const maxCount = Math.max(1, ...SERVICE_CAPABILITIES.map(svc => vendors.filter(v => (v.services || []).includes(svc)).length));
 
-      SERVICE_CAPABILITIES.forEach(svc => {
-        const count = vendors.filter(v => v.services.includes(svc)).length;
-        const pct = Math.round((count / maxCount) * 100);
-        const row = document.createElement("div");
-        row.onclick = () => filterByServiceFromOverview(svc);
-        row.className = "group cursor-pointer p-2 rounded-lg hover:bg-[#F4F7FB] transition";
-        row.innerHTML = `
-          <div class="flex items-center justify-between text-xs font-medium mb-1">
-            <span class="text-[#0D2561] group-hover:text-[#0095D9] font-semibold transition">${svc}</span>
-            <span class="text-slate-600 font-bold">${count} ${count === 1 ? "partner" : "partners"}</span>
-          </div>
-          <div class="w-full h-2.5 bg-[#EBF1F8] rounded-full overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-[#0D2561] to-[#0095D9] group-hover:from-[#0095D9] group-hover:to-[#FBC738] rounded-full transition-all duration-500" style="width: ${count === 0 ? 2 : pct}%"></div>
-          </div>
-        `;
-        chartContainer.appendChild(row);
-      });
+        SERVICE_CAPABILITIES.forEach(svc => {
+          const count = vendors.filter(v => (v.services || []).includes(svc)).length;
+          const pct = Math.round((count / maxCount) * 100);
+          const row = document.createElement("div");
+          row.onclick = () => filterByServiceFromOverview(svc);
+          row.className = "group cursor-pointer p-2 rounded-lg hover:bg-[#F4F7FB] transition";
+          row.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-medium mb-1">
+              <span class="text-[#0D2561] group-hover:text-[#0095D9] font-semibold transition">${svc}</span>
+              <span class="text-slate-600 font-bold">${count} ${count === 1 ? "partner" : "partners"}</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#EBF1F8] rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#0D2561] to-[#0095D9] group-hover:from-[#0095D9] group-hover:to-[#FBC738] rounded-full transition-all duration-500" style="width: ${count === 0 ? 2 : pct}%"></div>
+            </div>
+          `;
+          chartContainer.appendChild(row);
+        });
+      }
 
       const stateContainer = document.getElementById("stateFootprintPills");
-      stateContainer.innerHTML = "";
-      const sortedStates = Array.from(uniqueStates).sort();
-      if (sortedStates.length === 0) {
-        stateContainer.innerHTML = `<span class="text-xs text-slate-400">No states added yet.</span>`;
-      } else {
-        sortedStates.forEach(stCode => {
-          const count = vendors.filter(v => v.hqState === stCode || (v.coverageStates || []).includes(stCode)).length;
-          const btn = document.createElement("button");
-          btn.onclick = () => filterByStateFromOverview(stCode);
-          btn.className = "px-2.5 py-1 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs font-bold border border-slate-200 transition flex items-center gap-1.5";
-          btn.innerHTML = `<span>${stCode}</span><span class="px-1.5 py-0.2 rounded bg-white text-[#0D2561] text-[10px]">${count}</span>`;
-          stateContainer.appendChild(btn);
-        });
+      if (stateContainer) {
+        stateContainer.innerHTML = "";
+        const sortedStates = Array.from(uniqueStates).sort();
+        if (sortedStates.length === 0) {
+          stateContainer.innerHTML = `<span class="text-xs text-slate-400">No states added yet.</span>`;
+        } else {
+          sortedStates.forEach(stCode => {
+            const count = vendors.filter(v => v.hqState === stCode || (v.coverageStates || []).includes(stCode)).length;
+            const btn = document.createElement("button");
+            btn.onclick = () => filterByStateFromOverview(stCode);
+            btn.className = "px-2.5 py-1 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs font-bold border border-slate-200 transition flex items-center gap-1.5";
+            btn.innerHTML = `<span>${stCode}</span><span class="px-1.5 py-0.2 rounded bg-white text-[#0D2561] text-[10px]">${count}</span>`;
+            stateContainer.appendChild(btn);
+          });
+        }
       }
 
       const activityList = document.getElementById("recentTeamActivityList");
@@ -3751,7 +3754,11 @@
                 }
                 ${v.statewide ? `<span class="px-2 py-0.5 rounded-full bg-[#0D2561] text-[#FBC738] text-[10px] font-bold">Statewide Coverage</span>` : ''}
               </div>
-              <div class="flex items-center gap-1">
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openVendorProfileDetailModal('${v.id}')" title="View Compiled Tech Card" class="px-2.5 h-7 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-bold flex items-center gap-1 shadow-xs transition">
+                  <i class="fa-solid fa-id-card text-[#FBC738]"></i>
+                  <span>Tech Card</span>
+                </button>
                 <button onclick="openVendorModal('${v.id}')" title="Edit Vendor" class="w-7 h-7 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs flex items-center justify-center transition">
                   <i class="fa-solid fa-pen"></i>
                 </button>
@@ -3762,7 +3769,7 @@
             </div>
 
             <div>
-              <h3 class="font-display font-extrabold text-base text-[#0D2561] leading-snug">${escapeHtml(v.company)}</h3>
+              <h3 onclick="openVendorProfileDetailModal('${v.id}')" class="cursor-pointer font-display font-extrabold text-base text-[#0D2561] hover:text-[#0095D9] leading-snug transition">${escapeHtml(v.company)}</h3>
               <p class="text-xs text-slate-600 mt-1 flex items-center gap-1.5">
                 <i class="fa-solid fa-user-tie text-[#0095D9]"></i>
                 <span><strong class="text-[#0D2561]">${escapeHtml(v.repName)}</strong> &bull; ${escapeHtml(v.position)}</span>
@@ -3895,7 +3902,7 @@
 
         tr.innerHTML = `
           <td class="py-3.5 px-4 align-top">
-            <div class="font-bold text-[#0D2561]">${escapeHtml(v.company)}</div>
+            <div onclick="openVendorProfileDetailModal('${v.id}')" class="cursor-pointer font-bold text-[#0D2561] hover:text-[#0095D9] transition">${escapeHtml(v.company)}</div>
             <div class="flex flex-wrap items-center gap-1.5 mt-1">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">${badgeLabel}</span>
               <button type="button" onclick="toggleVendorAppStatus('${v.id}')" title="Accelerated Payment Plan (APP) — Click to toggle"
@@ -3955,6 +3962,9 @@
                   <i class="fa-solid fa-map-pin"></i>
                 </button>
               ` : ''}
+              <button onclick="openVendorProfileDetailModal('${v.id}')" title="View Compiled Tech Card" class="px-2.5 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-xs font-bold transition flex items-center gap-1">
+                <i class="fa-solid fa-id-card text-[#FBC738]"></i> Tech Card
+              </button>
               <button onclick="openVendorModal('${v.id}')" title="Edit" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs font-bold transition">
                 <i class="fa-solid fa-pen"></i>
               </button>
@@ -4780,105 +4790,231 @@
 
       const isLead = v.status === "Lead";
       const isAvailable = v.status === "Available";
+      const statusLabel = isLead ? "Lead / In Vetting" : (isAvailable ? "Available Partner" : "Active Partner");
       const badgeColor = isLead ? 'bg-[#FBC738] text-[#0D2561]' : (isAvailable ? 'bg-teal-500 text-white' : 'bg-[#0095D9] text-white');
       const readiness = getVendorDispatchReadiness(v);
       const isOnApp = Boolean(v.onApp);
       const allStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
+      const fullStatesFormatted = formatStatesWithFullNames(allStates);
+      const recordedCities = Array.isArray(v.coverageCities) ? v.coverageCities : [];
+      const comments = Array.isArray(v.comments) ? v.comments : [];
 
       document.getElementById("vProfileCompany").textContent = v.company;
+      const hqSub = document.getElementById("vProfileHqSubtitle");
+      if (hqSub) {
+        hqSub.innerHTML = `<i class="fa-solid fa-location-dot text-[#FBC738] mr-1"></i>HQ: ${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)}`;
+      }
+      const headerCopyBtn = document.getElementById("vProfileHeaderCopyBtn");
+      if (headerCopyBtn) {
+        headerCopyBtn.onclick = () => copyFullVendorTechCard(v.id);
+      }
+
       document.getElementById("vProfileBadges").innerHTML = `
-        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${badgeColor}">${escapeHtml(v.status)}</span>
-        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isOnApp ? 'bg-indigo-500 text-white' : 'bg-white/15 text-slate-200'}">
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase ${badgeColor}">${escapeHtml(statusLabel)}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isOnApp ? 'bg-indigo-500 text-white' : 'bg-white/15 text-slate-200'}">
           ${isOnApp ? '⚡ On APP (Accelerated Payment Plan)' : 'Not on APP'}
         </span>
-        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${readiness.isReady ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
-          ${readiness.isReady ? 'Ready to Assign' : 'On Hold'}
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${readiness.isReady ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+          ${readiness.isReady ? '✓ Ready to Assign' : '⚠ On Hold'}
         </span>
+        ${v.statewide ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FBC738] text-[#0D2561]">★ Statewide Coverage</span>` : ''}
       `;
 
       document.getElementById("vProfileBody").innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-xl bg-[#F4F7FB] border border-slate-200 space-y-1.5">
-            <div class="text-[11px] font-extrabold uppercase text-slate-500">Primary Contact</div>
-            <div class="text-sm font-extrabold text-[#0D2561]">${escapeHtml(v.repName)}</div>
-            <div class="text-slate-600 font-medium">${escapeHtml(v.position)}</div>
-            <div class="pt-1 space-y-1">
-              <div><a href="mailto:${escapeHtml(v.email)}" class="text-[#0095D9] font-semibold hover:underline"><i class="fa-solid fa-envelope mr-1"></i>${escapeHtml(v.email)}</a></div>
-              <div><a href="tel:${escapeHtml(v.phone)}" class="text-[#0D2561] font-bold"><i class="fa-solid fa-phone text-[#0095D9] mr-1"></i>${escapeHtml(v.phone)}</a></div>
+        <!-- Quick Dispatch & Compliance Status Bar -->
+        <div class="p-4 rounded-2xl border-2 ${readiness.isReady ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+          <div class="space-y-0.5">
+            <div class="font-display font-extrabold text-sm flex items-center gap-1.5">
+              <i class="fa-solid ${readiness.isReady ? 'fa-circle-check text-emerald-600' : 'fa-triangle-exclamation text-rose-600'}"></i>
+              <span>${readiness.isReady ? 'Work Order Status: Ready to Assign' : 'Work Order Status: On Hold (Action Required)'}</span>
+            </div>
+            <p class="text-xs opacity-90">${escapeHtml(readiness.reason)}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button type="button" onclick="toggleVendorAppStatus('${v.id}', true)" class="px-3 py-1.5 rounded-xl ${isOnApp ? 'bg-indigo-700 hover:bg-indigo-800' : 'bg-indigo-600 hover:bg-indigo-700'} text-white text-[11px] font-bold transition shadow-xs">
+              <i class="fa-solid fa-bolt mr-1"></i>${isOnApp ? 'On APP (Toggle)' : 'Set On APP'}
+            </button>
+            <button type="button" onclick="closeVendorProfileDetailModal(); openCommentThreadModal('${v.id}');" class="px-3 py-1.5 rounded-xl bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-bold transition shadow-xs">
+              <i class="fa-solid fa-shield-check mr-1"></i>Update Compliance
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Structured Core Info: Representative & Territory Footprint -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Left Card: Representative & Direct Contact -->
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0095D9] flex items-center gap-1.5">
+                <i class="fa-solid fa-user-tie"></i> Primary Representative
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-[#EBF1F8] text-[#0D2561] text-[10px] font-bold">${escapeHtml(v.position || 'Representative')}</span>
+            </div>
+            <div class="text-base font-display font-extrabold text-[#0D2561]">${escapeHtml(v.repName)}</div>
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F4F7FB] border border-slate-200/80">
+                <a href="mailto:${escapeHtml(v.email)}" class="text-[#0095D9] font-bold hover:underline truncate">
+                  <i class="fa-solid fa-envelope mr-1.5"></i>${escapeHtml(v.email)}
+                </a>
+                <button type="button" onclick="copyText('${escapeHtml(v.email)}', 'Email copied!')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-[#0095D9] text-[#0D2561] text-[10px] font-bold shrink-0">
+                  Copy
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F4F7FB] border border-slate-200/80">
+                <a href="tel:${escapeHtml(v.phone)}" class="text-[#0D2561] font-extrabold">
+                  <i class="fa-solid fa-phone text-[#0095D9] mr-1.5"></i>${escapeHtml(v.phone)}
+                </a>
+                <button type="button" onclick="copyText('${escapeHtml(v.phone)}', 'Phone copied!')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-[#0095D9] text-[#0D2561] text-[10px] font-bold shrink-0">
+                  Copy
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[#F4F7FB] border border-slate-200 space-y-1.5">
-            <div class="text-[11px] font-extrabold uppercase text-slate-500">Headquarters & Footprint</div>
-            <div class="font-bold text-[#0D2561]">${v.street ? `${escapeHtml(v.street)}, ` : ''}${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)}</div>
-            <div><strong>Covered States:</strong> <span class="text-[#0095D9] font-extrabold">${allStates.join(", ")}</span> ${v.statewide ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[#0D2561] text-[#FBC738] text-[10px] font-bold">Statewide</span>' : ''}</div>
-            ${(v.coverageCities && v.coverageCities.length > 0) ? `
-              <div class="text-[11px] text-slate-600 max-h-16 overflow-y-auto"><strong>Cities:</strong> ${escapeHtml(v.coverageCities.join(", "))}</div>
-            ` : ''}
+          <!-- Right Card: Headquarters & Territory Coverage -->
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0095D9] flex items-center gap-1.5">
+                <i class="fa-solid fa-map-location-dot"></i> Headquarters & Coverage
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-[#0D2561] text-[#FBC738] text-[10px] font-extrabold">${allStates.length} State${allStates.length === 1 ? '' : 's'}</span>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-500">Headquarters Address</div>
+              <div class="font-extrabold text-[#0D2561] text-xs mt-0.5">
+                ${v.street ? `${escapeHtml(v.street)}, ` : ''}${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)}
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 mb-1">Covered States</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${allStates.map(st => `
+                  <span class="px-2 py-0.5 rounded-md bg-[#0095D9]/15 text-[#0D2561] border border-[#0095D9]/30 text-[11px] font-extrabold">
+                    ${escapeHtml(getStateFullName(st))} (${escapeHtml(st)})
+                  </span>
+                `).join("")}
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 mb-1">Recorded Covered Cities (${recordedCities.length})</div>
+              ${recordedCities.length > 0 ? `
+                <div class="flex flex-wrap gap-1 max-h-20 overflow-y-auto p-2 rounded-xl bg-[#F4F7FB] border border-slate-200/80">
+                  ${recordedCities.map(city => `
+                    <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[#0D2561] text-[10px] font-semibold">
+                      ${escapeHtml(city)}
+                    </span>
+                  `).join("")}
+                </div>
+              ` : `
+                <p class="text-[11px] text-slate-500 italic">
+                  ${v.statewide ? 'Covers all cities statewide across covered states.' : `Primary coverage centered in ${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)}.`}
+                </p>
+              `}
+            </div>
           </div>
         </div>
 
-        <div class="p-3.5 rounded-xl border ${readiness.isReady ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div class="font-extrabold">${readiness.isReady ? '✅ Ready to Assign' : '⚠️ On Hold — Compliance / Agreement / COI'}</div>
-            <div class="text-[11px] mt-0.5">${escapeHtml(readiness.reason)}</div>
+        <!-- Compiled Service Capabilities -->
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0D2561] flex items-center gap-1.5">
+              <i class="fa-solid fa-screwdriver-wrench text-[#0095D9]"></i> Service Capabilities (${(v.services || []).length})
+            </span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="toggleVendorAppStatus('${v.id}', true)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition">
-              ${isOnApp ? 'Remove APP' : 'Set On APP'}
-            </button>
-            <button type="button" onclick="closeVendorProfileDetailModal(); openCommentThreadModal('${v.id}');" class="px-2.5 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-bold transition">
-              Update Compliance
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <div class="font-extrabold text-[#0D2561] mb-1.5">Service Capabilities (${(v.services || []).length})</div>
           <div class="flex flex-wrap gap-1.5">
-            ${(v.services || []).map(svc => `<span class="px-2.5 py-1 rounded-lg bg-[#EBF1F8] text-[#0D2561] text-[11px] font-semibold border border-slate-200">${escapeHtml(svc)}</span>`).join("")}
+            ${(v.services || []).map(svc => `
+              <span class="px-3 py-1 rounded-xl bg-[#EBF1F8] text-[#0D2561] text-xs font-bold border border-[#0095D9]/25 flex items-center gap-1.5">
+                <i class="fa-solid fa-check text-[#0095D9] text-[10px]"></i>
+                <span>${escapeHtml(svc)}</span>
+              </span>
+            `).join("")}
           </div>
         </div>
 
+        <!-- Coordinator Notes -->
         ${v.notes ? `
-          <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200 text-slate-700">
-            <strong class="text-[#0D2561]">Coordinator Notes:</strong> ${escapeHtml(v.notes)}
+          <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-slate-800 space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-note-sticky text-amber-600"></i> Coordinator Notes (W-9, COI, Rates)
+            </div>
+            <p class="text-xs leading-relaxed">${escapeHtml(v.notes)}</p>
           </div>
         ` : ''}
 
-        <div class="space-y-1.5">
-          <div class="font-extrabold text-[#0D2561]">Team Activity Comments (${(v.comments || []).length})</div>
-          ${(v.comments && v.comments.length > 0) ? `
-            <div class="space-y-1.5 max-h-32 overflow-y-auto p-2.5 rounded-xl bg-[#F4F7FB] border border-slate-200">
-              ${v.comments.map(c => `
-                <div class="p-2 rounded bg-white border border-slate-200 text-[11px]">
-                  <div class="flex justify-between text-[10px] text-slate-500">
-                    <strong class="text-[#0D2561]">${escapeHtml(c.author)}</strong>
+        <!-- Audit Trail & Team Comments -->
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0D2561] flex items-center gap-1.5">
+              <i class="fa-solid fa-clock-rotate-left text-[#0095D9]"></i> Team Activity & Audit Log (${comments.length})
+            </span>
+            <div class="text-[11px] text-slate-500">
+              Created by <strong class="text-[#0D2561]">${escapeHtml(v.createdBy || 'Jowie Corrado')}</strong> (${escapeHtml(v.createdAt || '')}) &bull;
+              Updated by <strong class="text-[#0D2561]">${escapeHtml(v.updatedBy || v.createdBy || 'Jowie Corrado')}</strong>
+            </div>
+          </div>
+          ${comments.length > 0 ? `
+            <div class="space-y-2 max-h-36 overflow-y-auto pr-1">
+              ${comments.map(c => `
+                <div class="p-2.5 rounded-xl bg-[#F4F7FB] border border-slate-200/80 text-xs">
+                  <div class="flex items-center justify-between text-[10px] text-slate-500 mb-0.5">
+                    <strong class="text-[#0D2561]"><i class="fa-solid fa-user-circle text-[#0095D9] mr-1"></i>${escapeHtml(c.author)}</strong>
                     <span>${escapeHtml(c.timestamp)}</span>
                   </div>
-                  <p class="text-slate-700 mt-0.5">${escapeHtml(c.text)}</p>
+                  <p class="text-slate-700">${escapeHtml(c.text)}</p>
                 </div>
               `).join("")}
             </div>
-          ` : `<p class="text-slate-400 italic">No comments recorded yet.</p>`}
+          ` : `<p class="text-xs text-slate-400 italic">No team comments logged yet for this partner.</p>`}
         </div>
       `;
 
       document.getElementById("vProfileFooter").innerHTML = `
         <div class="flex flex-wrap items-center gap-2">
-          ${canCurrentUserAccessPage('directory') ? `
-            <button type="button" onclick="jumpToVendorCardInDirectory('${v.id}')" class="px-3.5 py-2 rounded-xl bg-[#0095D9] hover:bg-[#0284c7] text-white text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-address-card"></i> Open Card in Directory
+          <button type="button" onclick="copyFullVendorTechCard('${v.id}')" class="px-3.5 py-2 rounded-xl bg-[#0095D9] hover:bg-[#0284c7] text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-xs">
+            <i class="fa-regular fa-clipboard"></i> Copy Full Tech Card
+          </button>
+          ${canCurrentUserAccessPage('map') ? `
+            <button type="button" onclick="closeVendorProfileDetailModal(); focusVendorOnMap('${v.id}');" class="px-3.5 py-2 rounded-xl bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-location-dot text-[#0095D9]"></i> View on Proximity Map
             </button>
           ` : ''}
-          <button type="button" onclick="closeVendorProfileDetailModal(); openVendorModal('${v.id}');" class="px-3.5 py-2 rounded-xl bg-[#EBF1F8] hover:bg-slate-200 text-[#0D2561] text-xs font-bold transition">
-            <i class="fa-solid fa-pen mr-1"></i> Edit Record
+          <button type="button" onclick="closeVendorProfileDetailModal(); openVendorModal('${v.id}');" class="px-3.5 py-2 rounded-xl bg-[#EBF1F8] hover:bg-slate-200 text-[#0D2561] text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-pen"></i> Edit Record
           </button>
         </div>
-        <button type="button" onclick="closeVendorProfileDetailModal()" class="px-4 py-2 rounded-xl bg-[#0D2561] text-white text-xs font-bold">Close</button>
+        <button type="button" onclick="closeVendorProfileDetailModal()" class="px-4 py-2 rounded-xl bg-[#0D2561] hover:bg-[#13327A] text-white text-xs font-extrabold transition">Close</button>
       `;
 
       document.getElementById("vendorProfileDetailModal").classList.remove("hidden");
+    }
+
+    function copyFullVendorTechCard(vendorId) {
+      const v = vendors.find(item => item.id === vendorId);
+      if (!v) return;
+      const readiness = getVendorDispatchReadiness(v);
+      const allStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
+      const recordedCities = Array.isArray(v.coverageCities) ? v.coverageCities : [];
+
+      const text =
+        `==================================================\n` +
+        `AGILE FACILITY SOLUTIONS — VENDOR TECH CARD\n` +
+        `==================================================\n` +
+        `Company: ${v.company}\n` +
+        `Partner Status: ${v.status}${v.statewide ? ' (Statewide Coverage)' : ''}\n` +
+        `Payment Plan (APP): ${v.onApp ? 'On APP (Accelerated Payment Plan)' : 'Not on APP'}\n` +
+        `Work Order Status: ${readiness.label} — ${readiness.reason}\n` +
+        `--------------------------------------------------\n` +
+        `Primary Contact: ${v.repName} (${v.position})\n` +
+        `Email: ${v.email}\n` +
+        `Phone: ${v.phone}\n` +
+        `HQ Address: ${v.street ? v.street + ', ' : ''}${v.hqCity}, ${v.hqState}\n` +
+        `Covered States: ${formatStatesWithFullNames(allStates)}\n` +
+        (recordedCities.length > 0 ? `Covered Cities: ${recordedCities.join(", ")}\n` : '') +
+        `Services: ${(v.services || []).join(", ")}\n` +
+        (v.notes ? `Coordinator Notes: ${v.notes}\n` : '') +
+        `==================================================`;
+
+      copyText(text, `Compiled Tech Card for ${v.company} copied to clipboard!`);
     }
 
     function closeVendorProfileDetailModal() {
@@ -4997,15 +5133,30 @@
       if (currentClientSite) {
         filtered = filtered.map(v => {
           const distInfo = estimateDriveMetrics(v.lat, v.lng, currentClientSite.lat, currentClientSite.lng);
-          const coversClientState = currentClientSite.stateCode && (v.hqState === currentClientSite.stateCode || (v.coverageStates || []).includes(currentClientSite.stateCode));
-          return { ...v, distInfo, coversClientState };
-        }).sort((a, b) => a.distInfo.drivingMiles - b.distInfo.drivingMiles);
+          const coverageMatch = evaluateVendorSiteCoverage(v, currentClientSite);
+          return {
+            ...v,
+            distInfo,
+            coversClientState: coverageMatch.coversState,
+            coverageMatch
+          };
+        }).sort((a, b) => {
+          // Prioritize vendors covering the exact city/state first, then sort by driving distance
+          const scoreA = a.coverageMatch.coversCity ? 2 : (a.coverageMatch.coversState ? 1 : 0);
+          const scoreB = b.coverageMatch.coversCity ? 2 : (b.coverageMatch.coversState ? 1 : 0);
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return a.distInfo.drivingMiles - b.distInfo.drivingMiles;
+        });
 
-        document.getElementById("mapSidebarTitle").textContent = "Nearest Vendors by Driving Time";
-        document.getElementById("mapSidebarSubtitle").textContent = `Ranked from closest HQ to ${currentClientSite.label}`;
+        document.getElementById("mapSidebarTitle").textContent = "Nearest Vendors by Coverage & Drive Time";
+        document.getElementById("mapSidebarSubtitle").textContent = `Ranked by coverage match & closest HQ to ${currentClientSite.label}`;
       } else {
+        filtered = filtered.map(v => ({
+          ...v,
+          coverageMatch: evaluateVendorSiteCoverage(v, null)
+        }));
         document.getElementById("mapSidebarTitle").textContent = "Vendor Locations & Work Order Readiness";
-        document.getElementById("mapSidebarSubtitle").textContent = "Enter a client facility address above to measure drive time.";
+        document.getElementById("mapSidebarSubtitle").textContent = "Enter a client facility address above to measure drive time & city/state coverage.";
       }
 
       filtered.forEach((v, idx) => {
@@ -5067,6 +5218,83 @@
       renderMapSidebarList(filtered);
     }
 
+    function getStateFullName(stCode) {
+      if (!stCode) return "";
+      const found = US_STATES.find(s => s.code === stCode.toUpperCase());
+      return found ? found.name : stCode.toUpperCase();
+    }
+
+    function formatStatesWithFullNames(stateCodes) {
+      return (stateCodes || []).map(code => {
+        const name = getStateFullName(code);
+        return name !== code ? `${name} (${code})` : code;
+      }).join(", ");
+    }
+
+    function evaluateVendorSiteCoverage(v, clientSite) {
+      const coveredStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
+      const recordedCities = Array.isArray(v.coverageCities) ? v.coverageCities : [];
+      const hqCityState = v.hqCity && v.hqState ? `${v.hqCity}, ${v.hqState}` : "";
+
+      if (!clientSite || (!clientSite.stateCode && !clientSite.cityName)) {
+        return {
+          hasTarget: false,
+          coversState: false,
+          coversCity: false,
+          cityMatchType: "none",
+          coveredStates,
+          recordedCities,
+          hqCityState
+        };
+      }
+
+      const targetState = (clientSite.stateCode || "").toUpperCase();
+      const targetCity = (clientSite.cityName || "").trim().toLowerCase();
+
+      const coversState = targetState ? coveredStates.includes(targetState) : false;
+
+      let coversCity = false;
+      let cityMatchType = "none";
+
+      if (targetCity) {
+        const inRecordedList = recordedCities.some(entry => {
+          const cleanEntry = entry.toLowerCase().trim();
+          const entryCityPart = cleanEntry.split(",")[0].replace(/^and\s+/i, "").trim();
+          if (targetState) {
+            const entryStatePart = standardizeStateCode(cleanEntry.split(",")[1] || "");
+            if (entryStatePart && entryStatePart !== targetState) return false;
+          }
+          return entryCityPart === targetCity || cleanEntry.includes(`${targetCity},`);
+        });
+
+        const matchesHq = v.hqCity && v.hqCity.trim().toLowerCase() === targetCity && (!targetState || v.hqState === targetState);
+
+        if (inRecordedList) {
+          coversCity = true;
+          cityMatchType = "recorded";
+        } else if (matchesHq) {
+          coversCity = true;
+          cityMatchType = "hq";
+        } else if (coversState && v.statewide) {
+          coversCity = true;
+          cityMatchType = "statewide";
+        }
+      }
+
+      return {
+        hasTarget: true,
+        targetState,
+        targetStateName: getStateFullName(targetState),
+        targetCityDisplay: clientSite.cityName ? (targetState ? `${clientSite.cityName}, ${targetState}` : clientSite.cityName) : "",
+        coversState,
+        coversCity,
+        cityMatchType,
+        coveredStates,
+        recordedCities,
+        hqCityState
+      };
+    }
+
     function renderMapSidebarList(list) {
       const container = document.getElementById("mapProximityList");
       container.innerHTML = "";
@@ -5081,12 +5309,105 @@
         const isAvailable = v.status === "Available";
         const badgeColor = isActive ? 'bg-[#0095D9]/15 text-[#0D2561]' : (isAvailable ? 'bg-teal-100 text-teal-800' : 'bg-[#FBC738]/30 text-[#0D2561]');
         const readiness = getVendorDispatchReadiness(v);
+        const cov = v.coverageMatch || evaluateVendorSiteCoverage(v, currentClientSite);
+        const fullStatesText = formatStatesWithFullNames(cov.coveredStates);
 
-        const coveredStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
+        // Priority Coverage Header Banner (Always #1 at the very top of the card)
+        let priorityCoverageBannerHtml = "";
+        if (cov.hasTarget) {
+          const targetLabel = cov.targetCityDisplay || (cov.targetState ? `${cov.targetStateName} (${cov.targetState})` : "Searched Location");
+
+          let stateHighlightPill = "";
+          if (cov.coversState) {
+            stateHighlightPill = v.statewide
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FBC738] text-[#0D2561] text-[10px] font-extrabold shadow-xs">
+                   <i class="fa-solid fa-star"></i> Covers Statewide: ${escapeHtml(cov.targetStateName)} (${escapeHtml(cov.targetState)})
+                 </span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0095D9] text-white text-[10px] font-extrabold shadow-xs">
+                   <i class="fa-solid fa-circle-check"></i> Covers State: ${escapeHtml(cov.targetStateName)} (${escapeHtml(cov.targetState)})
+                 </span>`;
+          } else {
+            stateHighlightPill = `
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[10px] font-bold">
+                <i class="fa-solid fa-location-crosshairs"></i> Covers: ${escapeHtml(fullStatesText)} (Outside ${escapeHtml(cov.targetState || 'Target')})
+              </span>`;
+          }
+
+          let cityMatchBadge = "";
+          if (cov.targetCityDisplay) {
+            if (cov.cityMatchType === "recorded") {
+              cityMatchBadge = `
+                <div class="mt-1.5 flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-900 bg-emerald-100/90 border border-emerald-300 px-2 py-1 rounded-lg">
+                  <i class="fa-solid fa-check-double text-emerald-600 shrink-0"></i>
+                  <span>City Covered: <strong>${escapeHtml(cov.targetCityDisplay)}</strong> (Recorded in Coverage)</span>
+                </div>`;
+            } else if (cov.cityMatchType === "hq") {
+              cityMatchBadge = `
+                <div class="mt-1.5 flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-900 bg-emerald-100/90 border border-emerald-300 px-2 py-1 rounded-lg">
+                  <i class="fa-solid fa-building-circle-check text-emerald-600 shrink-0"></i>
+                  <span>City Covered: <strong>${escapeHtml(cov.targetCityDisplay)}</strong> (Vendor HQ City)</span>
+                </div>`;
+            } else if (cov.cityMatchType === "statewide") {
+              cityMatchBadge = `
+                <div class="mt-1.5 flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-900 bg-emerald-100/90 border border-emerald-300 px-2 py-1 rounded-lg">
+                  <i class="fa-solid fa-check-circle text-emerald-600 shrink-0"></i>
+                  <span>City Covered: <strong>${escapeHtml(cov.targetCityDisplay)}</strong> (Entire State Covered)</span>
+                </div>`;
+            } else {
+              cityMatchBadge = `
+                <div class="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-1 rounded-lg">
+                  <i class="fa-solid fa-circle-info text-amber-600 shrink-0"></i>
+                  <span><strong>${escapeHtml(targetLabel)}</strong> is not explicitly in recorded cities${cov.recordedCities.length > 0 ? ` (${cov.recordedCities.length} recorded)` : ''}</span>
+                </div>`;
+            }
+          }
+
+          priorityCoverageBannerHtml = `
+            <div class="p-2.5 rounded-xl ${cov.coversState ? 'bg-[#0D2561] text-white border border-[#0095D9]' : 'bg-slate-100 text-[#0D2561] border border-slate-300'} shadow-xs">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider ${cov.coversState ? 'text-[#7dd3fc]' : 'text-slate-500'}">
+                  <i class="fa-solid fa-map-pin mr-1"></i> Territory Coverage Priority
+                </span>
+                ${stateHighlightPill}
+              </div>
+              <div class="text-[11px] mt-1 ${cov.coversState ? 'text-slate-100' : 'text-slate-700'}">
+                <strong>Covered States:</strong> ${escapeHtml(fullStatesText)}${v.statewide ? ' <span class="text-[#FBC738] font-bold">(Statewide)</span>' : ''}
+              </div>
+              ${cityMatchBadge}
+            </div>
+          `;
+        } else {
+          const cityPreview = cov.recordedCities.length > 0
+            ? `${cov.recordedCities.slice(0, 3).join(", ")}${cov.recordedCities.length > 3 ? ` +${cov.recordedCities.length - 3} more` : ""}`
+            : (v.statewide ? "All cities statewide" : cov.hqCityState);
+
+          priorityCoverageBannerHtml = `
+            <div class="p-2.5 rounded-xl bg-[#0D2561] text-white border border-[#0095D9]/60 shadow-xs">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7dd3fc]">
+                  <i class="fa-solid fa-map-location-dot mr-1"></i> Territory Coverage
+                </span>
+                ${v.statewide
+                  ? `<span class="px-2 py-0.5 rounded bg-[#FBC738] text-[#0D2561] text-[10px] font-extrabold">★ Covers Statewide</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-[#0095D9]/30 text-white text-[10px] font-bold">${cov.coveredStates.length} State${cov.coveredStates.length === 1 ? '' : 's'}</span>`
+                }
+              </div>
+              <div class="text-xs font-extrabold text-white mt-1">
+                Covers: <span class="text-[#FBC738]">${escapeHtml(fullStatesText)}</span>
+              </div>
+              <div class="text-[11px] text-slate-200 mt-0.5 truncate" title="${escapeHtml(cov.recordedCities.join(', '))}">
+                <strong>Recorded Cities:</strong> ${escapeHtml(cityPreview)}
+              </div>
+            </div>
+          `;
+        }
+
         const card = document.createElement("div");
-        card.className = `p-3.5 rounded-xl border ${readiness.isReady ? 'border-slate-200 hover:border-[#0095D9]' : 'border-rose-300 bg-rose-50/30'} bg-[#F4F7FB] hover:bg-white transition space-y-2`;
+        card.className = `p-3.5 rounded-xl border ${cov.coversState ? 'border-[#0095D9] ring-1 ring-[#0095D9]/20' : (readiness.isReady ? 'border-slate-200 hover:border-[#0095D9]' : 'border-rose-300 bg-rose-50/30')} bg-[#F4F7FB] hover:bg-white transition space-y-2.5`;
 
         card.innerHTML = `
+          ${priorityCoverageBannerHtml}
+
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex flex-wrap items-center gap-1.5">
@@ -5099,10 +5420,9 @@
                   ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> Ready to Assign</span>`
                   : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i> On Hold</span>`
                 }
-                ${v.coversClientState ? `<span class="px-2 py-0.5 rounded-full bg-[#0095D9] text-white text-[10px] font-bold"><i class="fa-solid fa-check"></i> Covers State</span>` : ''}
               </div>
               <h4 onclick="openVendorProfileDetailModal('${v.id}')" class="cursor-pointer font-display font-extrabold text-sm text-[#0D2561] hover:text-[#0095D9] mt-1 transition">${escapeHtml(v.company)}</h4>
-              <p class="text-xs text-slate-500">HQ: ${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)} &bull; Covers: ${coveredStates.join(", ")}</p>
+              <p class="text-xs text-slate-500">HQ: ${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)}</p>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button onclick="openVendorProfileDetailModal('${v.id}')" title="View full vendor profile & card" class="px-2 py-1 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-bold transition">
@@ -5149,6 +5469,42 @@
       });
     }
 
+    function parseCityAndStateFromAddress(rawAddress) {
+      const text = (rawAddress || "").trim();
+      if (!text) return { cityName: "", stateCode: "" };
+
+      const extractedState = extractStateFromText(text);
+      let cityName = "";
+
+      const parts = text.split(",").map(p => p.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        // Check if last part is state (or state + zip)
+        const lastPart = parts[parts.length - 1];
+        const stateInLast = extractStateFromText(lastPart);
+        if (stateInLast) {
+          // Candidate city is the segment right before the state segment
+          const candidateCity = parts[parts.length - 2];
+          // Ensure candidate isn't just a street number/name if only 2 parts were given
+          if (parts.length >= 3 || !/^\d+\s+/.test(candidateCity)) {
+            cityName = candidateCity.replace(/\d{5}(-\d{4})?/, "").trim();
+          }
+        }
+      }
+
+      if (!cityName && extractedState) {
+        // Fallback: check known cities in CITY_COORDS
+        const lower = text.toLowerCase();
+        for (const cityKey of Object.keys(CITY_COORDS)) {
+          if (lower.includes(cityKey)) {
+            cityName = cityKey.replace(/\b\w/g, ch => ch.toUpperCase());
+            break;
+          }
+        }
+      }
+
+      return { cityName, stateCode: extractedState };
+    }
+
     async function calculateClientSiteDistances() {
       const input = document.getElementById("clientSiteInput").value.trim();
       if (!input) {
@@ -5162,7 +5518,10 @@
 
       try {
         const resolved = await resolveLocationCoords(input);
-        placeClientPin(input, resolved.lat, resolved.lng, resolved.stateCode || extractStateFromText(input));
+        const parsed = parseCityAndStateFromAddress(input);
+        const finalState = resolved.stateCode || parsed.stateCode || extractStateFromText(input);
+        const finalCity = resolved.cityName || parsed.cityName || "";
+        placeClientPin(input, resolved.lat, resolved.lng, finalState, finalCity);
       } finally {
         btn.innerHTML = `<i class="fa-solid fa-route"></i> Compare`;
         btn.disabled = false;
@@ -5171,11 +5530,12 @@
 
     function setQuickClientSite(label, lat, lng, stateCode) {
       document.getElementById("clientSiteInput").value = label;
-      placeClientPin(label, lat, lng, stateCode);
+      const parsed = parseCityAndStateFromAddress(label);
+      placeClientPin(label, lat, lng, stateCode || parsed.stateCode, parsed.cityName);
     }
 
-    function placeClientPin(label, lat, lng, stateCode) {
-      currentClientSite = { label, lat, lng, stateCode };
+    function placeClientPin(label, lat, lng, stateCode, cityName = "") {
+      currentClientSite = { label, lat, lng, stateCode, cityName };
       clientMarkerLayer.clearLayers();
 
       const starIcon = L.divIcon({
@@ -5195,7 +5555,7 @@
 
       refreshMapAndRankings();
       mapInstance.setView([lat, lng], 6);
-      showToast(`Calculated driving times to ${label}!`);
+      showToast(`Calculated driving times & coverage for ${label}!`);
     }
 
     function clearClientSite() {
@@ -5272,21 +5632,25 @@
         if (clean.includes(cityKey)) {
           const jitterLat = (Math.random() - 0.5) * 0.03;
           const jitterLng = (Math.random() - 0.5) * 0.03;
-          return { lat: data.lat + jitterLat, lng: data.lng + jitterLng, stateCode: data.state };
+          const formattedCity = cityKey.replace(/\b\w/g, ch => ch.toUpperCase());
+          return { lat: data.lat + jitterLat, lng: data.lng + jitterLng, stateCode: data.state, cityName: formattedCity };
         }
       }
 
       try {
-        const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=${encodeURIComponent(queryText)}&countryCode=USA&maxLocations=1&f=pjson`;
+        const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=${encodeURIComponent(queryText)}&countryCode=USA&outFields=City,RegionAbbr&maxLocations=1&f=pjson`;
         const resp = await fetch(url);
         if (resp.ok) {
           const data = await resp.json();
           if (data && data.candidates && data.candidates.length > 0) {
-            const loc = data.candidates[0].location;
+            const cand = data.candidates[0];
+            const loc = cand.location;
+            const attrs = cand.attributes || {};
             return {
               lat: parseFloat(loc.y),
               lng: parseFloat(loc.x),
-              stateCode: extractStateFromText(queryText)
+              stateCode: attrs.RegionAbbr || extractStateFromText(queryText),
+              cityName: attrs.City || ""
             };
           }
         }
@@ -5297,7 +5661,8 @@
       return {
         lat: stObj.lat + (Math.random() - 0.5) * 0.4,
         lng: stObj.lng + (Math.random() - 0.5) * 0.4,
-        stateCode: stObj.code
+        stateCode: stObj.code,
+        cityName: fallbackCity || ""
       };
     }
 
