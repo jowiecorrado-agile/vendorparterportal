@@ -393,7 +393,7 @@
         <div class="bg-[#EBF1F8] px-6 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-[#0D2561]">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[#0095D9]"></span>
-            <span><strong>Pro Tip:</strong> Many partners cover an entire state beyond their HQ city—check the <span class="text-[#0095D9] font-bold">Statewide Coverage</span> and <span class="text-emerald-700 font-bold">Good to Dispatch</span> indicators!</span>
+            <span><strong>Pro Tip:</strong> Many partners cover an entire state beyond their HQ city—check the <span class="text-[#0095D9] font-bold">Statewide Coverage</span> and <span class="text-emerald-700 font-bold">Ready to Assign</span> / <span class="text-rose-700 font-bold">On Hold</span> indicators!</span>
           </div>
           <span class="text-[#0095D9] font-bold">Role-Based Page Access & Audit Tracking Active</span>
         </div>
@@ -525,7 +525,7 @@
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0D2561]/10 text-[#0D2561] text-[11px] font-bold mb-1">
                 <i class="fa-solid fa-compass text-[#0095D9]"></i> Regional Territory Breakdown
               </div>
-              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">US Regional Dispatch Readiness</h3>
+              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">US Regional Work Order Readiness</h3>
             </div>
             <span class="text-[11px] font-semibold text-slate-500">Click a region to filter directory</span>
           </div>
@@ -600,13 +600,13 @@
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">
-                  <i class="fa-solid fa-file-contract text-rose-600"></i> Dispatch Compliance Radar
+                  <i class="fa-solid fa-file-contract text-rose-600"></i> Work Order Compliance Radar
                 </div>
                 <span id="complianceHealthPill" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Scanning...</span>
               </div>
               <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Agreement & COI Renewal Watch</h3>
               <p class="text-xs text-slate-500 mt-0.5 mb-3">
-                Flags partners with outdated agreements or pending compliance holds before dispatch.
+                Flags partners with outdated agreements, COI issues, or compliance holds before assigning work orders.
               </p>
               <div id="complianceRadarList" class="space-y-2 max-h-80 overflow-y-auto pr-1">
                 <!-- Populated dynamically -->
@@ -716,7 +716,7 @@
 
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col h-full overflow-hidden max-h-[520px] lg:max-h-none">
           <div class="border-b border-slate-200 pb-3 mb-3 shrink-0">
-            <h3 id="mapSidebarTitle" class="font-display font-extrabold text-base text-[#0D2561]">Vendor Locations & Dispatch Readiness</h3>
+            <h3 id="mapSidebarTitle" class="font-display font-extrabold text-base text-[#0D2561]">Vendor Locations & Work Order Readiness</h3>
             <p id="mapSidebarSubtitle" class="text-xs text-slate-500 mt-0.5">Enter a client facility address above to measure drive time.</p>
           </div>
           <div id="mapProximityList" class="space-y-3 overflow-y-auto pr-1 flex-1 min-h-0"></div>
@@ -949,17 +949,17 @@
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-[#0D2561] mb-1">
-              <i class="fa-solid fa-clipboard-check text-[#0095D9] mr-1"></i> Dispatch & Compliance Clearance
+              <i class="fa-solid fa-clipboard-check text-[#0095D9] mr-1"></i> Work Order & Compliance Clearance
             </label>
             <select id="formDispatchStatus" class="w-full px-3 py-2 text-xs font-bold border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#0095D9] outline-none">
               <option value="auto">Auto-Detect from Comments & Notes</option>
-              <option value="ready">Good to Dispatch (Verified & Compliant)</option>
-              <option value="hold">Do Not Dispatch — Compliance / Agreement Hold</option>
+              <option value="ready">Ready to Assign (Verified & Compliant)</option>
+              <option value="hold">On Hold — Compliance / Agreement / COI Issue</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-[#0D2561] mb-1">Compliance / Hold Reason (Shown on Proximity Map)</label>
-            <input type="text" id="formDispatchReason" placeholder="e.g. Agreement updated — good to dispatch OR Need updated COI" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
+            <input type="text" id="formDispatchReason" placeholder="e.g. Agreement & COI updated — ready to assign OR COI issue (On Hold)" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
           </div>
         </div>
 
@@ -1130,24 +1130,24 @@
         <div class="p-3.5 rounded-xl bg-[#F4F7FB] border border-slate-200 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0D2561]">
-              <i class="fa-solid fa-bolt text-[#FBC738] mr-1"></i> 1-Click Dispatch & Compliance Status (Updates Proximity Map)
+              <i class="fa-solid fa-bolt text-[#FBC738] mr-1"></i> 1-Click Work Order & Compliance Status (Updates Proximity Map)
             </span>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="applyQuickComplianceUpdate('ready', 'Agreement updated — good to dispatch')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition flex items-center gap-1">
-              <i class="fa-solid fa-circle-check"></i> Good to Dispatch (Agreement Updated)
+            <button type="button" onclick="applyQuickComplianceUpdate('ready', 'Agreement & COI updated — ready to assign')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-circle-check"></i> Ready to Assign (Agreement & COI Updated)
             </button>
-            <button type="button" onclick="applyQuickComplianceUpdate('hold', 'Outdated agreement — renew agreement before dispatch')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition flex items-center gap-1">
-              <i class="fa-solid fa-file-circle-exclamation"></i> Outdated Agreement (Hold)
+            <button type="button" onclick="applyQuickComplianceUpdate('hold', 'Outdated agreement — renew agreement before assigning work orders')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-file-circle-exclamation"></i> Outdated Agreement (On Hold)
             </button>
-            <button type="button" onclick="applyQuickComplianceUpdate('hold', 'COI expired / update needed before dispatch')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition flex items-center gap-1">
-              <i class="fa-solid fa-shield-exclamation"></i> Need Updated COI (Hold)
+            <button type="button" onclick="applyQuickComplianceUpdate('hold', 'COI issue / expired — updated COI needed before assigning work orders')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-shield-exclamation"></i> COI Issue / Expired (On Hold)
             </button>
-            <button type="button" onclick="applyQuickComplianceUpdate('hold', 'Updated W-9 needed before dispatch')" class="px-2.5 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-bold transition flex items-center gap-1">
-              <i class="fa-solid fa-file-invoice"></i> Missing Updated W-9 (Hold)
+            <button type="button" onclick="applyQuickComplianceUpdate('hold', 'Updated W-9 needed before assigning work orders')" class="px-2.5 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-file-invoice"></i> Missing Updated W-9 (On Hold)
             </button>
-            <button type="button" onclick="applyQuickComplianceUpdate('hold', 'Compliance / red flag issue — do not dispatch yet')" class="px-2.5 py-1.5 rounded-lg bg-rose-800 hover:bg-rose-900 text-white text-[11px] font-bold transition flex items-center gap-1">
-              <i class="fa-solid fa-flag"></i> Compliance / Red Flag Hold
+            <button type="button" onclick="applyQuickComplianceUpdate('hold', 'Compliance / red flag issue — On Hold')" class="px-2.5 py-1.5 rounded-lg bg-rose-800 hover:bg-rose-900 text-white text-[11px] font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-flag"></i> Compliance / Red Flag (On Hold)
             </button>
           </div>
         </div>
@@ -2174,56 +2174,87 @@
       if (v.dispatchStatus === "hold") {
         return {
           isReady: false,
-          label: "Do Not Dispatch",
-          reason: v.dispatchReason || "Compliance or agreement hold flagged by team"
+          label: "On Hold",
+          reason: v.dispatchReason || "Compliance, COI, or agreement hold flagged by team"
         };
       }
       if (v.dispatchStatus === "ready") {
         return {
           isReady: true,
-          label: "Good to Dispatch",
-          reason: v.dispatchReason || "Verified & compliant for dispatch"
+          label: "Ready to Assign",
+          reason: v.dispatchReason || "Verified & compliant — ready to assign work orders"
         };
       }
 
       const comments = v.comments || [];
       const latestComment = comments.length > 0 ? comments[comments.length - 1].text : "";
+      const allCommentsText = comments.map(c => c.text).join(" ");
+      const latestLower = latestComment.toLowerCase();
       const combinedText = `${latestComment} ${v.notes || ""}`.toLowerCase();
+      const fullHistoryText = `${allCommentsText} ${v.notes || ""}`.toLowerCase();
 
+      // Check for active compliance / COI / agreement holds in latest note/comment first
       if (
-        combinedText.includes("good to dispatch") ||
-        combinedText.includes("okay to dispatch") ||
-        combinedText.includes("agreeement updated") ||
-        combinedText.includes("agreement updated")
-      ) {
-        return {
-          isReady: true,
-          label: "Good to Dispatch",
-          reason: latestComment || "Agreement updated — good to dispatch"
-        };
-      }
-
-      if (
+        combinedText.includes("on hold") ||
         combinedText.includes("outdated") ||
         combinedText.includes("renew agreement") ||
         combinedText.includes("update agreement") ||
+        combinedText.includes("coi issue") ||
+        combinedText.includes("issue in coi") ||
+        combinedText.includes("issue in the coi") ||
         combinedText.includes("coi expired") ||
         combinedText.includes("need updated coi") ||
+        combinedText.includes("missing coi") ||
         combinedText.includes("missing updated w-9") ||
         combinedText.includes("do not dispatch") ||
         combinedText.includes("red flag")
       ) {
         return {
           isReady: false,
-          label: "Not Good to Dispatch",
-          reason: latestComment || "Outdated agreement / compliance update required"
+          label: "On Hold",
+          reason: latestComment || "Agreement / COI update required — On Hold"
+        };
+      }
+
+      // Check if Agreement and/or COI is updated & verified
+      const hasAgreementUpdated =
+        fullHistoryText.includes("agreement updated") ||
+        fullHistoryText.includes("agreeement updated") ||
+        fullHistoryText.includes("updated agreement");
+      const hasCoiUpdated =
+        fullHistoryText.includes("coi updated") ||
+        fullHistoryText.includes("updated coi") ||
+        fullHistoryText.includes("coi verified") ||
+        fullHistoryText.includes("coi & w-9 verified");
+
+      if (
+        latestLower.includes("ready to assign") ||
+        latestLower.includes("good to dispatch") ||
+        latestLower.includes("okay to dispatch") ||
+        hasAgreementUpdated ||
+        hasCoiUpdated
+      ) {
+        let autoReason = latestComment;
+        if (!autoReason) {
+          if (hasAgreementUpdated && hasCoiUpdated) {
+            autoReason = "Agreement & COI updated — Ready to Assign";
+          } else if (hasCoiUpdated) {
+            autoReason = "COI updated — Ready to Assign";
+          } else {
+            autoReason = "Agreement updated — Ready to Assign";
+          }
+        }
+        return {
+          isReady: true,
+          label: "Ready to Assign",
+          reason: autoReason
         };
       }
 
       return {
         isReady: true,
-        label: "Good to Dispatch",
-        reason: v.status === "Lead" ? "Lead in vetting — verify onboarding before PO" : "No compliance flags on file"
+        label: "Ready to Assign",
+        reason: v.status === "Lead" ? "Lead in vetting — verify onboarding before assigning work order" : "No compliance flags on file"
       };
     }
 
@@ -2253,8 +2284,8 @@
       renderAllViews();
       showToast(
         statusMode === "ready"
-          ? `${vendors[idx].company} marked GOOD TO DISPATCH!`
-          : `${vendors[idx].company} flagged: DO NOT DISPATCH YET`,
+          ? `${vendors[idx].company} marked READY TO ASSIGN!`
+          : `${vendors[idx].company} placed ON HOLD`,
         statusMode === "ready" ? "success" : "warning"
       );
     }
@@ -3206,7 +3237,7 @@
         listEl.innerHTML = `
           <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 text-center">
             <i class="fa-solid fa-circle-check text-emerald-600 text-base mb-1 block"></i>
-            All vendors are currently cleared for dispatch!
+            All vendors are currently Ready to Assign!
           </div>
         `;
         return;
@@ -3366,7 +3397,7 @@
                       </span>
                       ${v.onApp ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 text-[10px] font-bold">On APP</span>` : ''}
                       <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${readyInfo.isReady ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                        ${readyInfo.isReady ? 'Good to Dispatch' : 'Hold'}
+                        ${readyInfo.isReady ? 'Ready to Assign' : 'On Hold'}
                       </span>
                     </div>
                     <div class="font-bold text-xs text-[#0D2561] truncate mt-1">${escapeHtml(v.company)}</div>
@@ -3715,8 +3746,8 @@
                   <span>${isOnApp ? 'On APP' : 'Not on APP'}</span>
                 </button>
                 ${readiness.isReady
-                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> Good to Dispatch</span>`
-                  : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i> ${escapeHtml(readiness.label)}</span>`
+                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> Ready to Assign</span>`
+                  : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i> On Hold</span>`
                 }
                 ${v.statewide ? `<span class="px-2 py-0.5 rounded-full bg-[#0D2561] text-[#FBC738] text-[10px] font-bold">Statewide Coverage</span>` : ''}
               </div>
@@ -3820,9 +3851,14 @@
                 Set Active
               </button>
             ` : `
-              <button onclick="copyDispatchSummary('${v.id}')" class="text-xs font-bold text-[#0095D9] hover:underline flex items-center gap-1">
-                <i class="fa-regular fa-clipboard"></i> Dispatch
-              </button>
+              ${readiness.isReady
+                ? `<button onclick="copyDispatchSummary('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-xs font-bold transition flex items-center gap-1">
+                     <i class="fa-solid fa-file-signature text-[#FBC738]"></i> Assign Work Order
+                   </button>`
+                : `<button onclick="openCommentThreadModal('${v.id}')" title="${escapeHtml(readiness.reason)}" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition flex items-center gap-1">
+                     <i class="fa-solid fa-pause-circle"></i> On Hold
+                   </button>`
+              }
             `)}
           </div>
         `;
@@ -3859,8 +3895,8 @@
                 ${isOnApp ? 'On APP' : 'Not on APP'}
               </button>
               ${readiness.isReady
-                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Good to Dispatch</span>`
-                : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold">Hold</span>`
+                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Ready to Assign</span>`
+                : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold">On Hold</span>`
               }
               ${v.statewide ? `<span class="px-2 py-0.5 rounded-full bg-[#0D2561] text-[#FBC738] text-[10px] font-bold">Statewide</span>` : ''}
             </div>
@@ -4732,7 +4768,7 @@
           ${isOnApp ? '⚡ On APP (Accelerated Payment Plan)' : 'Not on APP'}
         </span>
         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${readiness.isReady ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
-          ${readiness.isReady ? 'Good to Dispatch' : readiness.label}
+          ${readiness.isReady ? 'Ready to Assign' : 'On Hold'}
         </span>
       `;
 
@@ -4760,7 +4796,7 @@
 
         <div class="p-3.5 rounded-xl border ${readiness.isReady ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <div class="font-extrabold">${readiness.isReady ? '✅ Good to Dispatch' : '⚠️ Compliance / Dispatch Hold'}</div>
+            <div class="font-extrabold">${readiness.isReady ? '✅ Ready to Assign' : '⚠️ On Hold — Compliance / Agreement / COI'}</div>
             <div class="text-[11px] mt-0.5">${escapeHtml(readiness.reason)}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -4944,7 +4980,7 @@
         document.getElementById("mapSidebarTitle").textContent = "Nearest Vendors by Driving Time";
         document.getElementById("mapSidebarSubtitle").textContent = `Ranked from closest HQ to ${currentClientSite.label}`;
       } else {
-        document.getElementById("mapSidebarTitle").textContent = "Vendor Locations & Dispatch Readiness";
+        document.getElementById("mapSidebarTitle").textContent = "Vendor Locations & Work Order Readiness";
         document.getElementById("mapSidebarSubtitle").textContent = "Enter a client facility address above to measure drive time.";
       }
 
@@ -4970,10 +5006,10 @@
 
         const readinessPopupLine = readiness.isReady
           ? `<div style="margin-top:6px; padding:4px 8px; background:#ecfdf5; border:1px solid #10b981; border-radius:6px; color:#065f46; font-size:11px; font-weight:700;">
-               ✅ Good to Dispatch
+               ✅ Ready to Assign
              </div>`
           : `<div style="margin-top:6px; padding:4px 8px; background:#fff1f2; border:1px solid #f43f5e; border-radius:6px; color:#9f1239; font-size:11px; font-weight:700;">
-               ⚠️ ${escapeHtml(readiness.label)}: ${escapeHtml(readiness.reason)}
+               ⚠️ On Hold: ${escapeHtml(readiness.reason)}
              </div>`;
 
         const popupHtml = `
@@ -5036,8 +5072,8 @@
                 </span>
                 ${v.onApp ? `<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold">⚡ On APP</span>` : ''}
                 ${readiness.isReady
-                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> Good to Dispatch</span>`
-                  : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i> ${escapeHtml(readiness.label)}</span>`
+                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> Ready to Assign</span>`
+                  : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i> On Hold</span>`
                 }
                 ${v.coversClientState ? `<span class="px-2 py-0.5 rounded-full bg-[#0095D9] text-white text-[10px] font-bold"><i class="fa-solid fa-check"></i> Covers State</span>` : ''}
               </div>
@@ -5060,7 +5096,7 @@
               : 'bg-rose-50 border border-rose-200 text-rose-900'
           }">
             <span class="truncate" title="${escapeHtml(readiness.reason)}">
-              <strong>${readiness.isReady ? 'Dispatch Ready:' : 'Hold Reason:'}</strong> ${escapeHtml(readiness.reason)}
+              <strong>${readiness.isReady ? 'Ready to Assign:' : 'On Hold Reason:'}</strong> ${escapeHtml(readiness.reason)}
             </span>
             <button type="button" onclick="openCommentThreadModal('${v.id}')" class="px-2 py-0.5 rounded bg-white border border-slate-300 hover:border-[#0095D9] text-[#0D2561] font-bold text-[10px] shrink-0 transition">
               Update
@@ -5081,7 +5117,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-600">
             <span><strong class="text-[#0D2561]">${escapeHtml(v.repName)}</strong> (${escapeHtml(v.phone)})</span>
             <button onclick="copyDispatchSummary('${v.id}')" class="text-[#0095D9] hover:underline font-bold flex items-center gap-1">
-              <i class="fa-regular fa-clipboard"></i> Copy Dispatch Info
+              <i class="fa-regular fa-clipboard"></i> Copy Vendor Info
             </button>
           </div>
         `;
@@ -5256,9 +5292,9 @@
       const v = vendors.find(item => item.id === vendorId);
       if (!v) return;
       const readiness = getVendorDispatchReadiness(v);
-      let summary = `AGILE FACILITY SOLUTIONS - VENDOR DISPATCH SUMMARY\n` +
+      let summary = `AGILE FACILITY SOLUTIONS - VENDOR WORK ORDER INFO\n` +
         `Company: ${v.company} (${v.status} | ${v.onApp ? 'On APP' : 'Not on APP'})\n` +
-        `Dispatch Clearance: ${readiness.label} (${readiness.reason})\n` +
+        `Work Order Status: ${readiness.label} (${readiness.reason})\n` +
         `Contact: ${v.repName} (${v.position})\n` +
         `Phone: ${v.phone} | Email: ${v.email}\n` +
         `HQ: ${v.hqCity}, ${v.hqState} | Coverage: ${v.coverageStates.join(", ")}\n` +
@@ -5269,7 +5305,7 @@
         summary += `\nEst. Drive to ${currentClientSite.label}: ${dist.durationText} (${dist.drivingMiles} miles)`;
       }
 
-      copyText(summary, "Dispatch summary copied to clipboard!");
+      copyText(summary, "Vendor info copied to clipboard!");
     }
 
     function copyText(text, successMsg) {
@@ -5308,7 +5344,7 @@
         return;
       }
 
-      const headers = ["Status", "On APP", "Dispatch Readiness", "Company Name", "Representative", "Position", "Email", "Phone", "HQ City", "HQ State", "Coverage States", "Statewide", "Coverage Cities", "Service Capabilities", "Notes"];
+      const headers = ["Status", "On APP", "Work Order Status", "Company Name", "Representative", "Position", "Email", "Phone", "HQ City", "HQ State", "Coverage States", "Statewide", "Coverage Cities", "Service Capabilities", "Notes"];
       const rows = list.map(v => {
         const ready = getVendorDispatchReadiness(v);
         return [
