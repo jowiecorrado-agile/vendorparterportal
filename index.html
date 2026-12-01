@@ -852,9 +852,13 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#0D2561] mb-1">State / Province Coverage</label>
-            <select id="filterState" onchange="applyDirectoryFilters()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0095D9] outline-none">
+            <select id="filterState" onchange="clearRegionFilter(false); applyDirectoryFilters();" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0095D9] outline-none">
               <option value="ALL">All US States & Canada</option>
             </select>
+            <div id="filterStateActiveBanner" class="hidden mt-1.5 flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-[#0D2561] text-[#FBC738] text-[10px] font-extrabold">
+              <span id="filterRegionActiveLabel">Region Filter Active</span>
+              <button type="button" onclick="clearRegionFilter()" class="underline hover:text-white">Clear</button>
+            </div>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#0D2561] mb-1">City, State/Province</label>
@@ -2089,7 +2093,7 @@
     let modalTempVrCandidates = [];
     let currentMatrixFilter = "ALL";
     let selectedMatrixStateCode = null;
-
+    let activeRegionFilter = null;
     let mapInstance = null;
     let baseTileLayer = null;
     let currentMapTheme = "esri";
@@ -2931,16 +2935,15 @@
 
         const card = document.createElement("div");
         card.onclick = () => {
-          const firstCovered = reg.states.find(st => vendors.some(v => v.hqState === st || (v.coverageStates || []).includes(st))) || reg.states[0];
-          filterByStateFromOverview(firstCovered);
+          filterByRegionFromOverview(reg.name);
         };
         card.className = "cursor-pointer p-4 rounded-xl bg-[#F4F7FB] hover:bg-white border border-slate-200 hover:border-[#0095D9] transition space-y-2.5";
         card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-display font-extrabold text-sm text-[#0D2561] flex items-center gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-extrabold text-sm text-[#0D2561] flex items-center gap-2 whitespace-nowrap">
               <i class="${reg.icon} text-[#0095D9]"></i> ${reg.name}
             </span>
-            <span class="px-2 py-0.5 rounded-full bg-[#0D2561] text-[#FBC738] text-[10px] font-extrabold">${regVendors.length} Vendors</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#0D2561] text-[#FBC738] text-[10px] font-extrabold whitespace-nowrap shrink-0">${regVendors.length} ${regVendors.length === 1 ? "Vendor" : "Vendors"}</span>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-600">
             <span>Territories: <strong>${coveredStCount} / ${reg.states.length}</strong></span>
@@ -3309,6 +3312,23 @@
     function filterByServiceFromOverview(svc) { resetDirectoryFilters(false); document.getElementById("filterService").value = svc; switchPage("directory"); }
     function filterByStateFromOverview(st) { resetDirectoryFilters(false); document.getElementById("filterState").value = st; switchPage("directory"); }
     function filterByStatusFromOverview(st) { resetDirectoryFilters(false); document.getElementById("filterStatus").value = st; switchPage("directory"); }
+    function filterByRegionFromOverview(regionName) {
+      resetDirectoryFilters(false);
+      activeRegionFilter = regionName;
+      const banner = document.getElementById("filterStateActiveBanner");
+      const label = document.getElementById("filterRegionActiveLabel");
+      if (banner && label) {
+        label.textContent = `Region: ${regionName}`;
+        banner.classList.remove("hidden");
+      }
+      switchPage("directory");
+    }
+    function clearRegionFilter(shouldRender = true) {
+      activeRegionFilter = null;
+      const banner = document.getElementById("filterStateActiveBanner");
+      if (banner) banner.classList.add("hidden");
+      if (shouldRender) applyDirectoryFilters();
+    }
 
     function handoffClientSiteToVrModal() {
       switchPage("requests");
@@ -4661,193 +4681,6 @@
     }
 
     // =========================================================================
-    // PAGE 4: VENDOR & LEAD DIRECTORY FUNCTIONS & MODALS
-    // =========================================================================
-    function getFilteredDirectoryVendors() {
-      const search = (document.getElementById("filterSearch")?.value || "").trim().toLowerCase();
-      const status = document.getElementById("filterStatus")?.value || "ALL";
-      const service = document.getElementById("filterService")?.value || "ALL";
-      const state = document.getElementById("filterState")?.value || "ALL";
-      const city = (document.getElementById("filterCity")?.value || "").trim().toLowerCase();
-      const appFilter = document.getElementById("filterAppStatus")?.value || "ALL";
-
-      return vendors.filter(v => {
-        if (status !== "ALL" && v.status !== status) return false;
-        if (appFilter === "ON_APP" && !v.onApp) return false;
-        if (appFilter === "NOT_ON_APP" && Boolean(v.onApp)) return false;
-        if (service !== "ALL" && !(v.services || []).includes(service)) return false;
-        if (state !== "ALL") {
-          const matchesState = v.hqState === state || (v.coverageStates || []).includes(state);
-          if (!matchesState) return false;
-        }
-        if (city) {
-          const hqMatch = (v.hqCity || "").toLowerCase().includes(city) || `${v.hqCity}, ${v.hqState}`.toLowerCase().includes(city);
-          const cityListMatch = (v.coverageCities || []).some(c => c.toLowerCase().includes(city));
-          if (!hqMatch && !cityListMatch) return false;
-        }
-        if (search) {
-          const hay = [v.company, v.repName, v.position, v.email, v.phone, v.hqCity, v.hqState, v.notes, v.createdBy, v.updatedBy, ...(v.coverageCities || []), ...(v.services || [])].join(" ").toLowerCase();
-          if (!hay.includes(search)) return false;
-        }
-        return true;
-      });
-    }
-
-    function applyDirectoryFilters() {
-      const filtered = getFilteredDirectoryVendors();
-      const countEl = document.getElementById("directoryResultCount");
-      const emptyEl = document.getElementById("directoryEmptyState");
-      const cardsEl = document.getElementById("directoryCardsContainer");
-      const tableEl = document.getElementById("directoryTableContainer");
-      if (!cardsEl || !tableEl) return;
-
-      if (countEl) countEl.textContent = `Showing ${filtered.length} of ${vendors.length} ${vendors.length === 1 ? "vendor" : "vendors"}`;
-
-      if (filtered.length === 0) {
-        if (emptyEl) emptyEl.classList.remove("hidden");
-        cardsEl.classList.add("hidden");
-        tableEl.classList.add("hidden");
-        return;
-      }
-
-      if (emptyEl) emptyEl.classList.add("hidden");
-      if (currentDirectoryView === "cards") {
-        cardsEl.classList.remove("hidden");
-        tableEl.classList.add("hidden");
-        renderDirectoryCards(filtered);
-      } else {
-        cardsEl.classList.add("hidden");
-        tableEl.classList.remove("hidden");
-        renderDirectoryTable(filtered);
-      }
-    }
-
-    function resetDirectoryFilters(shouldRender = true) {
-      ["filterSearch", "filterCity"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
-      ["filterService", "filterState", "filterStatus", "filterAppStatus"].forEach(id => { const el = document.getElementById(id); if (el) el.value = "ALL"; });
-      if (shouldRender) applyDirectoryFilters();
-    }
-
-    function setDirectoryView(viewMode) {
-      currentDirectoryView = viewMode;
-      const btnCards = document.getElementById("btnCardView");
-      const btnTable = document.getElementById("btnTableView");
-      if (btnCards && btnTable) {
-        btnCards.className = viewMode === "cards" ? "px-3 py-1 rounded-md text-xs font-bold bg-white text-[#0D2561] shadow-sm flex items-center gap-1.5" : "px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-[#0D2561] flex items-center gap-1.5";
-        btnTable.className = viewMode === "table" ? "px-3 py-1 rounded-md text-xs font-bold bg-white text-[#0D2561] shadow-sm flex items-center gap-1.5" : "px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-[#0D2561] flex items-center gap-1.5";
-      }
-      applyDirectoryFilters();
-    }
-
-    function renderDirectoryCards(list) {
-      const container = document.getElementById("directoryCardsContainer");
-      if (!container) return;
-      container.innerHTML = "";
-      list.forEach(v => {
-        const isLead = v.status === "Lead";
-        const isAvailable = v.status === "Available";
-        const badgeColor = isLead ? "bg-[#FBC738]/30 text-[#0D2561]" : (isAvailable ? "bg-teal-100 text-teal-800" : "bg-[#0095D9]/15 text-[#0D2561]");
-        const readiness = getVendorDispatchReadiness(v);
-        const isOnApp = Boolean(v.onApp);
-        const allStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
-        const swStates = getVendorStatewideStates(v);
-        const stateBadgesHtml = allStates.map(st => swStates.includes(st) ? `${st} (Statewide)` : st).join(", ");
-        const createdByLabel = v.createdBy || "Jowie Corrado";
-        const createdAtLabel = v.createdAt || "";
-        const updatedByLabel = v.updatedBy || createdByLabel;
-        const updatedAtLabel = v.updatedAt || createdAtLabel;
-
-        const card = document.createElement("div");
-        card.id = `dir-card-${v.id}`;
-        card.className = `bg-white rounded-2xl border ${readiness.isReady ? "border-slate-200 hover:border-[#0095D9]" : "border-rose-300"} shadow-sm p-5 flex flex-col justify-between transition`;
-        card.innerHTML = `
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold whitespace-nowrap ${badgeColor}">${v.status}</span>
-                <button type="button" onclick="openVendorModal('${v.id}', true)" title="Click to edit APP status" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border whitespace-nowrap transition ${isOnApp ? "bg-indigo-100 text-indigo-900 border-indigo-300" : "bg-slate-100 text-slate-500 border-slate-200 hover:border-indigo-300"}">
-                  ${isOnApp ? "⚡ On APP" : "Not on APP"}
-                </button>
-                ${readiness.isReady
-                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold whitespace-nowrap">Ready to Assign</span>`
-                  : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold whitespace-nowrap">On Hold</span>`
-                }
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button onclick="openVendorProfileDetailModal('${v.id}')" class="px-2.5 py-1 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-extrabold transition flex items-center gap-1">
-                  <i class="fa-solid fa-id-card text-[#FBC738]"></i> Vendor Card
-                </button>
-                <button onclick="openVendorModal('${v.id}')" title="Edit" class="w-7 h-7 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs flex items-center justify-center transition"><i class="fa-solid fa-pen"></i></button>
-                <button onclick="deleteVendor('${v.id}')" title="Delete" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs flex items-center justify-center transition"><i class="fa-solid fa-trash"></i></button>
-              </div>
-            </div>
-
-            <div>
-              <h3 onclick="openVendorProfileDetailModal('${v.id}')" class="cursor-pointer font-display font-extrabold text-base text-[#0D2561] hover:text-[#0095D9] leading-snug transition">${escapeHtml(v.company)}</h3>
-              <p class="text-xs text-slate-600 mt-1"><strong class="text-[#0D2561]">${escapeHtml(v.repName)}</strong> &bull; ${escapeHtml(v.position)}</p>
-            </div>
-
-            <div class="p-2.5 rounded-xl bg-[#F4F7FB] border border-slate-200 space-y-1 text-xs">
-              <div class="truncate text-[#0095D9] font-medium"><i class="fa-solid fa-envelope mr-1"></i> ${escapeHtml(v.email)}</div>
-              <div class="text-[#0D2561] font-semibold"><i class="fa-solid fa-phone text-[#0095D9] mr-1"></i> ${escapeHtml(v.phone)}</div>
-            </div>
-
-            <div class="text-xs space-y-1">
-              <p class="text-slate-600"><strong class="text-[#0D2561]">HQ:</strong> ${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)}</p>
-              <p class="text-slate-600"><strong class="text-[#0D2561]">Coverage:</strong> <span class="font-bold text-[#0095D9]">${escapeHtml(stateBadgesHtml)}</span></p>
-            </div>
-
-            <div class="flex flex-wrap gap-1">
-              ${(v.services || []).map(svc => `<span class="px-2 py-0.5 rounded-md bg-[#EBF1F8] text-[#0D2561] text-[10px] font-semibold border border-slate-200">${escapeHtml(svc)}</span>`).join("")}
-            </div>
-          </div>
-
-          <div class="pt-3 mt-3 border-t border-slate-100 space-y-2.5">
-            <div class="text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-1 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-              <span><i class="fa-solid fa-user-plus text-[#0095D9] mr-1"></i>Added by <strong class="text-[#0D2561]">${escapeHtml(createdByLabel)}</strong>${createdAtLabel ? ` (${escapeHtml(createdAtLabel)})` : ""}</span>
-              <span><i class="fa-solid fa-pen-to-square text-[#0095D9] mr-1"></i>Edited by <strong class="text-[#0D2561]">${escapeHtml(updatedByLabel)}</strong>${updatedAtLabel ? ` (${escapeHtml(updatedAtLabel)})` : ""}</span>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <button onclick="focusVendorOnMap('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-location-dot text-[#0095D9] mr-1"></i>Map</button>
-                <button onclick="openCommentThreadModal('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-comments text-[#0095D9] mr-1"></i>${(v.comments || []).length}</button>
-              </div>
-              <button onclick="copyDispatchSummary('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-xs font-bold transition">Copy Vendor Card</button>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function renderDirectoryTable(list) {
-      const tbody = document.getElementById("directoryTableBody");
-      if (!tbody) return;
-      tbody.innerHTML = "";
-      list.forEach(v => {
-        const allStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
-        const swStates = getVendorStatewideStates(v);
-        const tr = document.createElement("tr");
-        tr.className = "hover:bg-[#F4F7FB] transition";
-        tr.innerHTML = `
-          <td class="py-3 px-4 font-bold text-[#0D2561]">
-            ${escapeHtml(v.company)} <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-100">${v.status}</span>
-            <div class="text-[10px] font-normal text-slate-500 mt-0.5">Added by <strong>${escapeHtml(v.createdBy || "Jowie Corrado")}</strong> • Edited by <strong>${escapeHtml(v.updatedBy || v.createdBy || "Jowie Corrado")}</strong></div>
-          </td>
-          <td class="py-3 px-4">${escapeHtml(v.repName)} (${escapeHtml(v.phone)})</td>
-          <td class="py-3 px-4">${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)} • ${allStates.map(s => swStates.includes(s) ? `${s} (Statewide)` : s).join(", ")}</td>
-          <td class="py-3 px-4">${(v.services || []).join(", ")}</td>
-          <td class="py-3 px-4 text-right whitespace-nowrap">
-            <button onclick="openVendorProfileDetailModal('${v.id}')" class="px-2.5 py-1 rounded-lg bg-[#0D2561] text-white text-xs font-bold mr-1">Vendor Card</button>
-            <button onclick="openVendorModal('${v.id}')" class="px-2 py-1 rounded-lg bg-[#EBF1F8] text-[#0D2561] text-xs font-bold mr-1"><i class="fa-solid fa-pen"></i></button>
-            <button onclick="deleteVendor('${v.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // =========================================================================
     // VENDOR REQUESTS QUEUE (VR) RENDERING & HELPERS
     // =========================================================================
     function formatVrDueDateBadge(dueDateStr, status) {
@@ -4975,6 +4808,198 @@
           </div>
         `;
         container.appendChild(card);
+      });
+    }
+
+    function setDirectoryView(viewMode) {
+      currentDirectoryView = viewMode;
+      const btnCards = document.getElementById("btnCardView");
+      const btnTable = document.getElementById("btnTableView");
+      if (btnCards && btnTable) {
+        btnCards.className = viewMode === "cards" ? "px-3 py-1 rounded-md text-xs font-bold bg-white text-[#0D2561] shadow-sm flex items-center gap-1.5" : "px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-[#0D2561] flex items-center gap-1.5";
+        btnTable.className = viewMode === "table" ? "px-3 py-1 rounded-md text-xs font-bold bg-white text-[#0D2561] shadow-sm flex items-center gap-1.5" : "px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-[#0D2561] flex items-center gap-1.5";
+      }
+      applyDirectoryFilters();
+    }
+
+    function getFilteredDirectoryVendors() {
+      const search = (document.getElementById("filterSearch")?.value || "").trim().toLowerCase();
+      const status = document.getElementById("filterStatus")?.value || "ALL";
+      const service = document.getElementById("filterService")?.value || "ALL";
+      const state = document.getElementById("filterState")?.value || "ALL";
+      const city = (document.getElementById("filterCity")?.value || "").trim().toLowerCase();
+      const appFilter = document.getElementById("filterAppStatus")?.value || "ALL";
+
+      return vendors.filter(v => {
+        if (status !== "ALL" && v.status !== status) return false;
+        if (appFilter === "ON_APP" && !v.onApp) return false;
+        if (appFilter === "NOT_ON_APP" && Boolean(v.onApp)) return false;
+        if (service !== "ALL" && !(v.services || []).includes(service)) return false;
+        if (activeRegionFilter) {
+          const regObj = US_REGIONS.find(r => r.name === activeRegionFilter);
+          if (regObj) {
+            const vStates = new Set([v.hqState, ...(v.coverageStates || [])]);
+            if (!regObj.states.some(st => vStates.has(st))) return false;
+          }
+        } else if (state !== "ALL") {
+          const matchesState = v.hqState === state || (v.coverageStates || []).includes(state);
+          if (!matchesState) return false;
+        }
+        if (city) {
+          const hqMatch = (v.hqCity || "").toLowerCase().includes(city) || `${v.hqCity}, ${v.hqState}`.toLowerCase().includes(city);
+          const cityListMatch = (v.coverageCities || []).some(c => c.toLowerCase().includes(city));
+          if (!hqMatch && !cityListMatch) return false;
+        }
+        if (search) {
+          const hay = [v.company, v.repName, v.position, v.email, v.phone, v.hqCity, v.hqState, v.notes, v.createdBy, v.updatedBy, ...(v.coverageCities || []), ...(v.services || [])].join(" ").toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+    }
+
+    function applyDirectoryFilters() {
+      const filtered = getFilteredDirectoryVendors();
+      const countEl = document.getElementById("directoryResultCount");
+      const emptyEl = document.getElementById("directoryEmptyState");
+      const cardsEl = document.getElementById("directoryCardsContainer");
+      const tableEl = document.getElementById("directoryTableContainer");
+      if (!cardsEl || !tableEl) return;
+
+      if (countEl) countEl.textContent = `Showing ${filtered.length} of ${vendors.length} ${vendors.length === 1 ? "vendor" : "vendors"}`;
+
+      if (filtered.length === 0) {
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        cardsEl.classList.add("hidden");
+        tableEl.classList.add("hidden");
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add("hidden");
+      if (currentDirectoryView === "cards") {
+        cardsEl.classList.remove("hidden");
+        tableEl.classList.add("hidden");
+        renderDirectoryCards(filtered);
+      } else {
+        cardsEl.classList.add("hidden");
+        tableEl.classList.remove("hidden");
+        renderDirectoryTable(filtered);
+      }
+    }
+
+    function renderDirectoryCards(list) {
+      const container = document.getElementById("directoryCardsContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      list.forEach(v => {
+        const isLead = v.status === "Lead";
+        const isAvailable = v.status === "Available";
+        const badgeColor = isLead ? "bg-[#FBC738]/30 text-[#0D2561]" : (isAvailable ? "bg-teal-100 text-teal-800" : "bg-[#0095D9]/15 text-[#0D2561]");
+        const readiness = getVendorDispatchReadiness(v);
+        const isOnApp = Boolean(v.onApp);
+        const allStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
+        const swStates = getVendorStatewideStates(v);
+        const stateBadgesHtml = allStates.map(st => swStates.includes(st) ? `${st} (Statewide)` : st).join(", ");
+        const createdByLabel = v.createdBy || "Jowie Corrado";
+        const createdAtLabel = v.createdAt || "";
+        const updatedByLabel = v.updatedBy || createdByLabel;
+        const updatedAtLabel = v.updatedAt || createdAtLabel;
+
+        const card = document.createElement("div");
+        card.id = `dir-card-${v.id}`;
+        card.className = `bg-white rounded-2xl border ${readiness.isReady ? "border-slate-200 hover:border-[#0095D9]" : "border-rose-300"} shadow-sm p-5 flex flex-col justify-between transition`;
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold whitespace-nowrap ${badgeColor}">${v.status}</span>
+                <button type="button" onclick="openVendorModal('${v.id}', true)" title="Click to edit APP status" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border whitespace-nowrap transition ${isOnApp ? "bg-indigo-100 text-indigo-900 border-indigo-300" : "bg-slate-100 text-slate-500 border-slate-200 hover:border-indigo-300"}">
+                  ${isOnApp ? "⚡ On APP" : "Not on APP"}
+                </button>
+                ${readiness.isReady
+                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold whitespace-nowrap">Ready to Assign</span>`
+                  : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold whitespace-nowrap">On Hold</span>`
+                }
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openVendorProfileDetailModal('${v.id}')" class="px-2.5 py-1 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-extrabold transition flex items-center gap-1">
+                  <i class="fa-solid fa-id-card text-[#FBC738]"></i> Vendor Card
+                </button>
+                <button onclick="openVendorModal('${v.id}')" title="Edit" class="w-7 h-7 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs flex items-center justify-center transition"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteVendor('${v.id}')" title="Delete" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs flex items-center justify-center transition"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div>
+              <h3 onclick="openVendorProfileDetailModal('${v.id}')" class="cursor-pointer font-display font-extrabold text-base text-[#0D2561] hover:text-[#0095D9] leading-snug transition">${escapeHtml(v.company)}</h3>
+              <p class="text-xs text-slate-600 mt-1"><strong class="text-[#0D2561]">${escapeHtml(v.repName)}</strong> &bull; ${escapeHtml(v.position)}</p>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-[#F4F7FB] border border-slate-200 space-y-1 text-xs">
+              <div class="truncate text-[#0095D9] font-medium"><i class="fa-solid fa-envelope mr-1"></i> ${escapeHtml(v.email)}</div>
+              <div class="text-[#0D2561] font-semibold"><i class="fa-solid fa-phone text-[#0095D9] mr-1"></i> ${escapeHtml(v.phone)}</div>
+            </div>
+
+            <div class="text-xs space-y-1">
+              <p class="text-slate-600"><strong class="text-[#0D2561]">HQ:</strong> ${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)}</p>
+              <p class="text-slate-600"><strong class="text-[#0D2561]">Coverage:</strong> <span class="font-bold text-[#0095D9]">${escapeHtml(stateBadgesHtml)}</span></p>
+            </div>
+
+            <div class="flex flex-wrap gap-1">
+              ${(v.services || []).map(svc => `<span class="px-2 py-0.5 rounded-md bg-[#EBF1F8] text-[#0D2561] text-[10px] font-semibold border border-slate-200">${escapeHtml(svc)}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="pt-3 mt-3 border-t border-slate-100 space-y-2.5">
+            <div class="text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-1 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+              <span><i class="fa-solid fa-user-plus text-[#0095D9] mr-1"></i>Added by <strong class="text-[#0D2561]">${escapeHtml(createdByLabel)}</strong>${createdAtLabel ? ` (${escapeHtml(createdAtLabel)})` : ""}</span>
+              <span><i class="fa-solid fa-pen-to-square text-[#0095D9] mr-1"></i>Edited by <strong class="text-[#0D2561]">${escapeHtml(updatedByLabel)}</strong>${updatedAtLabel ? ` (${escapeHtml(updatedAtLabel)})` : ""}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button onclick="focusVendorOnMap('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-location-dot text-[#0095D9] mr-1"></i>Map</button>
+                <button onclick="openCommentThreadModal('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-comments text-[#0095D9] mr-1"></i>${(v.comments || []).length}</button>
+              </div>
+              <button onclick="copyDispatchSummary('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-xs font-bold transition">Copy Vendor Card</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function resetDirectoryFilters(shouldRender = true) {
+      activeRegionFilter = null;
+      document.getElementById("filterStateActiveBanner")?.classList.add("hidden");
+      ["filterSearch", "filterCity"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+      ["filterService", "filterState", "filterStatus", "filterAppStatus"].forEach(id => { const el = document.getElementById(id); if (el) el.value = "ALL"; });
+      if (shouldRender) applyDirectoryFilters();
+    }
+
+    function renderDirectoryTable(list) {
+      const tbody = document.getElementById("directoryTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      list.forEach(v => {
+        const allStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
+        const swStates = getVendorStatewideStates(v);
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-[#F4F7FB] transition";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-[#0D2561]">
+            ${escapeHtml(v.company)} <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-100">${v.status}</span>
+            <div class="text-[10px] font-normal text-slate-500 mt-0.5">Added by <strong>${escapeHtml(v.createdBy || "Jowie Corrado")}</strong> • Edited by <strong>${escapeHtml(v.updatedBy || v.createdBy || "Jowie Corrado")}</strong></div>
+          </td>
+          <td class="py-3 px-4">${escapeHtml(v.repName)} (${escapeHtml(v.phone)})</td>
+          <td class="py-3 px-4">${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)} • ${allStates.map(s => swStates.includes(s) ? `${s} (Statewide)` : s).join(", ")}</td>
+          <td class="py-3 px-4">${(v.services || []).join(", ")}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <button onclick="openVendorProfileDetailModal('${v.id}')" class="px-2.5 py-1 rounded-lg bg-[#0D2561] text-white text-xs font-bold mr-1">Vendor Card</button>
+            <button onclick="openVendorModal('${v.id}')" class="px-2 py-1 rounded-lg bg-[#EBF1F8] text-[#0D2561] text-xs font-bold mr-1"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="deleteVendor('${v.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        `;
+        tbody.appendChild(tr);
       });
     }
 
