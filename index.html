@@ -410,36 +410,36 @@
 
         <div onclick="switchPage('map')" class="cursor-pointer bg-white p-5 rounded-xl border border-slate-200 border-l-4 border-l-[#0D2561] hover:border-[#0095D9] shadow-sm flex items-start justify-between transition">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[#0D2561]">US States Covered</p>
-            <h3 id="kpiStatesCovered" class="text-3xl font-display font-extrabold text-[#0D2561] mt-1">0 <span class="text-sm font-normal text-slate-400">/ 50</span></h3>
-            <p class="text-xs text-[#0095D9] font-semibold mt-1.5">View proximity map</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#0D2561]">States & Provinces</p>
+            <h3 id="kpiStatesCovered" class="text-3xl font-display font-extrabold text-[#0D2561] mt-1">0 <span class="text-sm font-normal text-slate-400">/ 63</span></h3>
+            <p class="text-xs text-[#0095D9] font-semibold mt-1.5">US & Canada coverage</p>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-[#0095D9]/10 text-[#0D2561] flex items-center justify-center text-lg"><i class="fa-solid fa-flag-usa"></i></div>
+          <div class="w-11 h-11 rounded-xl bg-[#0095D9]/10 text-[#0D2561] flex items-center justify-center text-lg"><i class="fa-solid fa-earth-americas"></i></div>
         </div>
       </div>
 
-      <!-- 3. INTERACTIVE 50-STATE NATIONAL COVERAGE MATRIX & GAP ANALYZER -->
+      <!-- 3. INTERACTIVE 50-STATE & CANADA COVERAGE MATRIX & GAP ANALYZER -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0095D9]/15 text-[#0D2561] text-xs font-bold mb-1 border border-[#0095D9]/30">
-              <i class="fa-solid fa-map text-[#0095D9]"></i> Live 50-State Footprint & Recruiting Matrix
+              <i class="fa-solid fa-map text-[#0095D9]"></i> Live US & Canada Footprint Matrix
             </div>
-            <h3 class="font-display font-extrabold text-xl text-[#0D2561]">50-State National Coverage Matrix & Gap Analyzer</h3>
+            <h3 class="font-display font-extrabold text-xl text-[#0D2561]">50-State & Canada National Coverage Matrix</h3>
             <p class="text-xs text-slate-600 mt-0.5">
-              Click any of the 50 states to inspect active/available partners, dispatch readiness, covered services, or launch a 1-click recruiting lead.
+              Click any US state or Canadian province/territory to inspect active/available partners, dispatch readiness, or launch a 1-click recruiting lead.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 bg-[#EBF1F8] p-1 rounded-xl border border-slate-200">
             <button onclick="setMatrixFilter('ALL')" id="matrixFilter-ALL" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0D2561] text-white transition">
-              All 50 States
+              All Territories
             </button>
             <button onclick="setMatrixFilter('COVERED')" id="matrixFilter-COVERED" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0D2561] hover:bg-white transition">
-              Covered States
+              Covered
             </button>
             <button onclick="setMatrixFilter('STATEWIDE')" id="matrixFilter-STATEWIDE" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0D2561] hover:bg-white transition">
-              Statewide Partners
+              State/Province-Wide
             </button>
             <button onclick="setMatrixFilter('UNCOVERED')" id="matrixFilter-UNCOVERED" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0D2561] hover:bg-white transition">
               Uncovered / Recruit
@@ -450,7 +450,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex flex-wrap items-center gap-4 font-semibold text-[#0D2561]">
             <span class="flex items-center gap-1.5">
-              <span class="w-3.5 h-3.5 rounded bg-[#0D2561] inline-block"></span> Statewide Partner Covered
+              <span class="w-3.5 h-3.5 rounded bg-[#0D2561] inline-block"></span> Statewide / Province-Wide
             </span>
             <span class="flex items-center gap-1.5">
               <span class="w-3.5 h-3.5 rounded bg-[#0095D9] inline-block"></span> Active / Available Partner(s)
@@ -467,10 +467,21 @@
 
         <div id="fiftyStateMatrixGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
 
+        <!-- Canada Provinces & Territories Row -->
+        <div class="pt-3 border-t border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0D2561] flex items-center gap-1.5">
+              <i class="fa-brands fa-canadian-maple-leaf text-rose-600"></i> Canada — Provinces & Territories (13)
+            </span>
+            <span id="canadaMatrixSummaryStats" class="text-xs font-bold text-[#0095D9]"></span>
+          </div>
+          <div id="canadaMatrixGrid" class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-13 gap-2"></div>
+        </div>
+
         <div id="stateInspectorDrawer" class="hidden rounded-xl bg-[#F4F7FB] border-2 border-[#0095D9] p-4 sm:p-5 fade-in"></div>
       </div>
 
-      <!-- 4. REGIONAL TERRITORY BREAKDOWN (LEFT) & RECENT TEAM ACTIVITY FEED (RIGHT) -->
+      <!-- 4. REGIONAL TERRITORY BREAKDOWN (LEFT) + RECENT TEAM ACTIVITY FEED (RIGHT) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -478,11 +489,11 @@
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0D2561]/10 text-[#0D2561] text-[11px] font-bold mb-1">
                 <i class="fa-solid fa-compass text-[#0095D9]"></i> Regional Territory Breakdown
               </div>
-              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">US Regional Work Order Readiness</h3>
+              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">North America Work Order Readiness</h3>
             </div>
             <span class="text-[11px] font-semibold text-slate-500">Click a region to filter directory</span>
           </div>
-          <div id="regionalReadinessGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+          <div id="regionalReadinessGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
         </div>
 
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
@@ -496,42 +507,68 @@
         </div>
       </div>
 
-      <!-- 5. NATIONAL ACCOUNTS SOURCING PIPELINE (LEFT) & WORK ORDER COMPLIANCE RADAR (RIGHT) — ALIGNED ROW -->
+      <!-- 5. NATIONAL ACCOUNTS SOURCING PIPELINE (LEFT) + WORK ORDER COMPLIANCE RADAR (RIGHT) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 flex flex-col">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBC738]/30 text-[#0D2561] text-[11px] font-extrabold mb-1">
-                <i class="fa-solid fa-clipboard-list text-[#0D2561]"></i> National Accounts Sourcing Pipeline
+        <!-- LEFT: Vendor Requests Queue (VR) Snapshot -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4 flex-1 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBC738]/30 text-[#0D2561] text-[11px] font-extrabold mb-1">
+                  <i class="fa-solid fa-clipboard-list text-[#0D2561]"></i> National Accounts Sourcing Pipeline
+                </div>
+                <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Vendor Requests Queue (VR)</h3>
               </div>
-              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Vendor Requests Queue (VR) Snapshot</h3>
+              <div class="flex items-center gap-2">
+                <button onclick="switchPage('requests'); openVrModal();" class="px-2.5 py-1.5 rounded-lg bg-[#FBC738] hover:bg-[#facc15] text-[#0D2561] text-xs font-extrabold transition">
+                  + New VR
+                </button>
+                <button onclick="switchPage('requests')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition">
+                  View Queue
+                </button>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <span id="overviewVrCountBadge" class="px-2.5 py-1 rounded-full bg-[#0D2561] text-[#FBC738] text-[11px] font-extrabold">0 in queue</span>
-              <button onclick="switchPage('requests')" class="text-xs font-bold text-[#0095D9] hover:underline">Full Queue &rarr;</button>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-amber-50 border border-amber-200">
+                <span class="text-[10px] font-bold text-amber-800 uppercase block">Open / Sourcing</span>
+                <strong id="ovVrOpenCount" class="text-base font-display font-extrabold text-amber-700">0</strong>
+              </div>
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200">
+                <span class="text-[10px] font-bold text-[#0095D9] uppercase block">In Progress</span>
+                <strong id="ovVrProgressCount" class="text-base font-display font-extrabold text-[#0095D9]">0</strong>
+              </div>
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+                <span class="text-[10px] font-bold text-emerald-800 uppercase block">Endorsed</span>
+                <strong id="ovVrEndorsedCount" class="text-base font-display font-extrabold text-emerald-700">0</strong>
+              </div>
             </div>
+
+            <div id="overviewVrQueueList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1 flex-1"></div>
           </div>
-          <div id="overviewVrQueueList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1 flex-1"></div>
         </div>
 
-        <div id="complianceRadarCard" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 flex flex-col">
-          <div class="flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">
-                <i class="fa-solid fa-file-contract text-rose-600"></i> Work Order Compliance Radar
+        <!-- RIGHT: Work Order Compliance Radar (Active Partners Only) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4 flex-1 flex flex-col">
+            <div class="border-b border-slate-100 pb-3">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">
+                  <i class="fa-solid fa-file-contract text-rose-600"></i> Work Order Compliance Radar
+                </div>
+                <span id="complianceHealthPill" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Scanning...</span>
               </div>
-              <span id="complianceHealthPill" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Scanning...</span>
+              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Agreement & COI Renewal Watch</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Monitors <strong>Active Partners</strong> with outdated agreements, COI issues, or compliance holds before dispatching work orders.
+              </p>
             </div>
-            <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Agreement & COI Renewal Watch</h3>
-            <p class="text-xs text-slate-500 mt-0.5 mb-3">
-              Flags <strong>Active Partners</strong> with outdated agreements, COI issues, or compliance holds before dispatching work orders.
-            </p>
             <div id="complianceRadarList" class="space-y-2 max-h-80 overflow-y-auto pr-1 flex-1"></div>
           </div>
         </div>
       </div>
 
-      <!-- 6. COVERAGE ACROSS OUR 14 CORE SERVICES + INSTANT TRADE CHECK (LEFT) & AUTOMATED COORDINATOR INTELLIGENCE + ACTIVE FOOTPRINTS (RIGHT) -->
+      <!-- 6. COVERAGE ACROSS OUR 14 CORE SERVICES + SMART GAP DETECTOR (LEFT) & INSTANT TRADE CHECK + FOOTPRINTS (RIGHT) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 space-y-6">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
@@ -545,22 +582,7 @@
             <div id="serviceBreakdownChart" class="space-y-2.5"></div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
-            <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0095D9]/15 text-[#0D2561] text-[11px] font-bold mb-1">
-                <i class="fa-solid fa-magnifying-glass-location text-[#0095D9]"></i> Instant Trade Check
-              </div>
-              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Quick Service-by-State Lookup</h3>
-              <p class="text-xs text-slate-500 mt-0.5 mb-3">
-                Select any of our 14 core services to immediately see which states/provinces have active partners vs. where we need sourcing.
-              </p>
-              <select id="overviewServiceLookupSelect" onchange="renderOverviewServiceLookup()" class="w-full px-3 py-2 text-sm font-semibold text-[#0D2561] border border-slate-300 rounded-xl bg-[#F4F7FB] focus:ring-2 focus:ring-[#0095D9] outline-none mb-4"></select>
-              <div id="overviewServiceLookupResult" class="space-y-3"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 space-y-6">
+          <!-- Automated Coordinator Intelligence (Placed below 14 Core Services) -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -575,9 +597,26 @@
                 </button>
               </div>
               <p class="text-xs text-slate-500 mb-4">
-                Automatically scans our network and 14 core facility services to surface pending leads ready for activation and high-priority recruiting opportunities.
+                Automatically scans our US & Canada network and 14 core facility services to surface pending leads ready for activation and high-priority recruiting opportunities.
               </p>
               <div id="smartGapDetectorList" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Instant Trade Check (Placed above Active State & Province Footprints) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0095D9]/15 text-[#0D2561] text-[11px] font-bold mb-1">
+                <i class="fa-solid fa-magnifying-glass-location text-[#0095D9]"></i> Instant Trade Check
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Quick Service-by-State/Province Lookup</h3>
+              <p class="text-xs text-slate-500 mt-0.5 mb-3">
+                Select any of our 14 core services to immediately see which US states & Canadian provinces have partners vs. where we need sourcing.
+              </p>
+              <select id="overviewServiceLookupSelect" onchange="renderOverviewServiceLookup()" class="w-full px-3 py-2 text-sm font-semibold text-[#0D2561] border border-slate-300 rounded-xl bg-[#F4F7FB] focus:ring-2 focus:ring-[#0095D9] outline-none mb-4"></select>
+              <div id="overviewServiceLookupResult" class="space-y-3"></div>
             </div>
           </div>
 
@@ -585,7 +624,7 @@
             <h3 class="font-display font-bold text-base text-[#0D2561] mb-1 flex items-center gap-2">
               <i class="fa-solid fa-location-dot text-[#0095D9]"></i> Active State & Province Footprints
             </h3>
-            <p class="text-xs text-slate-500 mb-4">Click a badge to view all vendors servicing that state or Canadian province.</p>
+            <p class="text-xs text-slate-500 mb-4">Click a state or province badge to view all vendors servicing that territory.</p>
             <div id="stateFootprintPills" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
@@ -598,7 +637,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <h2 class="font-display font-extrabold text-xl text-[#0D2561]">Site Proximity and Drive Time Estimator</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Enter a client facility address below to calculate driving hours, mileage, state/province coverage, and whether the searched City, State/Province is recorded on their Vendor Card.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Enter a US or Canadian client facility address below to calculate driving hours, mileage, state/province coverage, and whether the searched City, State/Province is recorded on their Vendor Card.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnSwitchMapStyle" onclick="toggleMapBaseLayer()" class="px-3 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-slate-200 text-[#0D2561] text-xs font-bold border border-slate-200 transition">
@@ -631,9 +670,9 @@
           </div>
 
           <div class="lg:col-span-2">
-            <label class="block text-[11px] font-bold text-[#0D2561] mb-1">Filter State / Province</label>
+            <label class="block text-[11px] font-bold text-[#0D2561] mb-1">State / Province</label>
             <select id="mapFilterState" onchange="refreshMapAndRankings()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0095D9] outline-none">
-              <option value="ALL">All US States & Canada</option>
+              <option value="ALL">All US & Canada</option>
             </select>
           </div>
 
@@ -699,7 +738,7 @@
               <i class="fa-solid fa-clipboard-check text-[#0D2561]"></i> National Accounts Sourcing Queue
             </div>
             <h2 class="font-display font-extrabold text-xl text-[#0D2561]">Vendor Requests Queue (VR)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Queue local vendor sourcing requests, track interested vendor candidates, facility type, required service, frequency, endorsement due date, and team collaboration notes.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Queue local vendor sourcing requests across US & Canada, track interested vendor candidates, facility type, required service, frequency, endorsement due date, and team collaboration notes.</p>
           </div>
           <button onclick="openVrModal()" class="px-4 py-2.5 rounded-xl bg-[#FBC738] hover:bg-[#facc15] text-[#0D2561] text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-2 shrink-0">
             <i class="fa-solid fa-plus"></i> Create Vendor Request (VR)
@@ -780,7 +819,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <h2 class="font-display font-extrabold text-xl text-[#0D2561]">Vendor Partner & Lead Directory</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Filter by Active, Available, or Leads, Accelerated Payment Plan (APP), 14 core facility services, US states & Canadian provinces, city, or keyword. Click <strong>Vendor Card</strong> on any partner to view their compiled profile.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Filter by Active, Available, or Leads, Accelerated Payment Plan (APP), 14 core facility services, US States & Canadian Provinces, city, or keyword. Click <strong>Vendor Card</strong> on any partner to view their compiled profile.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="bg-[#EBF1F8] p-1 rounded-lg border border-slate-200 flex items-center gap-1">
@@ -818,8 +857,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#0D2561] mb-1">City, State / Prov</label>
-            <input type="text" id="filterCity" oninput="applyDirectoryFilters()" placeholder="e.g. Manchester, NH or Toronto, ON" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0095D9] outline-none" />
+            <label class="block text-[11px] font-bold text-[#0D2561] mb-1">City, State/Province</label>
+            <input type="text" id="filterCity" oninput="applyDirectoryFilters()" placeholder="e.g. Toronto, ON..." class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0095D9] outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#0D2561] mb-1">Partner Status</label>
@@ -880,10 +919,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <h2 class="font-display font-extrabold text-xl text-[#0D2561]">Deleted Leads & Archive Log</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Audit trail of deleted vendors, leads, and Vendor Requests (VR) with 1-click restoration.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Audit trail of deleted vendors and leads with 1-click restoration.</p>
           </div>
           <div class="flex items-center gap-2">
-            <input type="text" id="deletedSearchInput" oninput="renderDeletedPage()" placeholder="Search deleted company, VR, user..." class="w-full sm:w-72 px-3 py-2 text-xs bg-[#F4F7FB] border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
+            <input type="text" id="deletedSearchInput" oninput="renderDeletedPage()" placeholder="Search deleted company, user..." class="w-full sm:w-72 px-3 py-2 text-xs bg-[#F4F7FB] border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
             <button onclick="clearAllDeletedArchive()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs font-bold border border-rose-200 transition shrink-0">
               <i class="fa-solid fa-trash-can mr-1"></i> Clear Archive
             </button>
@@ -973,23 +1012,6 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-[#0D2561] mb-1">
-              <i class="fa-solid fa-clipboard-check text-[#0095D9] mr-1"></i> Work Order & Compliance Clearance
-            </label>
-            <select id="formDispatchStatus" class="w-full px-3 py-2 text-xs font-bold border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#0095D9] outline-none">
-              <option value="auto">Auto-Detect from Comments & Notes</option>
-              <option value="ready">Ready to Assign (Verified & Compliant)</option>
-              <option value="hold">On Hold — Compliance / Agreement / COI Issue</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#0D2561] mb-1">Compliance / Hold Reason</label>
-            <input type="text" id="formDispatchReason" placeholder="e.g. Agreement & COI updated — ready to assign" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
-          </div>
-        </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label class="block text-xs font-bold text-[#0D2561] mb-1">Representative Name *</label>
@@ -1052,7 +1074,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-[#0D2561] mb-1">HQ Street Address (Optional)</label>
-            <input type="text" id="formStreet" placeholder="4820 W Kennedy Blvd" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
+            <input type="text" id="formStreet" placeholder="4820 W Kennedy Blvd or 100 King St W" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-[#0D2561] mb-1">HQ City *</label>
@@ -1060,25 +1082,25 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-[#0D2561] mb-1">HQ State / Province *</label>
-            <select id="formHqState" onchange="syncHqStateIntoCoverage()" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none"></select>
+            <select id="formHqState" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none"></select>
           </div>
         </div>
 
-        <!-- Per-State/Province Statewide & Partial City Coverage Areas -->
+        <!-- Per-State / Province Statewide & Partial City Coverage Areas -->
         <div class="p-4 rounded-xl bg-[#F4F7FB] border border-slate-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <label class="text-xs font-extrabold text-[#0D2561] block">Confirmed Service Coverage Areas (Statewide / Province-wide vs. Specific Cities)</label>
-              <span class="text-[11px] text-slate-500">Click any added state or Canadian province badge below to toggle between <strong>Statewide / Province-wide</strong> and <strong>Partial / Specific Cities</strong>.</span>
+              <label class="text-xs font-extrabold text-[#0D2561] block">Confirmed Service Coverage Areas (US States, Canadian Provinces & Cities)</label>
+              <span class="text-[11px] text-slate-500">Add states, Canadian provinces, or specific cities below. Click any added badge to toggle <strong>Statewide / Province-Wide</strong> vs. <strong>Specific Cities</strong>.</span>
             </div>
           </div>
 
           <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
             <label class="block text-[11px] font-bold text-[#0D2561]">
-              <i class="fa-solid fa-wand-magic-sparkles text-[#0095D9] mr-1"></i> Smart Bulk Paste Coverage (e.g. "Florida Statewide, Toronto, ON, Vancouver, BC")
+              <i class="fa-solid fa-wand-magic-sparkles text-[#0095D9] mr-1"></i> Smart Bulk Paste Coverage (e.g. "Florida Statewide, Toronto, ON, Ontario Statewide")
             </label>
             <div class="flex gap-2">
-              <textarea id="bulkCoverageInput" rows="2" placeholder="Paste cities or states/provinces (e.g. Florida Statewide, Biloxi, MS, Toronto, ON)" class="flex-1 px-3 py-1.5 text-xs bg-[#F4F7FB] border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-[#0095D9]"></textarea>
+              <textarea id="bulkCoverageInput" rows="2" placeholder="Paste US/Canada cities, states, or provinces (e.g. Florida Statewide, Toronto, ON, Vancouver, BC)" class="flex-1 px-3 py-1.5 text-xs bg-[#F4F7FB] border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-[#0095D9]"></textarea>
               <button type="button" onclick="parseAndAddBulkCoverage()" class="px-4 py-1.5 rounded-lg bg-[#0095D9] hover:bg-[#0284c7] text-white text-xs font-bold shrink-0 transition flex items-center gap-1">
                 <i class="fa-solid fa-bolt text-[#FBC738]"></i> Auto-Parse & Add
               </button>
@@ -1087,7 +1109,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div class="min-w-0">
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Add State / Canadian Province</label>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Add US State or Canadian Province</label>
               <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
                 <select id="coverageStatePicker" class="min-w-0 flex-1 px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0095D9] outline-none"></select>
                 <button type="button" onclick="addCoverageStateTag(false)" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold whitespace-nowrap shrink-0">+ Partial</button>
@@ -1095,7 +1117,7 @@
               </div>
             </div>
             <div class="min-w-0">
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Add Specific City (e.g. Biloxi, MS or Toronto, ON)</label>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Add Specific City, State/Province (e.g. Toronto, ON)</label>
               <div class="flex items-center gap-1.5">
                 <input type="text" id="coverageCityInput" placeholder="e.g. Biloxi, MS or Toronto, ON" class="min-w-0 flex-1 px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0095D9] outline-none" />
                 <button type="button" onclick="addCoverageCityTag()" class="px-3 py-1.5 rounded-lg bg-[#0095D9] hover:bg-[#0284c7] text-white text-xs font-bold whitespace-nowrap shrink-0">+ City</button>
@@ -1112,6 +1134,24 @@
             <span id="selectedServiceCount" class="text-xs font-bold text-[#0095D9]">0 selected</span>
           </div>
           <div id="formServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto p-3 rounded-xl bg-[#F4F7FB] border border-slate-200"></div>
+        </div>
+
+        <!-- Work Order & Compliance Clearance (Placed directly below Service Capabilities) -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#0D2561] mb-1">
+              <i class="fa-solid fa-clipboard-check text-[#0095D9] mr-1"></i> Work Order & Compliance Clearance
+            </label>
+            <select id="formDispatchStatus" class="w-full px-3 py-2 text-xs font-bold border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-[#0095D9] outline-none">
+              <option value="auto">Auto-Detect from Comments & Notes</option>
+              <option value="ready">Ready to Assign (Verified & Compliant)</option>
+              <option value="hold">On Hold — Compliance / Agreement / COI Issue</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#0D2561] mb-1">Compliance / Hold Reason</label>
+            <input type="text" id="formDispatchReason" placeholder="e.g. Agreement & COI updated — ready to assign" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1318,7 +1358,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 5: ADMIN PANEL (ONLINE USERS, PAGE PERMISSIONS & ACCESS)        -->
+  <!-- MODAL 5: ADMIN PANEL (ONLINE USERS, LAST SEEN & PAGE ACCESS)          -->
   <!-- ===================================================================== -->
   <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-[#081842]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh]">
@@ -1328,8 +1368,8 @@
             <i class="fa-solid fa-user-shield"></i>
           </div>
           <div>
-            <h3 class="font-display font-extrabold text-base sm:text-lg">Admin Panel — Live Online Users & Page Access Control</h3>
-            <p class="text-xs text-slate-300">Monitor who is currently online and assign which pages each member can access.</p>
+            <h3 class="font-display font-extrabold text-base sm:text-lg">Admin Panel — Live Online Users, Last Seen & Page Access</h3>
+            <p class="text-xs text-slate-300">Monitor who is online, when each user last viewed the portal, and manage page access.</p>
           </div>
         </div>
         <button type="button" onclick="closeAdminPanelModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
@@ -1410,7 +1450,7 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0D2561]">
-              Authorized Accounts & Page Permissions (<span id="adminAuthorizedCount">0</span>)
+              Authorized Accounts, Last Seen & Permissions (<span id="adminAuthorizedCount">0</span>)
             </h4>
             <button type="button" onclick="syncSeedDataToFirestore()" class="text-[11px] font-bold text-[#0095D9] hover:underline flex items-center gap-1">
               <i class="fa-solid fa-cloud-arrow-up"></i> Push Local Data to Cloud
@@ -1435,7 +1475,7 @@
       <div class="bg-[#0D2561] text-white px-6 py-4 flex items-center justify-between">
         <div>
           <h3 id="vrModalTitle" class="font-display font-extrabold text-lg">Create Vendor Request (VR)</h3>
-          <p class="text-xs text-slate-300 mt-0.5">Queue a local vendor sourcing request for National Accounts</p>
+          <p class="text-xs text-slate-300 mt-0.5">Queue a local vendor sourcing request for National Accounts (US & Canada)</p>
         </div>
         <button type="button" onclick="closeVrModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
@@ -1468,7 +1508,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-[#0D2561] mb-1">Specific Site Address *</label>
-            <input type="text" id="vrSiteAddress" required placeholder="e.g. 500 Biscayne Blvd, Orlando, FL 32801" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
+            <input type="text" id="vrSiteAddress" required placeholder="e.g. 500 Biscayne Blvd, Orlando, FL or 100 King St W, Toronto, ON" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#0095D9] outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-[#0D2561] mb-1">Type of Facility *</label>
@@ -1693,7 +1733,9 @@
               title: "Vendor Coordinator & Portal Admin",
               allowedPages: ["overview", "map", "requests", "directory", "deleted"],
               addedBy: "System Bootstrap",
-              addedAt: new Date().toISOString()
+              addedAt: new Date().toISOString(),
+              lastSeenAt: Date.now(),
+              lastSeenFormatted: window.formatAuditTimestamp ? window.formatAuditTimestamp() : new Date().toLocaleString()
             };
             await setDoc(allowRef, adminSeed);
             allowSnap = await getDoc(allowRef);
@@ -1720,18 +1762,6 @@
             allowedPages: resolvedPages
           };
 
-          const formattedNow = new Date().toLocaleString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            hour: "numeric",
-            minute: "2-digit"
-          });
-          await setDoc(allowRef, {
-            lastSeenTs: Date.now(),
-            lastSeenFormatted: formattedNow
-          }, { merge: true });
-
           this.enabled = true;
           this.updateBadge("Live Cloud Sync Active", "bg-emerald-500/20 text-emerald-200 border-emerald-400/40", "bg-emerald-400");
           window.onAuthorizedSessionReady?.(this.userRecord);
@@ -1744,15 +1774,10 @@
 
       async sendPresencePing() {
         if (!this.enabled || !this.db || !this.userRecord) return;
+        const nowMs = Date.now();
+        const nowFormatted = window.formatAuditTimestamp ? window.formatAuditTimestamp() : new Date().toLocaleString();
+        const shortTime = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
         try {
-          const nowTs = Date.now();
-          const formattedDateTime = new Date(nowTs).toLocaleString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            hour: "numeric",
-            minute: "2-digit"
-          });
           const ref = doc(this.db, "artifacts", this.appId, "public", "data", "online_presence", this.userRecord.email);
           await setDoc(ref, {
             email: this.userRecord.email,
@@ -1760,40 +1785,29 @@
             role: this.userRecord.role,
             title: this.userRecord.title || "",
             online: true,
-            lastSeen: nowTs,
-            lastSeenFormatted: formattedDateTime
+            lastSeen: nowMs,
+            lastSeenFormatted: shortTime
           });
 
           const allowRef = doc(this.db, "artifacts", this.appId, "public", "data", "authorized_users", this.userRecord.email);
           await setDoc(allowRef, {
-            lastSeenTs: nowTs,
-            lastSeenFormatted: formattedDateTime
+            lastSeenAt: nowMs,
+            lastSeenFormatted: nowFormatted
           }, { merge: true });
         } catch (e) {}
       },
 
       async markOffline(email) {
         if (!this.db || !email) return;
+        const nowMs = Date.now();
+        const nowFormatted = window.formatAuditTimestamp ? window.formatAuditTimestamp() : new Date().toLocaleString();
         try {
-          const nowTs = Date.now();
-          const formattedDateTime = new Date(nowTs).toLocaleString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            hour: "numeric",
-            minute: "2-digit"
-          });
           await deleteDoc(doc(this.db, "artifacts", this.appId, "public", "data", "online_presence", email));
           await setDoc(doc(this.db, "artifacts", this.appId, "public", "data", "authorized_users", email), {
-            lastSeenTs: nowTs,
-            lastSeenFormatted: formattedDateTime
+            lastSeenAt: nowMs,
+            lastSeenFormatted: nowFormatted
           }, { merge: true });
         } catch (e) {}
-      },
-
-      async markOffline(email) {
-        if (!this.db || !email) return;
-        try { await deleteDoc(doc(this.db, "artifacts", this.appId, "public", "data", "online_presence", email)); } catch (e) {}
       },
 
       startPresenceHeartbeat() {
@@ -1882,10 +1896,12 @@
           allowedPages,
           title: (userObj.title || "").trim(),
           addedBy: this.userRecord ? this.userRecord.name : "Admin",
-          addedAt: new Date().toISOString()
+          addedAt: userObj.addedAt || new Date().toISOString()
         };
+        if (userObj.lastSeenAt) payload.lastSeenAt = userObj.lastSeenAt;
+        if (userObj.lastSeenFormatted) payload.lastSeenFormatted = userObj.lastSeenFormatted;
         if (this.enabled && this.db) {
-          await setDoc(doc(this.db, "artifacts", this.appId, "public", "data", "authorized_users", cleanEmail), payload);
+          await setDoc(doc(this.db, "artifacts", this.appId, "public", "data", "authorized_users", cleanEmail), payload, { merge: true });
         }
         return payload;
       },
@@ -1999,28 +2015,29 @@
     ];
 
     const CANADA_PROVINCES = [
-      { code: "AB", name: "Alberta", lat: 53.9333, lng: -116.5765 },
-      { code: "BC", name: "British Columbia", lat: 53.7267, lng: -127.6476 },
-      { code: "MB", name: "Manitoba", lat: 53.7609, lng: -98.8139 },
-      { code: "NB", name: "New Brunswick", lat: 46.5653, lng: -66.4619 },
-      { code: "NL", name: "Newfoundland and Labrador", lat: 53.1355, lng: -57.6604 },
-      { code: "NS", name: "Nova Scotia", lat: 44.6820, lng: -63.7443 },
-      { code: "NT", name: "Northwest Territories", lat: 64.8255, lng: -124.8457 },
-      { code: "NU", name: "Nunavut", lat: 70.2998, lng: -83.1076 },
-      { code: "ON", name: "Ontario", lat: 51.2538, lng: -85.3232 },
-      { code: "PE", name: "Prince Edward Island", lat: 46.5107, lng: -63.4168 },
-      { code: "QC", name: "Quebec", lat: 52.9399, lng: -73.5491 },
-      { code: "SK", name: "Saskatchewan", lat: 52.9399, lng: -106.4509 },
-      { code: "YT", name: "Yukon", lat: 64.2823, lng: -135.0000 }
+      { code: "AB", name: "Alberta", lat: 53.9333, lng: -116.5765, country: "CA" },
+      { code: "BC", name: "British Columbia", lat: 53.7267, lng: -127.6476, country: "CA" },
+      { code: "MB", name: "Manitoba", lat: 53.7609, lng: -98.8139, country: "CA" },
+      { code: "NB", name: "New Brunswick", lat: 46.5653, lng: -66.4619, country: "CA" },
+      { code: "NL", name: "Newfoundland and Labrador", lat: 53.1355, lng: -57.6604, country: "CA" },
+      { code: "NS", name: "Nova Scotia", lat: 44.6820, lng: -63.7443, country: "CA" },
+      { code: "NT", name: "Northwest Territories", lat: 64.8255, lng: -124.8457, country: "CA" },
+      { code: "NU", name: "Nunavut", lat: 70.2998, lng: -83.1076, country: "CA" },
+      { code: "ON", name: "Ontario", lat: 51.2538, lng: -85.3232, country: "CA" },
+      { code: "PE", name: "Prince Edward Island", lat: 46.5107, lng: -63.4168, country: "CA" },
+      { code: "QC", name: "Quebec", lat: 52.9399, lng: -73.5491, country: "CA" },
+      { code: "SK", name: "Saskatchewan", lat: 52.9399, lng: -106.4509, country: "CA" },
+      { code: "YT", name: "Yukon", lat: 64.2823, lng: -135.0000, country: "CA" }
     ];
 
-    const ALL_REGIONS_AND_PROVINCES = [...US_STATES, ...CANADA_PROVINCES];
+    const ALL_REGIONS_AND_STATES = [...US_STATES, ...CANADA_PROVINCES];
 
     const US_REGIONS = [
       { name: "Northeast", icon: "fa-solid fa-city", states: ["CT", "ME", "MA", "NH", "RI", "VT", "NJ", "NY", "PA"] },
       { name: "South", icon: "fa-solid fa-sun", states: ["DE", "FL", "GA", "MD", "NC", "SC", "VA", "WV", "AL", "KY", "MS", "TN", "AR", "LA", "OK", "TX"] },
       { name: "Midwest", icon: "fa-solid fa-wheat-awn", states: ["IL", "IN", "MI", "OH", "WI", "IA", "KS", "MN", "MO", "NE", "ND", "SD"] },
-      { name: "West", icon: "fa-solid fa-mountain-sun", states: ["AZ", "CO", "ID", "MT", "NV", "NM", "UT", "WY", "AK", "CA", "HI", "OR", "WA"] }
+      { name: "West", icon: "fa-solid fa-mountain-sun", states: ["AZ", "CO", "ID", "MT", "NV", "NM", "UT", "WY", "AK", "CA", "HI", "OR", "WA"] },
+      { name: "Canada", icon: "fa-brands fa-canadian-maple-leaf", states: ["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"] }
     ];
 
     const CITY_COORDS = {
@@ -2037,12 +2054,11 @@
       "manchester": { lat: 42.9956, lng: -71.4548, state: "NH", city: "Manchester" },
       "nashua": { lat: 42.7654, lng: -71.4677, state: "NH", city: "Nashua" },
       "toronto": { lat: 43.6532, lng: -79.3832, state: "ON", city: "Toronto" },
-      "ottawa": { lat: 45.4215, lng: -75.6972, state: "ON", city: "Ottawa" },
-      "mississauga": { lat: 43.5890, lng: -79.6441, state: "ON", city: "Mississauga" },
       "vancouver": { lat: 49.2827, lng: -123.1207, state: "BC", city: "Vancouver" },
       "montreal": { lat: 45.5017, lng: -73.5673, state: "QC", city: "Montreal" },
       "calgary": { lat: 51.0447, lng: -114.0719, state: "AB", city: "Calgary" },
       "edmonton": { lat: 53.5461, lng: -113.4938, state: "AB", city: "Edmonton" },
+      "ottawa": { lat: 45.4215, lng: -75.6972, state: "ON", city: "Ottawa" },
       "winnipeg": { lat: 49.8951, lng: -97.1384, state: "MB", city: "Winnipeg" },
       "halifax": { lat: 44.6488, lng: -63.5752, state: "NS", city: "Halifax" }
     };
@@ -2182,9 +2198,6 @@
           } else if (update.type === "online_presence") {
             onlineUsers = update.data;
             renderOnlinePresenceUI();
-            if (!document.getElementById("adminPanelModal")?.classList.contains("hidden")) {
-              renderAdminAuthorizedUsersList();
-            }
           }
         });
       }
@@ -2329,6 +2342,7 @@
         minute: "2-digit"
       });
     }
+    window.formatAuditTimestamp = formatAuditTimestamp;
 
     function promptCloudSyncDisconnect() {
       if (!currentAuthProfile || currentAuthProfile.role !== "admin") {
@@ -2363,6 +2377,10 @@
           </div>
         </div>
       `).join("");
+
+      if (!document.getElementById("adminPanelModal")?.classList.contains("hidden")) {
+        renderAdminAuthorizedUsersList();
+      }
     }
 
     function openAdminPanelModal() {
@@ -2394,13 +2412,16 @@
       listEl.innerHTML = authorizedUsers.map(u => {
         const isOwner = u.email === "corradojowie@gmail.com";
         const isAdmin = u.role === "admin";
+        const isCurrentlyOnline = onlineUsers.some(ou => ou.email === u.email) || (currentAuthProfile && currentAuthProfile.email === u.email);
+        const lastSeenDisplay = isCurrentlyOnline
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Online now</span>`
+          : (u.lastSeenFormatted
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold"><i class="fa-regular fa-clock text-[#0095D9]"></i> Last seen: ${escapeHtml(u.lastSeenFormatted)}</span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-semibold"><i class="fa-regular fa-clock"></i> Never signed in yet</span>`);
+
         const allowed = isAdmin
           ? ["overview", "map", "requests", "directory", "deleted"]
           : (Array.isArray(u.allowedPages) && u.allowedPages.length > 0 ? u.allowedPages : ["overview", "requests", "directory"]);
-        const liveSession = onlineUsers.find(o => o.email === u.email);
-        const lastSeenDisplay = liveSession
-          ? `Online now (${liveSession.lastSeenFormatted || "Active"})`
-          : (u.lastSeenFormatted ? `Last seen: ${u.lastSeenFormatted}` : "Never signed in yet");
 
         return `
           <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5 text-xs shadow-sm">
@@ -2412,10 +2433,7 @@
                     ${isAdmin ? "Admin" : "Member"}
                   </span>
                   ${isOwner ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Owner</span>' : ""}
-                  ${liveSession
-                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> ${escapeHtml(lastSeenDisplay)}</span>`
-                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${u.lastSeenFormatted ? "bg-slate-100 text-slate-700 border border-slate-200" : "bg-amber-50/70 text-amber-800 border border-amber-200"}"><i class="fa-regular fa-clock text-[9px]"></i> ${escapeHtml(lastSeenDisplay)}</span>`
-                  }
+                  ${lastSeenDisplay}
                 </div>
                 <div class="text-slate-600 font-medium mt-0.5 truncate">${escapeHtml(u.email)}</div>
                 <div class="mt-1.5 flex items-center gap-1.5 max-w-md">
@@ -2651,10 +2669,10 @@
 
         const caGroup = document.createElement("optgroup");
         caGroup.label = "Canada (Provinces & Territories)";
-        CANADA_PROVINCES.forEach(prov => {
+        CANADA_PROVINCES.forEach(pr => {
           const opt = document.createElement("option");
-          opt.value = prov.code;
-          opt.textContent = `${prov.code} - ${prov.name} (Canada)`;
+          opt.value = pr.code;
+          opt.textContent = `${pr.code} - ${pr.name}`;
           caGroup.appendChild(opt);
         });
         sel.appendChild(caGroup);
@@ -2737,18 +2755,10 @@
       const leadCount = vendors.filter(v => v.status === "Lead").length;
       const onAppCount = vendors.filter(v => Boolean(v.onApp)).length;
 
-      const usCodeSet = new Set(US_STATES.map(s => s.code));
-      const uniqueUsStates = new Set();
-      const uniqueAllRegions = new Set();
+      const uniqueStates = new Set();
       vendors.forEach(v => {
-        if (v.hqState) {
-          uniqueAllRegions.add(v.hqState);
-          if (usCodeSet.has(v.hqState)) uniqueUsStates.add(v.hqState);
-        }
-        (v.coverageStates || []).forEach(st => {
-          uniqueAllRegions.add(st);
-          if (usCodeSet.has(st)) uniqueUsStates.add(st);
-        });
+        if (v.hqState) uniqueStates.add(v.hqState);
+        (v.coverageStates || []).forEach(st => uniqueStates.add(st));
       });
 
       if (document.getElementById("kpiTotalVendors")) document.getElementById("kpiTotalVendors").textContent = total;
@@ -2757,10 +2767,10 @@
       if (document.getElementById("kpiActiveVendors")) document.getElementById("kpiActiveVendors").textContent = activeCount;
       if (document.getElementById("kpiAvailableVendors")) document.getElementById("kpiAvailableVendors").textContent = availableCount;
       if (document.getElementById("kpiLeadVendors")) document.getElementById("kpiLeadVendors").textContent = leadCount;
-      if (document.getElementById("kpiStatesCovered")) document.getElementById("kpiStatesCovered").innerHTML = `${uniqueUsStates.size} <span class="text-sm font-normal text-slate-400">/ 50</span>`;
+      if (document.getElementById("kpiStatesCovered")) document.getElementById("kpiStatesCovered").innerHTML = `${uniqueStates.size} <span class="text-sm font-normal text-slate-400">/ 63</span>`;
 
       renderRegionalReadiness();
-      renderOverviewVrQueue();
+      renderOverviewVrQueueSnapshot();
       renderComplianceRadar();
       renderFiftyStateMatrix();
       renderSmartGapDetector();
@@ -2793,7 +2803,7 @@
       const stateContainer = document.getElementById("stateFootprintPills");
       if (stateContainer) {
         stateContainer.innerHTML = "";
-        const sortedStates = Array.from(uniqueAllRegions).sort();
+        const sortedStates = Array.from(uniqueStates).sort();
         if (sortedStates.length === 0) {
           stateContainer.innerHTML = `<span class="text-xs text-slate-400">No states or provinces added yet.</span>`;
         } else {
@@ -2803,7 +2813,7 @@
             const btn = document.createElement("button");
             btn.onclick = () => filterByStateFromOverview(stCode);
             btn.className = "px-2.5 py-1 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs font-bold border border-slate-200 transition flex items-center gap-1.5";
-            btn.innerHTML = `<span>${stCode}${isCa ? " (CA)" : ""}</span><span class="px-1.5 py-0.2 rounded bg-white text-[#0D2561] text-[10px]">${count}</span>`;
+            btn.innerHTML = `<span>${stCode}${isCa ? " 🇨🇦" : ""}</span><span class="px-1.5 py-0.2 rounded bg-white text-[#0D2561] text-[10px]">${count}</span>`;
             stateContainer.appendChild(btn);
           });
         }
@@ -2848,54 +2858,59 @@
       }
     }
 
-    function renderOverviewVrQueue() {
+    function renderOverviewVrQueueSnapshot() {
       const listEl = document.getElementById("overviewVrQueueList");
-      const countBadge = document.getElementById("overviewVrCountBadge");
+      const openEl = document.getElementById("ovVrOpenCount");
+      const progEl = document.getElementById("ovVrProgressCount");
+      const endEl = document.getElementById("ovVrEndorsedCount");
       if (!listEl) return;
 
-      const activeVrs = vendorRequests.filter(vr => vr.status !== "Closed");
-      if (countBadge) countBadge.textContent = `${activeVrs.length} active`;
+      if (openEl) openEl.textContent = vendorRequests.filter(r => r.status === "Open / Sourcing").length;
+      if (progEl) progEl.textContent = vendorRequests.filter(r => r.status === "In Progress / Vetting").length;
+      if (endEl) endEl.textContent = vendorRequests.filter(r => r.status === "Endorsed / Ready").length;
 
       listEl.innerHTML = "";
       if (vendorRequests.length === 0) {
         listEl.innerHTML = `
-          <div class="p-4 rounded-xl bg-[#F4F7FB] border border-slate-200 text-center text-xs text-slate-500">
-            No Vendor Requests (VR) currently in queue.
+          <div class="p-4 rounded-xl bg-[#F4F7FB] border border-slate-200 text-xs text-slate-500 text-center space-y-1.5">
+            <p>No active Vendor Requests (VR) in the queue right now.</p>
+            <button onclick="switchPage('requests'); openVrModal();" class="text-[#0095D9] font-bold hover:underline">+ Submit a Vendor Request</button>
           </div>
         `;
         return;
       }
 
       const sortedVrs = [...vendorRequests].sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"));
-      const statusStyles = {
-        "Open / Sourcing": "bg-amber-100 text-amber-900 border border-amber-300",
-        "In Progress / Vetting": "bg-[#0095D9] text-white",
-        "Endorsed / Ready": "bg-emerald-600 text-white",
-        "Closed": "bg-slate-200 text-slate-700"
-      };
-
       sortedVrs.forEach(vr => {
         const displayTitle = `${vr.clientName} - ${vr.city}, ${vr.state}`;
-        const badgeCls = statusStyles[vr.status] || "bg-amber-100 text-amber-900 border border-amber-300";
         const candidatesCount = (vr.vendorCandidates || []).length;
+        const vrStatusBadgeMap = {
+          "Open / Sourcing": "bg-amber-100 text-amber-900 border border-amber-300",
+          "In Progress / Vetting": "bg-[#0095D9] text-white",
+          "Endorsed / Ready": "bg-emerald-600 text-white",
+          "Closed": "bg-slate-200 text-slate-700"
+        };
+        const badgeCls = vrStatusBadgeMap[vr.status] || "bg-amber-100 text-amber-900 border border-amber-300";
 
-        const row = document.createElement("div");
-        row.className = "p-3 rounded-xl bg-[#F4F7FB] hover:bg-white border border-slate-200 hover:border-[#0095D9] transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs";
-        row.innerHTML = `
+        const item = document.createElement("div");
+        item.className = "p-3 rounded-xl bg-[#F4F7FB] hover:bg-white border border-slate-200 hover:border-[#0095D9] transition flex items-start justify-between gap-3 text-xs";
+        item.innerHTML = `
           <div class="min-w-0 space-y-1">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${escapeHtml(vr.status)}</span>
               ${formatVrDueDateBadge(vr.dueDate, vr.status)}
-              <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[#0D2561] text-[10px] font-bold">${candidatesCount} Vendor${candidatesCount === 1 ? "" : "s"}</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10px] font-bold">${candidatesCount} Vendor${candidatesCount === 1 ? "" : "s"}</span>
             </div>
             <div onclick="openVrDetailModal('${vr.id}')" class="cursor-pointer font-display font-extrabold text-sm text-[#0D2561] hover:text-[#0095D9] truncate transition">${escapeHtml(displayTitle)}</div>
-            <p class="text-[11px] text-slate-600 truncate">${escapeHtml((vr.services || []).join(", "))} &bull; ${escapeHtml(vr.frequency || "")}</p>
+            <div class="text-[11px] text-slate-600 truncate">
+              <i class="fa-solid fa-building text-[#0095D9] mr-1"></i>${escapeHtml(vr.facilityType)} &bull; <strong>${escapeHtml((vr.services || [])[0] || "")}</strong>${(vr.services || []).length > 1 ? ` +${vr.services.length - 1}` : ""}
+            </div>
           </div>
-          <button type="button" onclick="openVrDetailModal('${vr.id}')" class="px-3 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-extrabold transition flex items-center gap-1.5 shrink-0 self-start sm:self-center">
+          <button onclick="openVrDetailModal('${vr.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-extrabold shrink-0 transition flex items-center gap-1">
             <i class="fa-solid fa-clipboard-list text-[#FBC738]"></i> VR Card
           </button>
         `;
-        listEl.appendChild(row);
+        listEl.appendChild(item);
       });
     }
 
@@ -2928,7 +2943,7 @@
             <span class="px-2 py-0.5 rounded-full bg-[#0D2561] text-[#FBC738] text-[10px] font-extrabold">${regVendors.length} Vendors</span>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-600">
-            <span>States Covered: <strong>${coveredStCount} / ${reg.states.length}</strong></span>
+            <span>Territories: <strong>${coveredStCount} / ${reg.states.length}</strong></span>
             <span class="font-bold text-[#0095D9]">${pct}%</span>
           </div>
           <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
@@ -2944,18 +2959,18 @@
       const pillEl = document.getElementById("complianceHealthPill");
       if (!listEl || !pillEl) return;
 
-      const activePartners = vendors.filter(v => v.status === "Active");
-      const flagged = activePartners.filter(v => !getVendorDispatchReadiness(v).isReady);
-      const clearedCount = activePartners.length - flagged.length;
+      const activeVendors = vendors.filter(v => v.status === "Active");
+      const flagged = activeVendors.filter(v => !getVendorDispatchReadiness(v).isReady);
+      const clearedCount = activeVendors.length - flagged.length;
 
-      pillEl.textContent = `${clearedCount}/${activePartners.length} Active Cleared`;
+      pillEl.textContent = `${clearedCount}/${activeVendors.length} Active Cleared`;
       listEl.innerHTML = "";
 
       if (flagged.length === 0) {
         listEl.innerHTML = `
           <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 text-center">
             <i class="fa-solid fa-circle-check text-emerald-600 text-base mb-1 block"></i>
-            All Active Partners are currently Ready to Assign!
+            All Active Partners have up-to-date Agreements & COIs!
           </div>
         `;
         return;
@@ -2967,8 +2982,11 @@
         row.className = "p-3 rounded-xl bg-rose-50/70 border border-rose-200 flex items-start justify-between gap-2 text-xs";
         row.innerHTML = `
           <div class="min-w-0">
-            <div class="font-extrabold text-[#0D2561] truncate">${escapeHtml(v.company)} <span class="text-slate-500 font-normal">(${escapeHtml(v.hqState)})</span></div>
-            <p class="text-[11px] text-rose-800 mt-0.5 line-clamp-2">${escapeHtml(info.reason)}</p>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-[#0095D9]/15 text-[#0D2561] text-[9px] font-extrabold uppercase">Active</span>
+              <span class="font-extrabold text-[#0D2561] truncate">${escapeHtml(v.company)} <span class="text-slate-500 font-normal">(${escapeHtml(v.hqState)})</span></span>
+            </div>
+            <p class="text-[11px] text-rose-800 mt-1 line-clamp-2">${escapeHtml(info.reason)}</p>
           </div>
           <button onclick="openCommentThreadModal('${v.id}')" class="px-2.5 py-1 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-bold shrink-0 transition">
             Update
@@ -2994,25 +3012,18 @@
       renderFiftyStateMatrix();
     }
 
-    function renderFiftyStateMatrix() {
-      const grid = document.getElementById("fiftyStateMatrixGrid");
-      const statsEl = document.getElementById("matrixSummaryStats");
-      if (!grid) return;
+    function renderMatrixTilesIntoContainer(list, gridEl) {
+      if (!gridEl) return 0;
+      gridEl.innerHTML = "";
+      let coveredCount = 0;
 
-      grid.innerHTML = "";
-      let coveredStatesCount = 0;
-      let statewideStatesCount = 0;
-      let uncoveredStatesCount = 0;
-
-      US_STATES.forEach(st => {
+      list.forEach(st => {
         const matching = getVendorsForState(st.code);
         const activeOrAvail = matching.filter(v => v.status === "Active" || v.status === "Available");
         const leadsOnly = matching.filter(v => v.status === "Lead");
         const hasStatewide = activeOrAvail.some(v => isVendorStatewideForState(v, st.code));
 
-        if (matching.length > 0) coveredStatesCount++;
-        else uncoveredStatesCount++;
-        if (hasStatewide) statewideStatesCount++;
+        if (matching.length > 0) coveredCount++;
 
         let isDimmed = false;
         if (currentMatrixFilter === "COVERED" && matching.length === 0) isDimmed = true;
@@ -3046,11 +3057,27 @@
           </div>
           <span class="text-[9px] truncate w-full opacity-90 mt-1">${st.name}</span>
         `;
-        grid.appendChild(tile);
+        gridEl.appendChild(tile);
       });
 
+      return coveredCount;
+    }
+
+    function renderFiftyStateMatrix() {
+      const usGrid = document.getElementById("fiftyStateMatrixGrid");
+      const caGrid = document.getElementById("canadaMatrixGrid");
+      const statsEl = document.getElementById("matrixSummaryStats");
+      const caStatsEl = document.getElementById("canadaMatrixSummaryStats");
+      if (!usGrid) return;
+
+      const usCovered = renderMatrixTilesIntoContainer(US_STATES, usGrid);
+      const caCovered = renderMatrixTilesIntoContainer(CANADA_PROVINCES, caGrid);
+
       if (statsEl) {
-        statsEl.textContent = `${coveredStatesCount} Covered (${statewideStatesCount} Statewide) • ${uncoveredStatesCount} Expansion Targets`;
+        statsEl.textContent = `US: ${usCovered}/50 Covered • Canada: ${caCovered}/13 Covered`;
+      }
+      if (caStatsEl) {
+        caStatsEl.textContent = `${caCovered} of 13 Provinces/Territories Covered`;
       }
 
       if (selectedMatrixStateCode) {
@@ -3063,13 +3090,14 @@
       if (shouldHighlightGrid) renderFiftyStateMatrix();
 
       const drawer = document.getElementById("stateInspectorDrawer");
-      const stObj = ALL_REGIONS_AND_PROVINCES.find(s => s.code === stCode);
+      const stObj = ALL_REGIONS_AND_STATES.find(s => s.code === stCode);
       if (!drawer || !stObj) return;
 
       const matching = getVendorsForState(stCode);
       const activeOrAvail = matching.filter(v => v.status === "Active" || v.status === "Available");
       const leads = matching.filter(v => v.status === "Lead");
       const coveredServices = Array.from(new Set(matching.flatMap(v => v.services || [])));
+      const scopeWord = stObj.country === "CA" ? "Province-Wide" : "Statewide";
 
       drawer.classList.remove("hidden");
       drawer.innerHTML = `
@@ -3112,7 +3140,7 @@
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${v.status === "Active" ? "bg-[#0095D9]/15 text-[#0D2561]" : (v.status === "Available" ? "bg-teal-100 text-teal-800" : "bg-[#FBC738]/30 text-[#0D2561]")}">
-                        ${v.status}${isSwHere ? " • Statewide" : ""}
+                        ${v.status}${isSwHere ? ` • ${scopeWord}` : ""}
                       </span>
                       ${v.onApp ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 text-[10px] font-bold">On APP</span>` : ""}
                       <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${readyInfo.isReady ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
@@ -3240,12 +3268,13 @@
       });
 
       const coveredList = Array.from(coveredStateSet).sort();
+      const uncoveredCount = 63 - coveredList.length;
 
       resultBox.innerHTML = `
         <div class="grid grid-cols-2 gap-2.5">
           <div class="p-3 rounded-xl bg-[#0095D9]/10 border border-[#0095D9]/30">
-            <div class="text-[11px] font-bold text-[#0095D9]">States / Provs Covered</div>
-            <div class="text-2xl font-display font-extrabold text-[#0D2561]">${coveredList.length}</div>
+            <div class="text-[11px] font-bold text-[#0095D9]">Territories Covered</div>
+            <div class="text-2xl font-display font-extrabold text-[#0D2561]">${coveredList.length} <span class="text-xs font-normal text-slate-500">/ 63</span></div>
           </div>
           <div class="p-3 rounded-xl bg-[#F4F7FB] border border-slate-200">
             <div class="text-[11px] font-bold text-slate-500">Qualified Vendors</div>
@@ -3254,9 +3283,9 @@
         </div>
 
         <div>
-          <p class="text-[11px] font-bold text-[#0D2561] mb-1.5">Covered States / Provinces for this Service:</p>
+          <p class="text-[11px] font-bold text-[#0D2561] mb-1.5">Covered States & Provinces for this Service:</p>
           ${coveredList.length === 0 ? `
-            <p class="text-xs text-slate-500 italic">No states or provinces covered yet for this trade.</p>
+            <p class="text-xs text-slate-500 italic">No territories covered yet for this trade.</p>
           ` : `
             <div class="flex flex-wrap gap-1.5">
               ${coveredList.map(st => `
@@ -3269,7 +3298,7 @@
         </div>
 
         <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
-          <span class="text-slate-500">US & Canada Network</span>
+          <span class="text-slate-500">${uncoveredCount} territories open for sourcing</span>
           <button onclick="filterByServiceFromOverview('${selectedSvc.replace(/'/g, "\\'")}')" class="font-bold text-[#0095D9] hover:underline">
             View ${matchingVendors.length} Vendor(s) &rarr;
           </button>
@@ -3735,10 +3764,11 @@
         </div>
       `;
 
+      const targetRegionObj = ALL_REGIONS_AND_STATES.find(s => s.code === vr.state);
       document.getElementById("vrDetailFooter").innerHTML = `
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="closeVrDetailModal(); openVrModal('${vr.id}');" class="px-3.5 py-2 rounded-xl bg-[#EBF1F8] hover:bg-slate-200 text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-pen mr-1"></i> Edit VR & Vendors</button>
-          <button type="button" onclick="closeVrDetailModal(); switchPage('map'); setQuickClientSite('${escapeHtml(vr.siteAddress || `${vr.city}, ${vr.state}`).replace(/'/g, "\\'")}', ${ALL_REGIONS_AND_PROVINCES.find(s => s.code === vr.state)?.lat || 39.5}, ${ALL_REGIONS_AND_PROVINCES.find(s => s.code === vr.state)?.lng || -96.5}, '${vr.state}', '${escapeHtml(vr.city).replace(/'/g, "\\'")}');" class="px-3.5 py-2 rounded-xl bg-[#0095D9] hover:bg-[#0284c7] text-white text-xs font-bold transition"><i class="fa-solid fa-route mr-1"></i> Check Proximity Map</button>
+          <button type="button" onclick="closeVrDetailModal(); switchPage('map'); setQuickClientSite('${escapeHtml(vr.siteAddress || `${vr.city}, ${vr.state}`).replace(/'/g, "\\'")}', ${targetRegionObj?.lat || 39.5}, ${targetRegionObj?.lng || -96.5}, '${vr.state}', '${escapeHtml(vr.city).replace(/'/g, "\\'")}');" class="px-3.5 py-2 rounded-xl bg-[#0095D9] hover:bg-[#0284c7] text-white text-xs font-bold transition"><i class="fa-solid fa-route mr-1"></i> Check Proximity Map</button>
         </div>
         <button type="button" onclick="closeVrDetailModal()" class="px-4 py-2 rounded-xl bg-[#0D2561] text-white text-xs font-bold">Close</button>
       `;
@@ -3971,7 +4001,7 @@
       const points = vendors.filter(v => v.lat >= 24 && v.lat <= 72 && v.lng >= -142 && v.lng <= -52).map(v => [v.lat, v.lng]);
       if (currentClientSite) points.push([currentClientSite.lat, currentClientSite.lng]);
       if (points.length > 0) mapInstance.fitBounds(L.latLngBounds(points), { padding: [36, 36], maxZoom: 5 });
-      else mapInstance.setView([42.5, -96.5], 4);
+      else mapInstance.setView([43.5, -96.5], 4);
     }
 
     function estimateDriveMetrics(lat1, lng1, lat2, lng2) {
@@ -3993,7 +4023,7 @@
       if (!mapEl || typeof L === "undefined") return;
 
       mapInstance = L.map("vendorMap", {
-        center: [42.5, -96.5],
+        center: [43.5, -96.5],
         zoom: 4,
         zoomSnap: 0.25,
         zoomDelta: 0.5,
@@ -4067,7 +4097,7 @@
 
       if (!clientSite || !clientSite.stateCode) {
         const primarySw = swStates.map(code => {
-          const stObj = ALL_REGIONS_AND_PROVINCES.find(s => s.code === code);
+          const stObj = ALL_REGIONS_AND_STATES.find(s => s.code === code);
           return stObj ? `${stObj.name} (${code})` : code;
         });
         return {
@@ -4076,7 +4106,7 @@
           cityCovered: false,
           bannerTone: swStates.length > 0 ? "navy" : "neutral",
           bannerHeadline: swStates.length > 0
-            ? `Covers Statewide / Prov-wide: ${primarySw.join(", ")}`
+            ? `Covers Statewide/Province-Wide: ${primarySw.join(", ")}`
             : `Covers Specific Cities in: ${allStates.join(", ")}`,
           cityDetailLine: recordedCities.length > 0
             ? `Recorded Cities: ${recordedCities.slice(0, 4).join(", ")}${recordedCities.length > 4 ? ` (+${recordedCities.length - 4} more)` : ""}`
@@ -4085,11 +4115,12 @@
       }
 
       const targetSt = clientSite.stateCode.toUpperCase();
-      const stObj = ALL_REGIONS_AND_PROVINCES.find(s => s.code === targetSt);
+      const stObj = ALL_REGIONS_AND_STATES.find(s => s.code === targetSt);
       const targetStateName = stObj ? `${stObj.name} (${targetSt})` : targetSt;
       const coversState = allStates.includes(targetSt);
       const isStatewideHere = isVendorStatewideForState(v, targetSt);
       const targetCity = (clientSite.cityName || "").trim().toLowerCase();
+      const scopeLabel = stObj?.country === "CA" ? "Province-Wide" : "Statewide";
 
       let cityRecorded = false;
       if (isStatewideHere) {
@@ -4111,10 +4142,10 @@
           isStatewide: true,
           cityCovered: true,
           bannerTone: "matched",
-          bannerHeadline: `Covers Statewide / Prov-wide: ${targetStateName}`,
+          bannerHeadline: `Covers ${scopeLabel}: ${targetStateName}`,
           cityDetailLine: clientSite.cityName
-            ? `City Covered: ${clientSite.cityName}, ${targetSt} (Included via ${targetSt} Statewide Coverage)`
-            : `Full Statewide / Province-wide Coverage in ${targetStateName}`
+            ? `City Covered: ${clientSite.cityName}, ${targetSt} (Included via ${targetSt} ${scopeLabel} Coverage)`
+            : `Full ${scopeLabel} Coverage in ${targetStateName}`
         };
       }
 
@@ -4167,7 +4198,7 @@
         });
 
         document.getElementById("mapSidebarTitle").textContent = "Nearest Vendors by Coverage & Driving Time";
-        document.getElementById("mapSidebarSubtitle").textContent = `Prioritized by state/province/city coverage & closest HQ to ${currentClientSite.label}`;
+        document.getElementById("mapSidebarSubtitle").textContent = `Prioritized by state/province coverage & closest HQ to ${currentClientSite.label}`;
       } else {
         filtered = filtered.map(v => ({ ...v, coverageEval: evaluateVendorSiteCoverage(v, null) }));
         document.getElementById("mapSidebarTitle").textContent = "Vendor Locations & Territory Coverage";
@@ -4432,7 +4463,7 @@
       } catch (e) {}
 
       const stCode = fallbackState || extractStateFromText(queryText) || "FL";
-      const stObj = ALL_REGIONS_AND_PROVINCES.find(s => s.code === stCode) || US_STATES[8];
+      const stObj = ALL_REGIONS_AND_STATES.find(s => s.code === stCode) || US_STATES[8];
       return {
         lat: stObj.lat + (Math.random() - 0.5) * 0.4,
         lng: stObj.lng + (Math.random() - 0.5) * 0.4,
@@ -4444,7 +4475,7 @@
     function extractStateFromText(text) {
       if (!text) return "";
       const upper = text.toUpperCase();
-      for (const st of ALL_REGIONS_AND_PROVINCES) {
+      for (const st of ALL_REGIONS_AND_STATES) {
         const regex = new RegExp(`\\b${st.code}\\b`);
         if (regex.test(upper) || upper.includes(st.name.toUpperCase())) {
           return st.code;
@@ -4467,7 +4498,8 @@
         `Contact: ${v.repName} (${v.position})\n` +
         `Phone: ${v.phone} | Email: ${v.email}\n` +
         `HQ: ${v.hqCity}, ${v.hqState} | Coverage: ${formattedStates}\n` +
-        `Services: ${(v.services || []).join(", ")}`;
+        `Services: ${(v.services || []).join(", ")}\n` +
+        `Audit: Added by ${v.createdBy || "Jowie Corrado"} (${v.createdAt || ""}) | Last edited by ${v.updatedBy || v.createdBy || "Jowie Corrado"} (${v.updatedAt || v.createdAt || ""})`;
 
       if (currentClientSite) {
         const dist = estimateDriveMetrics(v.lat, v.lng, currentClientSite.lat, currentClientSite.lng);
@@ -4508,7 +4540,7 @@
         showToast("No vendors to export.", "warning");
         return;
       }
-      const headers = ["Status", "On APP", "Work Order Status", "Company Name", "Representative", "Position", "Email", "Phone", "HQ City", "HQ State/Prov", "Coverage States/Provs", "Statewide States/Provs", "Coverage Cities", "Service Capabilities", "Notes", "Created By", "Created At", "Last Updated By", "Last Updated At"];
+      const headers = ["Status", "On APP", "Work Order Status", "Company Name", "Representative", "Position", "Email", "Phone", "HQ City", "HQ State/Province", "Coverage States/Provinces", "Statewide/Province-Wide", "Coverage Cities", "Service Capabilities", "Notes", "Created By", "Created At", "Updated By", "Updated At"];
       const rows = list.map(v => {
         const ready = getVendorDispatchReadiness(v);
         return [
@@ -4527,10 +4559,10 @@
           (v.coverageCities || []).join("; "),
           (v.services || []).join("; "),
           v.notes || "",
-          v.createdBy || "",
+          v.createdBy || "Jowie Corrado",
           v.createdAt || "",
-          v.updatedBy || "",
-          v.updatedAt || ""
+          v.updatedBy || v.createdBy || "Jowie Corrado",
+          v.updatedAt || v.createdAt || ""
         ].map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",");
       });
       const csvContent = [headers.join(","), ...rows].join("\n");
@@ -4720,6 +4752,10 @@
         const allStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
         const swStates = getVendorStatewideStates(v);
         const stateBadgesHtml = allStates.map(st => swStates.includes(st) ? `${st} (Statewide)` : st).join(", ");
+        const createdByLabel = v.createdBy || "Jowie Corrado";
+        const createdAtLabel = v.createdAt || "";
+        const updatedByLabel = v.updatedBy || createdByLabel;
+        const updatedAtLabel = v.updatedAt || createdAtLabel;
 
         const card = document.createElement("div");
         card.id = `dir-card-${v.id}`;
@@ -4764,22 +4800,20 @@
             <div class="flex flex-wrap gap-1">
               ${(v.services || []).map(svc => `<span class="px-2 py-0.5 rounded-md bg-[#EBF1F8] text-[#0D2561] text-[10px] font-semibold border border-slate-200">${escapeHtml(svc)}</span>`).join("")}
             </div>
-
-            <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-1">
-              <span><i class="fa-solid fa-user-plus text-[#0095D9] mr-1"></i>Added by <strong class="text-[#0D2561]">${escapeHtml(v.createdBy || "Jowie Corrado")}</strong> (${escapeHtml(v.createdAt || "")})</span>
-              ${v.updatedBy && (v.updatedBy !== v.createdBy || v.updatedAt !== v.createdAt)
-                ? `<span><i class="fa-solid fa-pen-to-square text-[#0095D9] mr-1"></i>Edited by <strong class="text-[#0D2561]">${escapeHtml(v.updatedBy)}</strong> (${escapeHtml(v.updatedAt || "")})</span>`
-                : ""
-              }
-            </div>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-100">
-            <div class="flex items-center gap-1.5">
-              <button onclick="focusVendorOnMap('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-location-dot text-[#0095D9] mr-1"></i>Map</button>
-              <button onclick="openCommentThreadModal('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-comments text-[#0095D9] mr-1"></i>${(v.comments || []).length}</button>
+          <div class="pt-3 mt-3 border-t border-slate-100 space-y-2.5">
+            <div class="text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-1 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+              <span><i class="fa-solid fa-user-plus text-[#0095D9] mr-1"></i>Added by <strong class="text-[#0D2561]">${escapeHtml(createdByLabel)}</strong>${createdAtLabel ? ` (${escapeHtml(createdAtLabel)})` : ""}</span>
+              <span><i class="fa-solid fa-pen-to-square text-[#0095D9] mr-1"></i>Edited by <strong class="text-[#0D2561]">${escapeHtml(updatedByLabel)}</strong>${updatedAtLabel ? ` (${escapeHtml(updatedAtLabel)})` : ""}</span>
             </div>
-            <button onclick="copyDispatchSummary('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-xs font-bold transition">Copy Vendor Card</button>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button onclick="focusVendorOnMap('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-location-dot text-[#0095D9] mr-1"></i>Map</button>
+                <button onclick="openCommentThreadModal('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0D2561] hover:text-white text-[#0D2561] text-xs font-bold transition"><i class="fa-solid fa-comments text-[#0095D9] mr-1"></i>${(v.comments || []).length}</button>
+              </div>
+              <button onclick="copyDispatchSummary('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-xs font-bold transition">Copy Vendor Card</button>
+            </div>
           </div>
         `;
         container.appendChild(card);
@@ -4796,9 +4830,9 @@
         const tr = document.createElement("tr");
         tr.className = "hover:bg-[#F4F7FB] transition";
         tr.innerHTML = `
-          <td class="py-3 px-4">
-            <div class="font-bold text-[#0D2561]">${escapeHtml(v.company)} <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-100">${v.status}</span></div>
-            <div class="text-[10px] text-slate-500 mt-0.5">Added by ${escapeHtml(v.createdBy || "Jowie Corrado")} &bull; Updated by ${escapeHtml(v.updatedBy || v.createdBy || "Jowie Corrado")}</div>
+          <td class="py-3 px-4 font-bold text-[#0D2561]">
+            ${escapeHtml(v.company)} <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-100">${v.status}</span>
+            <div class="text-[10px] font-normal text-slate-500 mt-0.5">Added by <strong>${escapeHtml(v.createdBy || "Jowie Corrado")}</strong> • Edited by <strong>${escapeHtml(v.updatedBy || v.createdBy || "Jowie Corrado")}</strong></div>
           </td>
           <td class="py-3 px-4">${escapeHtml(v.repName)} (${escapeHtml(v.phone)})</td>
           <td class="py-3 px-4">${escapeHtml(v.hqCity)}, ${escapeHtml(v.hqState)} • ${allStates.map(s => swStates.includes(s) ? `${s} (Statewide)` : s).join(", ")}</td>
@@ -4947,14 +4981,6 @@
     // =========================================================================
     // ADD / EDIT VENDOR MODAL, COMMENTS MODAL & COMPILED VENDOR CARD MODAL
     // =========================================================================
-    function syncHqStateIntoCoverage() {
-      const hqSt = document.getElementById("formHqState")?.value;
-      if (hqSt && !modalTempStates.includes(hqSt)) {
-        modalTempStates.push(hqSt);
-        renderModalCoverageTags();
-      }
-    }
-
     function addCoverageStateTag(isStatewide = false) {
       const stCode = document.getElementById("coverageStatePicker")?.value;
       if (!stCode) return;
@@ -5008,8 +5034,8 @@
         for (let i = 0; i < commaItems.length; i++) {
           const cur = commaItems[i];
           const next = commaItems[i + 1];
-          if (next && ALL_REGIONS_AND_PROVINCES.some(s => s.code === next.toUpperCase() || s.name.toLowerCase() === next.toLowerCase())) {
-            const stObj = ALL_REGIONS_AND_PROVINCES.find(s => s.code === next.toUpperCase() || s.name.toLowerCase() === next.toLowerCase());
+          if (next && ALL_REGIONS_AND_STATES.some(s => s.code === next.toUpperCase() || s.name.toLowerCase() === next.toLowerCase())) {
+            const stObj = ALL_REGIONS_AND_STATES.find(s => s.code === next.toUpperCase() || s.name.toLowerCase() === next.toLowerCase());
             grouped.push(`${cur}, ${stObj.code}`);
             i++;
           } else {
@@ -5022,10 +5048,10 @@
       parts.forEach(item => {
         const lower = item.toLowerCase();
         const stCode = extractStateFromText(item);
-        if ((lower.includes("statewide") || lower.includes("province-wide")) && stCode) {
+        if ((lower.includes("statewide") || lower.includes("province-wide") || lower.includes("province wide")) && stCode) {
           if (!modalTempStates.includes(stCode)) modalTempStates.push(stCode);
           if (!modalTempStatewideStates.includes(stCode)) modalTempStatewideStates.push(stCode);
-        } else if (stCode && ALL_REGIONS_AND_PROVINCES.some(s => s.name.toLowerCase() === lower || s.code.toLowerCase() === lower)) {
+        } else if (stCode && ALL_REGIONS_AND_STATES.some(s => s.name.toLowerCase() === lower || s.code.toLowerCase() === lower)) {
           if (!modalTempStates.includes(stCode)) modalTempStates.push(stCode);
         } else {
           if (!modalTempCities.includes(item)) modalTempCities.push(item);
@@ -5044,10 +5070,10 @@
       const stateBadges = modalTempStates.map(st => {
         const isSw = modalTempStatewideStates.includes(st);
         const isCa = CANADA_PROVINCES.some(p => p.code === st);
-        const fullLabel = isSw ? `★ ${st}${isCa ? " (CA)" : ""} — Statewide` : `${st}${isCa ? " (CA)" : ""} — Specific Cities`;
+        const swText = isCa ? "Province-Wide" : "Statewide";
         return `
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold ${isSw ? "bg-[#0D2561] text-[#FBC738]" : "bg-[#0095D9]/15 text-[#0D2561] border border-[#0095D9]/40"}">
-            <button type="button" onclick="toggleStateTagStatewide('${st}')" title="Click to toggle Statewide vs. Partial">${fullLabel}</button>
+            <button type="button" onclick="toggleStateTagStatewide('${st}')" title="Click to toggle Statewide/Province-Wide vs. Specific Cities">${isSw ? `★ ${st} — ${swText}` : `${st} — Specific Cities`}</button>
             <button type="button" onclick="removeCoverageStateTag('${st}')" class="ml-1 hover:text-rose-400">&times;</button>
           </span>
         `;
@@ -5131,7 +5157,7 @@
         const v = vendors.find(item => item.id === vendorId);
         if (!v) return;
         document.getElementById("modalTitle").textContent = `Edit Vendor: ${v.company}`;
-        document.getElementById("modalAuditSummary").textContent = `Created by ${v.createdBy || "Jowie Corrado"} (${v.createdAt || ""}) • Last edited by ${v.updatedBy || v.createdBy || "Jowie Corrado"} (${v.updatedAt || ""})`;
+        document.getElementById("modalAuditSummary").textContent = `Created by ${v.createdBy || "Jowie Corrado"} • Last edited by ${v.updatedBy || "Jowie Corrado"}`;
         document.getElementById("vendorId").value = v.id;
         document.getElementById("formCompany").value = v.company || "";
         document.getElementById("formStatus").value = v.status || "Active";
@@ -5173,7 +5199,7 @@
         document.getElementById("modalAuditSummary").textContent = "New record";
         document.getElementById("vendorId").value = "";
         document.getElementById("formHqState").value = "FL";
-        modalTempStates = ["FL"];
+        modalTempStates = [];
       }
 
       renderModalCoverageTags();
@@ -5365,6 +5391,10 @@
       const allStates = Array.from(new Set([v.hqState, ...(v.coverageStates || [])])).filter(Boolean);
       const swStates = getVendorStatewideStates(v);
       const statusLabel = v.status === "Active" ? "Active Partner" : (v.status === "Available" ? "Available Partner" : "Lead / In Vetting");
+      const createdByLabel = v.createdBy || "Jowie Corrado";
+      const createdAtLabel = v.createdAt || "Nov 10, 2026";
+      const updatedByLabel = v.updatedBy || createdByLabel;
+      const updatedAtLabel = v.updatedAt || createdAtLabel;
 
       document.getElementById("vProfileCompany").textContent = v.company;
       document.getElementById("vProfileHqSub").textContent = `• HQ: ${v.hqCity}, ${v.hqState}`;
@@ -5420,15 +5450,21 @@
         </div>
 
         ${v.notes ? `
-          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-slate-700">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-slate-800">
             <strong class="text-[#0D2561] block mb-0.5">Coordinator Notes:</strong>
             <p class="whitespace-pre-wrap">${escapeHtml(v.notes)}</p>
           </div>
         ` : ""}
 
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-          <span><i class="fa-solid fa-user-plus text-[#0095D9] mr-1"></i>Added by <strong class="text-[#0D2561]">${escapeHtml(v.createdBy || "Jowie Corrado")}</strong> on ${escapeHtml(v.createdAt || "N/A")}</span>
-          <span><i class="fa-solid fa-pen-to-square text-[#0095D9] mr-1"></i>Last edited by <strong class="text-[#0D2561]">${escapeHtml(v.updatedBy || v.createdBy || "Jowie Corrado")}</strong> on ${escapeHtml(v.updatedAt || v.createdAt || "N/A")}</span>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+          <div>
+            <i class="fa-solid fa-user-plus text-[#0095D9] mr-1"></i>
+            Created by <strong class="text-[#0D2561]">${escapeHtml(createdByLabel)}</strong> on ${escapeHtml(createdAtLabel)}
+          </div>
+          <div>
+            <i class="fa-solid fa-pen-to-square text-[#0095D9] mr-1"></i>
+            Last updated by <strong class="text-[#0D2561]">${escapeHtml(updatedByLabel)}</strong> on ${escapeHtml(updatedAtLabel)}
+          </div>
         </div>
       `;
 
