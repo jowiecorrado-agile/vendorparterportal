@@ -126,6 +126,21 @@
 
           <div id="authErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
 
+          <!-- One-Click Live Firebase Config Helper (Shown if API Key is invalid/missing) -->
+          <div id="firebaseConfigSetupBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-slate-800 text-xs space-y-2">
+            <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-key text-amber-600"></i>
+              <span>Connect Your Live Firebase Project (agile-venpart-portal)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              Paste your <code class="bg-white px-1 py-0.5 rounded border border-amber-200">firebaseConfig</code> object or <code class="bg-white px-1 py-0.5 rounded border border-amber-200">apiKey</code> from Firebase Console (or your previous GitHub <code class="bg-white px-1 py-0.5 rounded border border-amber-200">index.html</code>) below to connect immediately:
+            </p>
+            <textarea id="firebaseConfigPasteInput" rows="3" placeholder='Paste apiKey "AIzaSy..." or full firebaseConfig = { apiKey: "...", ... }' class="w-full p-2 rounded-lg border border-amber-300 bg-white font-mono text-[11px] focus:outline-none focus:border-[#0095D9]"></textarea>
+            <button type="button" onclick="applyPastedFirebaseConfig()" class="w-full py-2 px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">
+              Save &amp; Connect Firebase
+            </button>
+          </div>
+
           <!-- Continue with Google -->
           <button type="button" onclick="signInWithGoogle()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border border-slate-300 hover:border-[#0095D9] shadow-2xs transition flex items-center justify-center gap-3">
             <svg class="w-5 h-5" viewBox="0 0 24 24">
@@ -1469,7 +1484,7 @@
     let isActivateAccountMode = false;
 
     const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDummyKeyReplaceIfNeeded",
+      apiKey: "PASTE_YOUR_REAL_FIREBASE_API_KEY_HERE",
       authDomain: "agile-venpart-portal.firebaseapp.com",
       projectId: "agile-venpart-portal",
       storageBucket: "agile-venpart-portal.firebasestorage.app",
@@ -1479,6 +1494,15 @@
 
     function getFirebaseConfig() {
       try {
+        const savedOverride = localStorage.getItem("agile_custom_firebase_config");
+        if (savedOverride) {
+          const parsed = JSON.parse(savedOverride);
+          if (parsed && parsed.apiKey && !parsed.apiKey.includes("PASTE_YOUR_REAL")) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      try {
         if (typeof __firebase_config !== "undefined" && __firebase_config) {
           return typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
         }
@@ -1487,6 +1511,33 @@
       }
       return DEFAULT_FIREBASE_CONFIG;
     }
+
+    window.applyPastedFirebaseConfig = function () {
+      const raw = (document.getElementById("firebaseConfigPasteInput")?.value || "").trim();
+      if (!raw) return;
+      let nextConfig = { ...DEFAULT_FIREBASE_CONFIG };
+      const apiKeyMatch = raw.match(/AIza[0-9A-Za-z\-_]{25,}/);
+      if (apiKeyMatch) {
+        nextConfig.apiKey = apiKeyMatch[0];
+      }
+      const authDomainMatch = raw.match(/authDomain["']?\s*:\s*["']([^"']+)["']/);
+      if (authDomainMatch) nextConfig.authDomain = authDomainMatch[1];
+      const projectIdMatch = raw.match(/projectId["']?\s*:\s*["']([^"']+)["']/);
+      if (projectIdMatch) nextConfig.projectId = projectIdMatch[1];
+      const storageMatch = raw.match(/storageBucket["']?\s*:\s*["']([^"']+)["']/);
+      if (storageMatch) nextConfig.storageBucket = storageMatch[1];
+      const senderMatch = raw.match(/messagingSenderId["']?\s*:\s*["']([^"']+)["']/);
+      if (senderMatch) nextConfig.messagingSenderId = senderMatch[1];
+      const appIdMatch = raw.match(/appId["']?\s*:\s*["']([^"']+)["']/);
+      if (appIdMatch) nextConfig.appId = appIdMatch[1];
+
+      if (!nextConfig.apiKey || nextConfig.apiKey.includes("PASTE_YOUR_REAL")) {
+        alert("Could not find a valid Firebase API key (starts with AIza...) in the pasted text.");
+        return;
+      }
+      localStorage.setItem("agile_custom_firebase_config", JSON.stringify(nextConfig));
+      window.location.reload();
+    };
 
     const appId = typeof __app_id !== "undefined" ? __app_id : "agile-facility-vendor-portal";
 
@@ -1624,6 +1675,9 @@
       } catch (error) {
         errBox.textContent = error.message || "Google sign-in was cancelled or blocked.";
         errBox.classList.remove("hidden");
+        if ((error.message || "").includes("api-key-not-valid")) {
+          document.getElementById("firebaseConfigSetupBox")?.classList.remove("hidden");
+        }
       }
     };
 
@@ -1675,6 +1729,9 @@
       } catch (error) {
         errBox.textContent = error.message || "Unable to authenticate. Check your email and password.";
         errBox.classList.remove("hidden");
+        if ((error.message || "").includes("api-key-not-valid")) {
+          document.getElementById("firebaseConfigSetupBox")?.classList.remove("hidden");
+        }
       }
     };
 
@@ -3475,6 +3532,10 @@
     };
 
     // Boot application
+    const activeCfg = getFirebaseConfig();
+    if (!activeCfg.apiKey || activeCfg.apiKey.includes("PASTE_YOUR_REAL")) {
+      document.getElementById("firebaseConfigSetupBox")?.classList.remove("hidden");
+    }
     initApp();
   </script>
 </body>
