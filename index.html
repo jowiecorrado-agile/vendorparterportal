@@ -470,7 +470,7 @@
         <div id="stateInspectorDrawer" class="hidden rounded-xl bg-[#F4F7FB] border-2 border-[#0095D9] p-4 sm:p-5 fade-in"></div>
       </div>
 
-      <!-- 4. REGIONAL TERRITORY BREAKDOWN (LEFT) + RECENT TEAM ACTIVITY FEED (RIGHT) -->
+      <!-- 4. REGIONAL TERRITORY BREAKDOWN (LEFT) & RECENT TEAM ACTIVITY FEED (RIGHT) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -496,70 +496,88 @@
         </div>
       </div>
 
-      <!-- 5. AUTOMATED COORDINATOR INTELLIGENCE (LEFT) + INSTANT TRADE CHECK (RIGHT) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBC738]/30 text-[#0D2561] text-[11px] font-bold mb-1">
-                  <i class="fa-solid fa-wand-magic-sparkles text-[#0D2561]"></i> Automated Coordinator Intelligence
-                </div>
-                <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Smart Recruiting & Coverage Gap Detector</h3>
+      <!-- 5. NATIONAL ACCOUNTS SOURCING PIPELINE (LEFT) & WORK ORDER COMPLIANCE RADAR (RIGHT) — ALIGNED ROW -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBC738]/30 text-[#0D2561] text-[11px] font-extrabold mb-1">
+                <i class="fa-solid fa-clipboard-list text-[#0D2561]"></i> National Accounts Sourcing Pipeline
               </div>
-              <button onclick="renderOverviewPage()" title="Re-scan vendor database" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs font-bold transition">
-                <i class="fa-solid fa-arrows-rotate mr-1"></i> Re-Scan
-              </button>
+              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Vendor Requests Queue (VR) Snapshot</h3>
             </div>
-            <p class="text-xs text-slate-500 mb-4">
-              Automatically scans our network and 14 core facility services to surface pending leads ready for activation and high-priority recruiting opportunities.
-            </p>
-            <div id="smartGapDetectorList" class="space-y-2.5"></div>
+            <div class="flex items-center gap-2">
+              <span id="overviewVrCountBadge" class="px-2.5 py-1 rounded-full bg-[#0D2561] text-[#FBC738] text-[11px] font-extrabold">0 in queue</span>
+              <button onclick="switchPage('requests')" class="text-xs font-bold text-[#0095D9] hover:underline">Full Queue &rarr;</button>
+            </div>
           </div>
+          <div id="overviewVrQueueList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1 flex-1"></div>
         </div>
 
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0095D9]/15 text-[#0D2561] text-[11px] font-bold mb-1">
-              <i class="fa-solid fa-magnifying-glass-location text-[#0095D9]"></i> Instant Trade Check
+        <div id="complianceRadarCard" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 flex flex-col">
+          <div class="flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">
+                <i class="fa-solid fa-file-contract text-rose-600"></i> Work Order Compliance Radar
+              </div>
+              <span id="complianceHealthPill" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Scanning...</span>
             </div>
-            <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Quick Service-by-State Lookup</h3>
+            <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Agreement & COI Renewal Watch</h3>
             <p class="text-xs text-slate-500 mt-0.5 mb-3">
-              Select any of our 14 core services to immediately see which states/provinces have active partners vs. where we need sourcing.
+              Flags <strong>Active Partners</strong> with outdated agreements, COI issues, or compliance holds before dispatching work orders.
             </p>
-            <select id="overviewServiceLookupSelect" onchange="renderOverviewServiceLookup()" class="w-full px-3 py-2 text-sm font-semibold text-[#0D2561] border border-slate-300 rounded-xl bg-[#F4F7FB] focus:ring-2 focus:ring-[#0095D9] outline-none mb-4"></select>
-            <div id="overviewServiceLookupResult" class="space-y-3"></div>
+            <div id="complianceRadarList" class="space-y-2 max-h-80 overflow-y-auto pr-1 flex-1"></div>
           </div>
         </div>
       </div>
 
-      <!-- 6. COVERAGE ACROSS OUR 14 CORE SERVICES (LEFT) + DISPATCH COMPLIANCE RADAR & ACTIVE FOOTPRINTS (RIGHT) -->
+      <!-- 6. COVERAGE ACROSS OUR 14 CORE SERVICES + INSTANT TRADE CHECK (LEFT) & AUTOMATED COORDINATOR INTELLIGENCE + ACTIVE FOOTPRINTS (RIGHT) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-            <div>
-              <h3 class="font-display font-bold text-lg text-[#0D2561]">Coverage Across Our 14 Core Services</h3>
-              <p class="text-xs text-slate-500">Click any service bar below to jump straight to matching vendors in the directory.</p>
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="font-display font-bold text-lg text-[#0D2561]">Coverage Across Our 14 Core Services</h3>
+                <p class="text-xs text-slate-500">Click any service bar below to jump straight to matching vendors in the directory.</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#EBF1F8] text-[#0D2561] border border-[#0095D9]/20">Interactive Filter</span>
             </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#EBF1F8] text-[#0D2561] border border-[#0095D9]/20">Interactive Filter</span>
+            <div id="serviceBreakdownChart" class="space-y-2.5"></div>
           </div>
-          <div id="serviceBreakdownChart" class="space-y-2.5"></div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0095D9]/15 text-[#0D2561] text-[11px] font-bold mb-1">
+                <i class="fa-solid fa-magnifying-glass-location text-[#0095D9]"></i> Instant Trade Check
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Quick Service-by-State Lookup</h3>
+              <p class="text-xs text-slate-500 mt-0.5 mb-3">
+                Select any of our 14 core services to immediately see which states/provinces have active partners vs. where we need sourcing.
+              </p>
+              <select id="overviewServiceLookupSelect" onchange="renderOverviewServiceLookup()" class="w-full px-3 py-2 text-sm font-semibold text-[#0D2561] border border-slate-300 rounded-xl bg-[#F4F7FB] focus:ring-2 focus:ring-[#0095D9] outline-none mb-4"></select>
+              <div id="overviewServiceLookupResult" class="space-y-3"></div>
+            </div>
+          </div>
         </div>
 
         <div class="lg:col-span-5 space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">
-                  <i class="fa-solid fa-file-contract text-rose-600"></i> Work Order Compliance Radar
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBC738]/30 text-[#0D2561] text-[11px] font-bold mb-1">
+                    <i class="fa-solid fa-wand-magic-sparkles text-[#0D2561]"></i> Automated Coordinator Intelligence
+                  </div>
+                  <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Smart Recruiting & Coverage Gap Detector</h3>
                 </div>
-                <span id="complianceHealthPill" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Scanning...</span>
+                <button onclick="renderOverviewPage()" title="Re-scan vendor database" class="px-2.5 py-1.5 rounded-lg bg-[#EBF1F8] hover:bg-[#0095D9] hover:text-white text-[#0D2561] text-xs font-bold transition">
+                  <i class="fa-solid fa-arrows-rotate mr-1"></i> Re-Scan
+                </button>
               </div>
-              <h3 class="font-display font-extrabold text-lg text-[#0D2561]">Agreement & COI Renewal Watch</h3>
-              <p class="text-xs text-slate-500 mt-0.5 mb-3">
-                Flags partners with outdated agreements, COI issues, or compliance holds before assigning work orders.
+              <p class="text-xs text-slate-500 mb-4">
+                Automatically scans our network and 14 core facility services to surface pending leads ready for activation and high-priority recruiting opportunities.
               </p>
-              <div id="complianceRadarList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+              <div id="smartGapDetectorList" class="space-y-2.5"></div>
             </div>
           </div>
 
@@ -2742,6 +2760,7 @@
       if (document.getElementById("kpiStatesCovered")) document.getElementById("kpiStatesCovered").innerHTML = `${uniqueUsStates.size} <span class="text-sm font-normal text-slate-400">/ 50</span>`;
 
       renderRegionalReadiness();
+      renderOverviewVrQueue();
       renderComplianceRadar();
       renderFiftyStateMatrix();
       renderSmartGapDetector();
@@ -2829,6 +2848,57 @@
       }
     }
 
+    function renderOverviewVrQueue() {
+      const listEl = document.getElementById("overviewVrQueueList");
+      const countBadge = document.getElementById("overviewVrCountBadge");
+      if (!listEl) return;
+
+      const activeVrs = vendorRequests.filter(vr => vr.status !== "Closed");
+      if (countBadge) countBadge.textContent = `${activeVrs.length} active`;
+
+      listEl.innerHTML = "";
+      if (vendorRequests.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-[#F4F7FB] border border-slate-200 text-center text-xs text-slate-500">
+            No Vendor Requests (VR) currently in queue.
+          </div>
+        `;
+        return;
+      }
+
+      const sortedVrs = [...vendorRequests].sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"));
+      const statusStyles = {
+        "Open / Sourcing": "bg-amber-100 text-amber-900 border border-amber-300",
+        "In Progress / Vetting": "bg-[#0095D9] text-white",
+        "Endorsed / Ready": "bg-emerald-600 text-white",
+        "Closed": "bg-slate-200 text-slate-700"
+      };
+
+      sortedVrs.forEach(vr => {
+        const displayTitle = `${vr.clientName} - ${vr.city}, ${vr.state}`;
+        const badgeCls = statusStyles[vr.status] || "bg-amber-100 text-amber-900 border border-amber-300";
+        const candidatesCount = (vr.vendorCandidates || []).length;
+
+        const row = document.createElement("div");
+        row.className = "p-3 rounded-xl bg-[#F4F7FB] hover:bg-white border border-slate-200 hover:border-[#0095D9] transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs";
+        row.innerHTML = `
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${escapeHtml(vr.status)}</span>
+              ${formatVrDueDateBadge(vr.dueDate, vr.status)}
+              <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[#0D2561] text-[10px] font-bold">${candidatesCount} Vendor${candidatesCount === 1 ? "" : "s"}</span>
+            </div>
+            <div onclick="openVrDetailModal('${vr.id}')" class="cursor-pointer font-display font-extrabold text-sm text-[#0D2561] hover:text-[#0095D9] truncate transition">${escapeHtml(displayTitle)}</div>
+            <p class="text-[11px] text-slate-600 truncate">${escapeHtml((vr.services || []).join(", "))} &bull; ${escapeHtml(vr.frequency || "")}</p>
+          </div>
+          <button type="button" onclick="openVrDetailModal('${vr.id}')" class="px-3 py-1.5 rounded-lg bg-[#0D2561] hover:bg-[#0095D9] text-white text-[11px] font-extrabold transition flex items-center gap-1.5 shrink-0 self-start sm:self-center">
+            <i class="fa-solid fa-clipboard-list text-[#FBC738]"></i> VR Card
+          </button>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
     function renderRegionalReadiness() {
       const grid = document.getElementById("regionalReadinessGrid");
       if (!grid) return;
@@ -2874,17 +2944,18 @@
       const pillEl = document.getElementById("complianceHealthPill");
       if (!listEl || !pillEl) return;
 
-      const flagged = vendors.filter(v => !getVendorDispatchReadiness(v).isReady);
-      const clearedCount = vendors.length - flagged.length;
+      const activePartners = vendors.filter(v => v.status === "Active");
+      const flagged = activePartners.filter(v => !getVendorDispatchReadiness(v).isReady);
+      const clearedCount = activePartners.length - flagged.length;
 
-      pillEl.textContent = `${clearedCount}/${vendors.length} Cleared`;
+      pillEl.textContent = `${clearedCount}/${activePartners.length} Active Cleared`;
       listEl.innerHTML = "";
 
       if (flagged.length === 0) {
         listEl.innerHTML = `
           <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 text-center">
             <i class="fa-solid fa-circle-check text-emerald-600 text-base mb-1 block"></i>
-            All vendors are currently Ready to Assign!
+            All Active Partners are currently Ready to Assign!
           </div>
         `;
         return;
