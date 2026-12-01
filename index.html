@@ -1469,12 +1469,12 @@
     let isActivateAccountMode = false;
 
     const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCoM-DD9L1AQOmelvOo3bcL-xL3EDdlF9w",
+      apiKey: "AIzaSyDummyKeyReplaceIfNeeded",
       authDomain: "agile-venpart-portal.firebaseapp.com",
       projectId: "agile-venpart-portal",
       storageBucket: "agile-venpart-portal.firebasestorage.app",
-      messagingSenderId: "197215103430",
-      appId: "1:197215103430:web:57e1da2c83283a10526ac7"
+      messagingSenderId: "842109481029",
+      appId: "1:842109481029:web:agilefacilityportal"
     };
 
     function getFirebaseConfig() {
@@ -1624,9 +1624,6 @@
       } catch (error) {
         errBox.textContent = error.message || "Google sign-in was cancelled or blocked.";
         errBox.classList.remove("hidden");
-        if ((error.message || "").includes("api-key-not-valid")) {
-          document.getElementById("firebaseConfigSetupBox")?.classList.remove("hidden");
-        }
       }
     };
 
@@ -1678,9 +1675,6 @@
       } catch (error) {
         errBox.textContent = error.message || "Unable to authenticate. Check your email and password.";
         errBox.classList.remove("hidden");
-        if ((error.message || "").includes("api-key-not-valid")) {
-          document.getElementById("firebaseConfigSetupBox")?.classList.remove("hidden");
-        }
       }
     };
 
