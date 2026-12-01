@@ -294,26 +294,26 @@
       </div>
 
       <!-- 5 Main Navigation Pages -->
-      <nav class="flex items-center gap-1 sm:gap-4 border-t border-white/10 pt-1 overflow-x-auto no-scrollbar">
-        <button id="tab-overview" onclick="switchPage('overview')" class="nav-tab active px-3 sm:px-4 py-3 text-sm font-semibold text-white whitespace-nowrap flex items-center gap-2">
+      <nav class="flex items-center gap-1 sm:gap-4 border-t border-white/10 pt-1 overflow-x-auto overflow-y-hidden no-scrollbar">
+        <button id="tab-overview" onclick="switchPage('overview')" class="nav-tab active px-3 sm:px-4 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 flex items-center gap-2">
           <i class="fa-solid fa-chart-pie text-[#0095D9]"></i>
           <span>1. Overview & Command Center</span>
         </button>
-        <button id="tab-map" onclick="switchPage('map')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap flex items-center gap-2">
+        <button id="tab-map" onclick="switchPage('map')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap shrink-0 flex items-center gap-2">
           <i class="fa-solid fa-map-location-dot text-[#0095D9]"></i>
           <span>2. Site Proximity & Drive Time</span>
         </button>
-        <button id="tab-requests" onclick="switchPage('requests')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap flex items-center gap-2">
+        <button id="tab-requests" onclick="switchPage('requests')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap shrink-0 flex items-center gap-2">
           <i class="fa-solid fa-clipboard-list text-[#FBC738]"></i>
           <span>3. Vendor Requests Queue (VR)</span>
           <span id="navVrCount" class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-[#081842] text-[#FBC738] border border-[#FBC738]/40">0</span>
         </button>
-        <button id="tab-directory" onclick="switchPage('directory')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap flex items-center gap-2">
+        <button id="tab-directory" onclick="switchPage('directory')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap shrink-0 flex items-center gap-2">
           <i class="fa-solid fa-address-book text-[#0095D9]"></i>
           <span>4. Vendor & Lead Directory</span>
           <span id="navVendorCount" class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-[#081842] text-[#FBC738] border border-[#0095D9]/30">0</span>
         </button>
-        <button id="tab-deleted" onclick="switchPage('deleted')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap flex items-center gap-2">
+        <button id="tab-deleted" onclick="switchPage('deleted')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap shrink-0 flex items-center gap-2">
           <i class="fa-solid fa-trash-can-arrow-up text-rose-400"></i>
           <span>5. Deleted Leads & Archive Log</span>
           <span id="navDeletedCount" class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-rose-950 text-rose-200 border border-rose-500/40">0</span>
