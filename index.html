@@ -1469,12 +1469,12 @@
     let isActivateAccountMode = false;
 
     const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDummyKeyReplaceIfNeeded",
+      apiKey: "AIzaSyCoM-DD9L1AQOmelvOo3bcL-xL3EDdlF9w",
       authDomain: "agile-venpart-portal.firebaseapp.com",
       projectId: "agile-venpart-portal",
       storageBucket: "agile-venpart-portal.firebasestorage.app",
-      messagingSenderId: "842109481029",
-      appId: "1:842109481029:web:agilefacilityportal"
+      messagingSenderId: "197215103430",
+      appId: "1:197215103430:web:57e1da2c83283a10526ac7"
     };
 
     function getFirebaseConfig() {
@@ -1489,13 +1489,57 @@
     }
 
     const appId = typeof __app_id !== "undefined" ? __app_id : "agile-facility-vendor-portal";
+    let useRootCollections = false;
+    let activeBaseAppId = appId;
 
     function getColRef(colName) {
-      return collection(db, "artifacts", appId, "public", "data", colName);
+      if (useRootCollections) {
+        return collection(db, colName);
+      }
+      return collection(db, "artifacts", activeBaseAppId, "public", "data", colName);
     }
 
     function getDocRef(colName, docId) {
-      return doc(db, "artifacts", appId, "public", "data", colName, docId);
+      if (useRootCollections) {
+        return doc(db, colName, docId);
+      }
+      return doc(db, "artifacts", activeBaseAppId, "public", "data", colName, docId);
+    }
+
+    // Auto-detect which Firestore path holds your existing live Agile Facility Solutions data
+    async function detectLiveFirestorePath(emailLower) {
+      const candidates = [
+        { root: true, id: "root" },
+        { root: false, id: "default-app-id" },
+        { root: false, id: "agile-venpart-portal" },
+        { root: false, id: "agile-facility-vendor-portal" }
+      ];
+      if (typeof __app_id !== "undefined" && __app_id && !candidates.some(c => c.id === __app_id)) {
+        candidates.splice(1, 0, { root: false, id: __app_id });
+      }
+
+      for (const cand of candidates) {
+        try {
+          const usersCol = cand.root
+            ? collection(db, "authorized_users")
+            : collection(db, "artifacts", cand.id, "public", "data", "authorized_users");
+          const vendorsCol = cand.root
+            ? collection(db, "vendors")
+            : collection(db, "artifacts", cand.id, "public", "data", "vendors");
+
+          const [uSnap, vSnap] = await Promise.all([getDocs(usersCol), getDocs(vendorsCol)]);
+          const hasRealVendors = vSnap.docs.some(d => d.id !== "sample-apex-fl" && d.id !== "sample-northstar-on");
+          const hasUsers = uSnap.size > 1 || (emailLower && uSnap.docs.some(d => d.id.toLowerCase() === emailLower));
+
+          if (hasRealVendors || hasUsers) {
+            useRootCollections = cand.root;
+            activeBaseAppId = cand.id;
+            return;
+          }
+        } catch (e) {
+          // Try next candidate path
+        }
+      }
     }
 
     // -----------------------------------------------------------------------
@@ -1523,6 +1567,9 @@
           const emailLower = (user.email || "").toLowerCase().trim();
 
           try {
+            // Detect existing live Firestore path first before checking whitelist
+            await detectLiveFirestorePath(emailLower);
+
             // Ensure bootstrap owner exists in authorized_users
             if (emailLower === BOOTSTRAP_OWNER_EMAIL) {
               const ownerRef = getDocRef("authorized_users", emailLower);
@@ -1560,7 +1607,6 @@
             startRealtimeListeners();
           } catch (err) {
             console.error("Auth whitelist check error:", err);
-            // Graceful fallback if Firestore rules block initial read for owner
             if (emailLower === BOOTSTRAP_OWNER_EMAIL) {
               currentUserProfile = { email: emailLower, name: user.displayName || "Owner", role: "admin" };
               document.getElementById("authGateOverlay").classList.add("hidden");
@@ -1624,6 +1670,9 @@
       } catch (error) {
         errBox.textContent = error.message || "Google sign-in was cancelled or blocked.";
         errBox.classList.remove("hidden");
+        if ((error.message || "").includes("api-key-not-valid")) {
+          document.getElementById("firebaseConfigSetupBox")?.classList.remove("hidden");
+        }
       }
     };
 
@@ -1675,6 +1724,9 @@
       } catch (error) {
         errBox.textContent = error.message || "Unable to authenticate. Check your email and password.";
         errBox.classList.remove("hidden");
+        if ((error.message || "").includes("api-key-not-valid")) {
+          document.getElementById("firebaseConfigSetupBox")?.classList.remove("hidden");
+        }
       }
     };
 
@@ -1758,27 +1810,9 @@
     }
 
     // -----------------------------------------------------------------------
-    // 4. REAL-TIME FIRESTORE LISTENERS & SEEDING
+    // 4. REAL-TIME FIRESTORE LISTENERS (NO DUMMY SEED OVERWRITE)
     // -----------------------------------------------------------------------
     async function startRealtimeListeners() {
-      // Seed initial vendors if collection is completely empty
-      try {
-        const vSnap = await getDocs(getColRef("vendors"));
-        if (vSnap.empty) {
-          for (const sv of INITIAL_SAMPLE_VENDORS) {
-            await setDoc(getDocRef("vendors", sv.id), sv);
-          }
-        }
-        const vrSnap = await getDocs(getColRef("vendor_requests"));
-        if (vrSnap.empty) {
-          for (const svr of INITIAL_SAMPLE_VRS) {
-            await setDoc(getDocRef("vendor_requests", svr.id), svr);
-          }
-        }
-      } catch (e) {
-        console.warn("Initial seed check skipped:", e);
-      }
-
       // Listen to Vendors
       onSnapshot(getColRef("vendors"), (snapshot) => {
         vendors = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
